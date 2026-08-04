@@ -1,0 +1,50 @@
+name: Mise à jour agenda FFF
+
+# Le robot tourne tout seul (toutes les 3 heures) + bouton manuel dans l'onglet Actions.
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch: {}
+
+# Autorise le robot à écrire agenda.json dans le dépôt.
+permissions:
+  contents: write
+
+# Évite deux exécutions en même temps.
+concurrency:
+  group: agenda
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Récupérer les données FFF
+        env:
+          FFF_CLUB_ID: '551438'
+          # Renseignez ces deux-là dans Settings → Secrets and variables → Actions → Variables,
+          # une fois les identifiants trouvés (voir README-AGENDA.md) :
+          FFF_EQUIPE_ID: ${{ vars.FFF_EQUIPE_ID }}
+          FFF_POULE_ID: ${{ vars.FFF_POULE_ID }}
+        run: node scripts/fetch-agenda.mjs
+
+      - name: Publier si changement
+        run: |
+          if ! git diff --quiet -- agenda.json; then
+            git config user.name "mnvdb-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add agenda.json
+            git commit -m "chore: mise à jour agenda FFF [skip ci]"
+            git push
+            echo "agenda.json mis à jour et publié."
+          else
+            echo "Aucun changement."
+          fi

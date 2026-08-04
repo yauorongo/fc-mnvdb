@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FC MNVDB — Football Club Marcoussis · Nozay · La Ville-du-Bois</title>
+<meta name="description" content="Site officiel du FC MNVDB — Football Club Marcoussis, Nozay et La Ville-du-Bois. École de foot filles & garçons dès 5 ans, 650 licenciés, 36 équipes, des U6 aux Vétérans. Depuis 2011." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:   '#09090B',
+          coal:  '#101013',
+          panel: '#16161A',
+          line:  '#242429',
+          blood: '#E63946',   /* brand red (from club prototype) */
+          ember: '#FF4D5A',
+          rust:  '#B32330',
+          gold:  '#F4A261',   /* warm accent */
+          cream: '#F5F1E8',
+          bone:  '#F3EFE7',
+          ash:   '#9A9AA2',
+        },
+        fontFamily: {
+          display: ['Anton', 'sans-serif'],
+          alt:     ['Archivo', 'sans-serif'],
+          body:    ['Manrope', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  :root { --blood:#E63946; --ember:#FF4D5A; --gold:#F4A261; }
+  html { scroll-behavior: smooth; }
+  body { background:#09090B; color:#F3EFE7; font-family:'Manrope',sans-serif; overflow-x:hidden; }
+  ::selection { background:var(--blood); color:#fff; }
+
+  /* Grain overlay */
+  .grain::after{
+    content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .display { font-family:'Anton',sans-serif; letter-spacing:.005em; line-height:.92; text-transform:uppercase; }
+  .tighthead { letter-spacing:-0.02em; }
+  .eyebrow { font-family:'Archivo',sans-serif; font-weight:700; letter-spacing:.34em; text-transform:uppercase; }
+
+  /* Red glow blobs */
+  .glow { position:absolute; border-radius:9999px; filter:blur(90px); opacity:.5; pointer-events:none; }
+
+  /* Diagonal jersey sash */
+  .sash { background:linear-gradient(115deg, transparent 0 44%, var(--blood) 44% 56%, transparent 56% 100%); }
+
+  /* Stroke text */
+  .stroke-text{ color:transparent; -webkit-text-stroke:1.4px rgba(243,239,231,.22); }
+  .stroke-red{ color:transparent; -webkit-text-stroke:1.6px rgba(230,57,70,.55); }
+
+  /* Buttons */
+  .btn{ position:relative; display:inline-flex; align-items:center; justify-content:center; gap:.55rem; font-weight:700; letter-spacing:.02em;
+        transition:transform .35s cubic-bezier(.2,.8,.2,1), background-color .3s ease, color .3s ease, box-shadow .35s ease; }
+  .btn:active{ transform:translateY(1px) scale(.985); }
+  .btn-primary{ background:var(--blood); color:#fff; box-shadow:0 10px 30px -8px rgba(230,57,70,.55), inset 0 0 0 1px rgba(255,255,255,.06); }
+  .btn-primary:hover{ background:var(--ember); transform:translateY(-2px); box-shadow:0 18px 40px -10px rgba(255,77,90,.6); }
+  .btn-primary:focus-visible{ outline:none; box-shadow:0 0 0 3px #09090B, 0 0 0 5px var(--ember); }
+  .btn-ghost{ color:#F3EFE7; box-shadow:inset 0 0 0 1px rgba(243,239,231,.22); }
+  .btn-ghost:hover{ background:rgba(243,239,231,.06); transform:translateY(-2px); box-shadow:inset 0 0 0 1px rgba(243,239,231,.5); }
+  .btn-ghost:focus-visible{ outline:none; box-shadow:0 0 0 3px #09090B, 0 0 0 5px rgba(243,239,231,.6); }
+
+  /* Marquee */
+  .marquee{ display:flex; gap:2.5rem; width:max-content; animation:scroll 32s linear infinite; }
+  @keyframes scroll{ to{ transform:translateX(-50%);} }
+  .marquee-wrap:hover .marquee{ animation-play-state:paused; }
+
+  /* Nav */
+  .nav-link{ position:relative; }
+  .nav-link::after{ content:""; position:absolute; left:0; bottom:-4px; height:2px; width:0; background:var(--blood); transition:width .3s cubic-bezier(.2,.8,.2,1); }
+  .nav-link:hover::after,.nav-link:focus-visible::after{ width:100%; }
+
+  /* Cards */
+  .card{ transition:transform .45s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .45s; }
+  .card:hover{ transform:translateY(-6px); border-color:rgba(230,57,70,.55); box-shadow:0 24px 50px -22px rgba(230,57,70,.4), 0 8px 20px -12px rgba(0,0,0,.8); }
+  .card:hover .card-img{ transform:scale(1.06); }
+  .card-img{ transition:transform .7s cubic-bezier(.2,.8,.2,1); }
+
+  .img-treat{ filter:grayscale(.35) contrast(1.05); }
+  .img-mask{ position:absolute; inset:0; background:linear-gradient(to top, rgba(9,9,11,.92), rgba(9,9,11,.15) 55%, transparent); }
+  .img-red{ position:absolute; inset:0; background:var(--blood); mix-blend-mode:multiply; opacity:.14; }
+
+  /* Reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* Hero load animation */
+  @keyframes rise{ from{opacity:0; transform:translateY(40px);} to{opacity:1; transform:none;} }
+  .rise{ opacity:0; animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards; }
+
+  /* Pitch line texture */
+  .pitch-lines{
+    background-image:
+      linear-gradient(rgba(243,239,231,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(243,239,231,.035) 1px, transparent 1px);
+    background-size:64px 64px;
+  }
+
+  /* Agenda tabs */
+  .tab-btn{ position:relative; font-family:'Archivo',sans-serif; font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem;
+            color:rgba(154,154,162,.9); padding:.9rem 0; transition:color .3s; }
+  .tab-btn:hover{ color:#F3EFE7; }
+  .tab-btn[aria-selected="true"]{ color:#F3EFE7; }
+  .tab-btn::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; background:var(--blood); transform:scaleX(0); transform-origin:left; transition:transform .35s cubic-bezier(.2,.8,.2,1); }
+  .tab-btn[aria-selected="true"]::after{ transform:scaleX(1); }
+  .tab-panel[hidden]{ display:none; }
+  .no-scrollbar::-webkit-scrollbar{ display:none; }
+  .no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+
+  .fixture{ transition:transform .3s cubic-bezier(.2,.8,.2,1), background-color .3s, border-color .3s; }
+  .fixture:hover{ transform:translateX(6px); background:#1b1b20; border-color:rgba(230,57,70,.5); }
+
+  /* Form fields */
+  .field{ width:100%; background:#0c0c0e; border:1px solid #242429; color:#F3EFE7; border-radius:.6rem;
+          padding:.85rem 1rem; font-family:'Manrope',sans-serif; font-size:.95rem; transition:border-color .3s, box-shadow .3s; }
+  .field::placeholder{ color:#6b6b72; }
+  .field:focus{ outline:none; border-color:var(--blood); box-shadow:0 0 0 3px rgba(230,57,70,.18); }
+  select.field{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239A9AA2' stroke-width='2'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 1rem center; }
+</style>
+</head>
+<body class="grain antialiased">
+
+<!-- ================= NAV ================= -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 transition duration-500">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-20">
+    <a href="#top" class="flex items-center gap-3 group">
+      <span class="relative w-11 h-11 grid place-items-center">
+        <svg viewBox="0 0 44 48" class="w-11 h-11 drop-shadow-[0_4px_10px_rgba(230,57,70,.4)]">
+          <path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="2"/>
+          <path d="M22 6.5L37 12.5v12.5c0 9.2-6.3 14.3-15 17-8.7-2.7-15-7.8-15-17V12.5L22 6.5z" fill="none" stroke="rgba(243,239,231,.12)" stroke-width="1"/>
+          <text x="22" y="30" text-anchor="middle" font-family="Anton" font-size="17" fill="#F3EFE7">M</text>
+        </svg>
+      </span>
+      <span class="leading-none">
+        <span class="block display text-xl tracking-wide text-bone">MNVDB</span>
+        <span class="block text-[9px] eyebrow text-ash mt-1">Football Club</span>
+      </span>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-8 text-sm font-semibold text-bone/85">
+      <a href="#club"     class="nav-link">Le Club</a>
+      <a href="#equipes"  class="nav-link">Nos Équipes</a>
+      <a href="#agenda"   class="nav-link">Agenda</a>
+      <a href="#actu"     class="nav-link">Actualités</a>
+      <a href="#contact"  class="nav-link">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="#inscription" class="btn btn-primary hidden sm:inline-flex text-sm px-5 py-2.5 rounded-full">
+        S'inscrire
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button id="burger" aria-label="Menu" class="lg:hidden w-11 h-11 grid place-items-center rounded-full ring-1 ring-line text-bone">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobileMenu" class="lg:hidden hidden border-t border-line bg-coal/95 backdrop-blur-xl">
+    <div class="px-6 py-6 flex flex-col gap-4 text-lg font-semibold">
+      <a href="#club"        class="mobile-close py-1">Le Club</a>
+      <a href="#equipes"     class="mobile-close py-1">Nos Équipes</a>
+      <a href="#agenda"      class="mobile-close py-1">Agenda</a>
+      <a href="#actu"        class="mobile-close py-1">Actualités</a>
+      <a href="#inscription" class="mobile-close py-1">Inscription</a>
+      <a href="#contact"     class="mobile-close py-1">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="relative min-h-screen flex items-end overflow-hidden pitch-lines">
+  <!-- background image slot: save the team photo to brand_assets/hero-team.jpg -->
+  <div class="absolute inset-0">
+    <div class="absolute inset-0 bg-gradient-to-br from-rust/40 via-ink to-ink"></div>
+    <img src="brand_assets/hero-team.jpg" alt="Les jeunes du FC MNVDB célèbrent une victoire" class="w-full h-full object-cover object-center opacity-80" onerror="this.style.display='none'" />
+    <div class="img-red"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/30 to-transparent"></div>
+  </div>
+  <div class="glow w-[38rem] h-[38rem] bg-blood/40 -left-40 top-10"></div>
+  <div class="glow w-[26rem] h-[26rem] bg-ember/25 right-0 bottom-0"></div>
+
+  <!-- giant watermark -->
+  <div class="absolute -bottom-6 sm:-bottom-10 right-2 sm:right-6 pointer-events-none select-none">
+    <span class="display stroke-red text-[24vw] leading-none">91</span>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 w-full pb-16 sm:pb-24 pt-32">
+    <p class="eyebrow text-blood text-xs sm:text-sm mb-6 rise" style="animation-delay:.05s">
+      <span class="inline-block w-8 h-px bg-blood align-middle mr-3"></span>École de foot · Filles &amp; garçons · Dès 5 ans
+    </p>
+
+    <h1 class="display text-bone rise" style="animation-delay:.12s">
+      <span class="block text-[15vw] sm:text-[11vw] lg:text-[9.2rem]">Marcoussis</span>
+      <span class="block text-[15vw] sm:text-[11vw] lg:text-[9.2rem]">Nozay <span class="text-blood">·</span> <span class="stroke-text">Ville-du-Bois</span></span>
+    </h1>
+
+    <div class="mt-8 flex flex-col lg:flex-row lg:items-end gap-8 justify-between rise" style="animation-delay:.3s">
+      <p class="max-w-md text-ash text-base sm:text-lg leading-relaxed">
+        Un club, trois villes, une même passion. On apprend le foot dans la joie et la confiance —
+        <span class="text-bone font-semibold">650 licenciés</span>, <span class="text-bone font-semibold">36 équipes</span>,
+        des U6 aux Vétérans, filles et garçons.
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#inscription" class="btn btn-primary px-7 py-4 rounded-full text-sm sm:text-base">
+          Inscrire mon enfant
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#equipes" class="btn btn-ghost px-7 py-4 rounded-full text-sm sm:text-base">Notre école de foot</a>
+      </div>
+    </div>
+
+    <!-- category chips + slogan -->
+    <div class="mt-10 flex flex-wrap items-center gap-2.5 rise" style="animation-delay:.44s">
+      <span class="text-[11px] eyebrow text-ash mr-1">Catégories</span>
+      <span class="text-xs font-bold px-3 py-1.5 rounded-full ring-1 ring-line text-bone/90">U6–U9</span>
+      <span class="text-xs font-bold px-3 py-1.5 rounded-full ring-1 ring-line text-bone/90">U11–U13</span>
+      <span class="text-xs font-bold px-3 py-1.5 rounded-full ring-1 ring-line text-bone/90">U15–U18</span>
+      <span class="text-xs font-bold px-3 py-1.5 rounded-full ring-1 ring-line text-bone/90">Féminines</span>
+      <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-blood/15 ring-1 ring-blood/50 text-bone">★ Un club · une famille · une passion</span>
+    </div>
+  </div>
+
+  <div class="absolute left-1/2 -translate-x-1/2 bottom-6 flex flex-col items-center gap-2 text-ash rise" style="animation-delay:.6s">
+    <span class="text-[10px] eyebrow">Défiler</span>
+    <span class="w-px h-8 bg-gradient-to-b from-blood to-transparent"></span>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee-wrap relative overflow-hidden border-y border-line bg-blood text-white py-4">
+  <div class="marquee">
+    <span class="flex gap-10 items-center whitespace-nowrap display text-2xl tracking-wide">
+      <span>École de Foot</span><span class="text-white/40">✦</span>
+      <span>Jeunes</span><span class="text-white/40">✦</span>
+      <span>Séniors</span><span class="text-white/40">✦</span>
+      <span>Féminines</span><span class="text-white/40">✦</span>
+      <span>Vétérans</span><span class="text-white/40">✦</span>
+      <span>Futsal</span><span class="text-white/40">✦</span>
+      <span>Foot Loisir</span><span class="text-white/40">✦</span>
+    </span>
+    <span class="flex gap-10 items-center whitespace-nowrap display text-2xl tracking-wide" aria-hidden="true">
+      <span>École de Foot</span><span class="text-white/40">✦</span>
+      <span>Jeunes</span><span class="text-white/40">✦</span>
+      <span>Séniors</span><span class="text-white/40">✦</span>
+      <span>Féminines</span><span class="text-white/40">✦</span>
+      <span>Vétérans</span><span class="text-white/40">✦</span>
+      <span>Futsal</span><span class="text-white/40">✦</span>
+      <span>Foot Loisir</span><span class="text-white/40">✦</span>
+    </span>
+  </div>
+</div>
+
+<!-- ================= STATS ================= -->
+<section class="relative bg-coal border-b border-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 divide-line">
+    <div class="reveal py-10 lg:py-14 lg:px-8 border-line lg:border-r flex flex-col gap-2" data-rv>
+      <span class="display text-5xl sm:text-6xl text-bone">2011</span>
+      <span class="text-sm text-ash font-semibold">Année de fondation<br>Fusion de 2 clubs historiques</span>
+    </div>
+    <div class="reveal py-10 lg:py-14 lg:px-8 border-line lg:border-r flex flex-col gap-2" data-rv style="transition-delay:.08s">
+      <span class="display text-5xl sm:text-6xl text-blood">650</span>
+      <span class="text-sm text-ash font-semibold">Licenciés<br>Toutes catégories confondues</span>
+    </div>
+    <div class="reveal py-10 lg:py-14 lg:px-8 border-line lg:border-r flex flex-col gap-2" data-rv style="transition-delay:.16s">
+      <span class="display text-5xl sm:text-6xl text-bone">36</span>
+      <span class="text-sm text-ash font-semibold">Équipes engagées<br>Compétition &amp; loisir</span>
+    </div>
+    <div class="reveal py-10 lg:py-14 lg:px-8 flex flex-col gap-2" data-rv style="transition-delay:.24s">
+      <span class="display text-5xl sm:text-6xl text-bone">U6<span class="text-blood">→</span>V</span>
+      <span class="text-sm text-ash font-semibold">Des enfants aux vétérans<br>Filles &amp; garçons</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LE CLUB ================= -->
+<section id="club" class="relative py-24 sm:py-32 overflow-hidden">
+  <div class="glow w-[30rem] h-[30rem] bg-rust/30 -right-40 top-20"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+    <div class="reveal relative" data-rv>
+      <div class="relative rounded-2xl overflow-hidden ring-1 ring-line aspect-[4/5]">
+        <img src="brand_assets/club.jpg" alt="Équipe du FC MNVDB" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+        <div class="absolute inset-0 bg-gradient-to-br from-rust/40 to-ink -z-10"></div>
+        <div class="img-red"></div>
+        <div class="img-mask"></div>
+        <div class="absolute bottom-5 left-5 right-5">
+          <p class="eyebrow text-[10px] text-blood mb-1">Notre maison</p>
+          <p class="display text-2xl">Stade de la Ville-du-Bois</p>
+        </div>
+      </div>
+      <div class="absolute -top-6 -left-4 sm:-left-6 bg-blood text-white rounded-xl px-5 py-4 shadow-[0_18px_40px_-12px_rgba(230,57,70,.7)] rotate-[-4deg]">
+        <span class="block display text-3xl leading-none">15</span>
+        <span class="block text-[10px] eyebrow mt-1">Saisons de passion</span>
+      </div>
+    </div>
+
+    <div class="reveal" data-rv style="transition-delay:.1s">
+      <p class="eyebrow text-blood text-xs mb-5">Le Club</p>
+      <h2 class="display text-4xl sm:text-6xl tighthead text-bone mb-7">
+        Trois villes,<br>un seul <span class="text-blood">maillot.</span>
+      </h2>
+      <p class="text-ash leading-relaxed mb-5">
+        Né en <span class="text-bone font-semibold">2011</span> de la fusion de l'AS Marcoussis et du FC Saint-Éloi,
+        le Football Club Marcoussis · Nozay · La Ville-du-Bois rassemble aujourd'hui plus de
+        <span class="text-bone font-semibold">650 licenciés</span> autour d'un même projet : faire vivre le football
+        pour toutes et tous, du premier ballon aux plus belles années vétérans.
+      </p>
+      <p class="text-ash leading-relaxed mb-8">
+        Depuis 2020, notre partenariat avec le FC Avenir de Villejust a permis de créer une
+        <span class="text-bone font-semibold">section féminine</span>, une équipe <span class="text-bone font-semibold">futsal</span>
+        et une pratique <span class="text-bone font-semibold">loisir</span>. Ici, chacun trouve sa place — dans la convivialité et l'esprit famille.
+      </p>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-line bg-panel/60 p-4">
+          <p class="display text-2xl text-bone mb-1">Formation</p>
+          <p class="text-xs text-ash">Un encadrement diplômé FFF à chaque catégorie.</p>
+        </div>
+        <div class="rounded-xl border border-line bg-panel/60 p-4">
+          <p class="display text-2xl text-bone mb-1">Convivialité</p>
+          <p class="text-xs text-ash">Un club familial, ouvert et bienveillant.</p>
+        </div>
+        <div class="rounded-xl border border-line bg-panel/60 p-4">
+          <p class="display text-2xl text-bone mb-1">Ambition</p>
+          <p class="text-xs text-ash">Progresser ensemble, saison après saison.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOS ÉQUIPES ================= -->
+<section id="equipes" class="relative py-24 sm:py-32 bg-coal border-y border-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">Nos Équipes</p>
+        <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Une place pour<br>chaque joueur.</h2>
+      </div>
+      <p class="reveal max-w-sm text-ash text-sm leading-relaxed" data-rv style="transition-delay:.1s">
+        Filles et garçons, en compétition ou pour le plaisir : nos 36 équipes couvrent toutes les catégories d'âge et toutes les envies.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- École -->
+      <article class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel" data-rv>
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img src="brand_assets/equipe-ecole.jpg" alt="École de foot" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+          <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+          <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">U6 → U13</span>
+        </div>
+        <div class="p-6">
+          <h3 class="display text-2xl text-bone mb-1">École de Foot</h3>
+          <p class="text-sm text-ash mb-4">Le premier ballon, le goût du jeu et les fondamentaux, dans la bonne humeur.</p>
+          <div class="flex items-center justify-between text-xs border-t border-line pt-3">
+            <span class="text-ash">Effectif <span class="text-bone font-bold">≈ 180</span></span>
+            <span class="text-ash">Éducateurs <span class="text-bone font-bold">FFF</span></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Jeunes -->
+      <article class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel" data-rv style="transition-delay:.06s">
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img src="brand_assets/equipe-jeunes.jpg" alt="Jeunes" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+          <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+          <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">U14 → U18</span>
+        </div>
+        <div class="p-6">
+          <h3 class="display text-2xl text-bone mb-1">Les Jeunes</h3>
+          <p class="text-sm text-ash mb-4">La formation au cœur du projet : progresser, s'affirmer, prendre du plaisir.</p>
+          <div class="flex items-center justify-between text-xs border-t border-line pt-3">
+            <span class="text-ash">Effectif <span class="text-bone font-bold">≈ 150</span></span>
+            <span class="text-ash">2 <span class="text-bone font-bold">entraînements/sem.</span></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Séniors -->
+      <article class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel" data-rv style="transition-delay:.12s">
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img src="brand_assets/equipe-seniors.jpg" alt="Séniors" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+          <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+          <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">Séniors D1</span>
+        </div>
+        <div class="p-6">
+          <h3 class="display text-2xl text-bone mb-1">Séniors</h3>
+          <p class="text-sm text-ash mb-4">Nos équipes fanions qui portent haut les couleurs du club chaque week-end.</p>
+          <div class="flex items-center justify-between text-xs border-t border-line pt-3">
+            <span class="text-ash">Niveau <span class="text-bone font-bold">D1 Essonne</span></span>
+            <span class="text-ash">Masc. <span class="text-bone font-bold">&amp;</span> Fém.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Féminines -->
+      <article class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel" data-rv>
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img src="brand_assets/equipe-feminines.jpg" alt="Féminines" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+          <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+          <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">Depuis 2020</span>
+        </div>
+        <div class="p-6">
+          <h3 class="display text-2xl text-bone mb-1">Féminines</h3>
+          <p class="text-sm text-ash mb-4">Une section en plein essor, ouverte à toutes, de la découverte à la compétition.</p>
+          <div class="flex items-center justify-between text-xs border-t border-line pt-3">
+            <span class="text-ash">Dès <span class="text-bone font-bold">5 ans</span></span>
+            <span class="text-ash">Foot à <span class="text-bone font-bold">11 &amp; futsal</span></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Futsal -->
+      <article class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel" data-rv style="transition-delay:.06s">
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img src="brand_assets/equipe-futsal.jpg" alt="Futsal" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+          <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+          <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">Indoor</span>
+        </div>
+        <div class="p-6">
+          <h3 class="display text-2xl text-bone mb-1">Futsal</h3>
+          <p class="text-sm text-ash mb-4">Le football en salle, rapide et technique, pour se faire plaisir toute l'année.</p>
+          <div class="flex items-center justify-between text-xs border-t border-line pt-3">
+            <span class="text-ash">Saison <span class="text-bone font-bold">hiver</span></span>
+            <span class="text-ash">Tous <span class="text-bone font-bold">niveaux</span></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Vétérans -->
+      <article class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel" data-rv style="transition-delay:.12s">
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img src="brand_assets/equipe-veterans.jpg" alt="Vétérans &amp; Loisir" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+          <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+          <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">+35 · Loisir</span>
+        </div>
+        <div class="p-6">
+          <h3 class="display text-2xl text-bone mb-1">Vétérans &amp; Loisir</h3>
+          <p class="text-sm text-ash mb-4">La passion sans limite d'âge — et un titre de Champion de l'Essonne au palmarès.</p>
+          <div class="flex items-center justify-between text-xs border-t border-line pt-3">
+            <span class="text-ash">Champions <span class="text-bone font-bold">Essonne +35</span></span>
+            <span class="text-ash">Convivialité <span class="text-bone font-bold">avant tout</span></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENDA (FFF) ================= -->
+<section id="agenda" class="relative py-24 sm:py-32 overflow-hidden">
+  <div class="glow w-[28rem] h-[28rem] bg-blood/20 -left-40 top-20"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">Agenda · Saison 2026–2027</p>
+        <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Le club en <span class="text-blood">match.</span></h2>
+      </div>
+      <a href="https://www.fff.fr/competition/club/551438-f-c-marcoussis-nozay-la-ville-du-bois/information.html" target="_blank" rel="noopener"
+         class="reveal btn btn-ghost px-5 py-3 rounded-full text-sm self-start sm:self-auto" data-rv style="transition-delay:.1s">
+        <svg class="w-4 h-4 text-blood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg>
+        Calendrier officiel FFF
+      </a>
+    </div>
+
+    <div class="reveal" data-rv>
+      <div id="agendaRoot" class="min-h-[280px]"><!-- Agenda rendu par JS (renderAgenda), dans le style du site --></div>
+    </div>
+
+    <p class="reveal text-xs text-ash mt-6 flex items-center gap-2" data-rv id="agendaNote"></p>
+  </div>
+</section>
+
+<!-- ================= ACTUALITÉS ================= -->
+<section id="actu" class="relative py-24 sm:py-32 bg-coal border-y border-line overflow-hidden">
+  <div class="glow w-[28rem] h-[28rem] bg-blood/25 -left-40 bottom-0"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex items-end justify-between mb-14">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">Actualités</p>
+        <h2 class="display text-4xl sm:text-6xl tighthead text-bone">La vie du club</h2>
+      </div>
+      <a href="#contact" class="reveal hidden sm:inline-flex btn btn-ghost px-5 py-3 rounded-full text-sm" data-rv style="transition-delay:.1s">Toutes les actus</a>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+      <a href="#actu" class="reveal card group relative lg:row-span-2 rounded-2xl overflow-hidden border border-line bg-panel min-h-[26rem] flex flex-col justify-end" data-rv>
+        <img src="brand_assets/actu-coupe.jpg" alt="" class="card-img absolute inset-0 w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+        <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+        <div class="img-red"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-transparent"></div>
+        <div class="relative p-7">
+          <span class="text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">À la une</span>
+          <h3 class="display text-3xl sm:text-4xl text-bone mt-4 leading-tight">Coupe de France : le petit poucet crée la sensation</h3>
+          <p class="text-ash text-sm mt-3 max-w-md">Retour sur l'exploit de nos Séniors qui ont fait trembler un club de division supérieure.</p>
+          <span class="inline-flex items-center gap-2 text-blood font-semibold text-sm mt-5">Lire l'article
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="#actu" class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel p-6 flex flex-col justify-between" data-rv style="transition-delay:.06s">
+        <div>
+          <span class="text-[10px] eyebrow text-blood">Vétérans</span>
+          <h3 class="display text-2xl text-bone mt-2 leading-tight">Champions de l'Essonne +35 !</h3>
+          <p class="text-sm text-ash mt-2">Nos vétérans décrochent la Coupe de l'Essonne au terme d'une saison exceptionnelle.</p>
+        </div>
+        <span class="text-xs text-ash mt-6 font-semibold">Compétition · Palmarès</span>
+      </a>
+
+      <a href="#inscription" class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-blood text-white p-6 flex flex-col justify-between" data-rv style="transition-delay:.12s">
+        <div>
+          <span class="text-[10px] eyebrow text-white/80">Recrutement</span>
+          <h3 class="display text-2xl mt-2 leading-tight">Inscriptions ouvertes — saison 2026/2027</h3>
+          <p class="text-sm text-white/85 mt-2">Rejoignez le FC MNVDB dès maintenant. Toutes catégories, filles et garçons.</p>
+        </div>
+        <span class="inline-flex items-center gap-2 font-semibold text-sm mt-6">Je m'inscris
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+
+      <a href="#actu" class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel p-6 flex flex-col justify-between" data-rv style="transition-delay:.06s">
+        <div>
+          <span class="text-[10px] eyebrow text-blood">Section féminine</span>
+          <h3 class="display text-2xl text-bone mt-2 leading-tight">Le foot féminin monte en puissance</h3>
+          <p class="text-sm text-ash mt-2">De plus en plus de licenciées : découvrez nos créneaux et venez essayer.</p>
+        </div>
+        <span class="text-xs text-ash mt-6 font-semibold">Club · Développement</span>
+      </a>
+
+      <a href="http://fcmnvdb.fr/boutique2023" target="_blank" rel="noopener" class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel p-6 flex flex-col justify-between" data-rv style="transition-delay:.12s">
+        <div>
+          <span class="text-[10px] eyebrow text-blood">Boutique</span>
+          <h3 class="display text-2xl text-bone mt-2 leading-tight">La nouvelle collection est arrivée</h3>
+          <p class="text-sm text-ash mt-2">Maillots, survêtements et accessoires aux couleurs du club, à commander en ligne.</p>
+        </div>
+        <span class="text-xs text-ash mt-6 font-semibold">Équipement · 2026</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSCRIPTION ================= -->
+<section id="inscription" class="relative py-24 sm:py-32 overflow-hidden">
+  <div class="absolute inset-0 sash opacity-[0.05]"></div>
+  <div class="glow w-[26rem] h-[26rem] bg-blood/25 left-1/4 top-0"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <!-- left -->
+    <div class="reveal" data-rv>
+      <p class="eyebrow text-blood text-xs mb-5">Inscription · Saison 2026–2027</p>
+      <h2 class="display text-4xl sm:text-6xl tighthead text-bone mb-6">
+        Deviens un <span class="text-blood">MNVDBois</span>,<br>dès 5 ans.
+      </h2>
+      <p class="text-ash leading-relaxed mb-8 max-w-md">
+        Rejoindre le FC MNVDB, c'est intégrer une famille de passionnés, progresser avec des
+        éducateurs diplômés, et vivre l'esprit d'équipe à chaque entraînement. Débutant ou confirmé,
+        fille ou garçon — ta place t'attend ici.
+      </p>
+      <ul class="space-y-3 mb-8">
+        <li class="flex items-center gap-3 text-bone font-semibold text-sm"><span class="w-2.5 h-2.5 bg-blood rotate-45 shrink-0"></span>Encadrement par des éducateurs diplômés FFF</li>
+        <li class="flex items-center gap-3 text-bone font-semibold text-sm"><span class="w-2.5 h-2.5 bg-blood rotate-45 shrink-0"></span>École de foot filles &amp; garçons dès 5 ans</li>
+        <li class="flex items-center gap-3 text-bone font-semibold text-sm"><span class="w-2.5 h-2.5 bg-blood rotate-45 shrink-0"></span>Équipement aux couleurs du club</li>
+        <li class="flex items-center gap-3 text-bone font-semibold text-sm"><span class="w-2.5 h-2.5 bg-blood rotate-45 shrink-0"></span>Séances d'essai gratuites toute l'année</li>
+      </ul>
+      <a href="mailto:fc.mnvdb@free.fr?subject=Demande%20de%20dossier%20d'inscription" class="btn btn-ghost px-6 py-3.5 rounded-full text-sm">
+        Télécharger le dossier
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- form -->
+    <div class="reveal" data-rv style="transition-delay:.1s">
+      <form id="joinForm" class="rounded-2xl border border-line bg-panel p-6 sm:p-8 border-t-4 border-t-blood shadow-[0_30px_60px_-30px_rgba(230,57,70,.4)]">
+        <h3 class="display text-2xl text-bone mb-6">Pré-inscription rapide</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block eyebrow text-[10px] text-ash mb-2" for="f-name">Prénom &amp; nom du joueur</label>
+            <input id="f-name" class="field" type="text" placeholder="Ex. Lucas Martin" required />
+          </div>
+          <div>
+            <label class="block eyebrow text-[10px] text-ash mb-2" for="f-email">Email du responsable</label>
+            <input id="f-email" class="field" type="email" placeholder="vous@exemple.fr" required />
+          </div>
+          <div>
+            <label class="block eyebrow text-[10px] text-ash mb-2" for="f-phone">Téléphone</label>
+            <input id="f-phone" class="field" type="tel" placeholder="06 00 00 00 00" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block eyebrow text-[10px] text-ash mb-2" for="f-cat">Catégorie souhaitée</label>
+            <select id="f-cat" class="field">
+              <option>École de foot (U6–U13)</option>
+              <option>Jeunes (U14–U18)</option>
+              <option>Séniors</option>
+              <option>Féminines</option>
+              <option>Vétérans / Loisir</option>
+              <option>Futsal</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-full mt-6 py-4 rounded-full text-base">
+          Envoyer ma demande
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p id="formMsg" class="hidden text-center text-sm mt-4 text-gold font-semibold"></p>
+        <p class="text-[11px] text-ash mt-4 text-center">Un membre du club vous recontacte sous 48h.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT / FOOTER ================= -->
+<footer id="contact" class="relative pt-24 pb-10 bg-coal border-t border-line overflow-hidden">
+  <div class="glow w-[24rem] h-[24rem] bg-rust/25 right-0 top-0"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 pb-16 border-b border-line">
+      <div class="reveal" data-rv>
+        <div class="flex items-center gap-3 mb-8">
+          <svg viewBox="0 0 44 48" class="w-12 h-12">
+            <path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="2"/>
+            <text x="22" y="30" text-anchor="middle" font-family="Anton" font-size="17" fill="#F3EFE7">M</text>
+          </svg>
+          <div>
+            <span class="block display text-2xl text-bone">FC MNVDB</span>
+            <span class="block text-[10px] eyebrow text-ash mt-1">Marcoussis · Nozay · Ville-du-Bois</span>
+          </div>
+        </div>
+
+        <div class="space-y-5 max-w-md">
+          <a href="https://maps.google.com/?q=78+Route+de+Nozay+91620+La+Ville-du-Bois" target="_blank" rel="noopener" class="group flex items-start gap-4">
+            <span class="mt-1 w-9 h-9 shrink-0 grid place-items-center rounded-full ring-1 ring-line text-blood group-hover:bg-blood group-hover:text-white transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </span>
+            <span class="text-sm text-ash group-hover:text-bone transition-colors"><span class="block text-bone font-semibold">Stade municipal</span>78 Route de Nozay, 91620 La Ville-du-Bois</span>
+          </a>
+          <a href="mailto:fc.mnvdb@free.fr" class="group flex items-start gap-4">
+            <span class="mt-1 w-9 h-9 shrink-0 grid place-items-center rounded-full ring-1 ring-line text-blood group-hover:bg-blood group-hover:text-white transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </span>
+            <span class="text-sm text-ash group-hover:text-bone transition-colors"><span class="block text-bone font-semibold">Email</span>fc.mnvdb@free.fr</span>
+          </a>
+          <div class="group flex items-start gap-4">
+            <span class="mt-1 w-9 h-9 shrink-0 grid place-items-center rounded-full ring-1 ring-line text-blood">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <span class="text-sm text-ash"><span class="block text-bone font-semibold">Secrétariat</span>Lun–Ven 10h–17h · Sam 10h–12h</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal grid sm:grid-cols-3 gap-8" data-rv style="transition-delay:.1s">
+        <div>
+          <p class="eyebrow text-[10px] text-ash mb-5">Navigation</p>
+          <ul class="space-y-3 text-sm font-semibold text-bone/85">
+            <li><a href="#club" class="nav-link">Le Club</a></li>
+            <li><a href="#equipes" class="nav-link">Nos Équipes</a></li>
+            <li><a href="#agenda" class="nav-link">Agenda</a></li>
+            <li><a href="#actu" class="nav-link">Actualités</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow text-[10px] text-ash mb-5">Le club</p>
+          <ul class="space-y-3 text-sm font-semibold text-bone/85">
+            <li><a href="#inscription" class="nav-link">Inscription</a></li>
+            <li><a href="http://fcmnvdb.fr/boutique2023" target="_blank" rel="noopener" class="nav-link">Boutique</a></li>
+            <li><a href="#" class="nav-link">Bénévoles</a></li>
+            <li><a href="#" class="nav-link">Partenaires</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow text-[10px] text-ash mb-5">Suivez-nous</p>
+          <div class="flex gap-3 mb-6">
+            <a href="https://www.facebook.com/FC.MNVDB/" target="_blank" rel="noopener" aria-label="Facebook" class="w-11 h-11 grid place-items-center rounded-full ring-1 ring-line text-bone hover:bg-blood hover:ring-blood hover:-translate-y-1 transition duration-300">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/fcmnvdb/" target="_blank" rel="noopener" aria-label="Instagram" class="w-11 h-11 grid place-items-center rounded-full ring-1 ring-line text-bone hover:bg-blood hover:ring-blood hover:-translate-y-1 transition duration-300">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
+          <p class="text-[11px] eyebrow text-ash leading-relaxed">Affilié FFF<br>District de l'Essonne</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ash">
+      <p>© <span id="year"></span> FC MNVDB — Football Club Marcoussis · Nozay · La Ville-du-Bois. Tous droits réservés.</p>
+      <p class="flex items-center gap-2">Fait avec <span class="text-blood">♥</span> dans l'Essonne (91)</p>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Nav background on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    nav.classList.toggle('bg-ink/85', window.scrollY > 30);
+    nav.classList.toggle('backdrop-blur-xl', window.scrollY > 30);
+    nav.classList.toggle('border-b', window.scrollY > 30);
+    nav.classList.toggle('border-line', window.scrollY > 30);
+    nav.classList.toggle('shadow-[0_10px_30px_-20px_rgba(0,0,0,.9)]', window.scrollY > 30);
+  };
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => menu.classList.toggle('hidden'));
+  document.querySelectorAll('.mobile-close').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+
+  // Inscription form (front-end only — wire to email/backend to receive submissions)
+  const form = document.getElementById('joinForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('formMsg');
+    msg.textContent = '✓ Merci ! Votre demande a bien été prise en compte.';
+    msg.classList.remove('hidden');
+    form.querySelectorAll('.field').forEach(f => f.value = '');
+  });
+
+  // ===== AGENDA — design du site, piloté par données =====
+  // Le calendrier / résultats / classement s'affichent dans le style du site,
+  // à partir du fichier agenda.json régénéré automatiquement par un robot GitHub
+  // Actions (aucune clé, aucun hébergement à payer). Voir README-AGENDA.md.
+  // Si le fichier est absent/injoignable, on affiche des données d'exemple.
+  const AGENDA_API_URL = 'agenda.json';
+
+  const AGENDA_SAMPLE = {
+    live: false,
+    competition: "Séniors D1 · District de l'Essonne",
+    months: [
+      { label: 'Août 2026', current: true, items: [
+        { type:'event', day:'23', wd:'Sam', title:'Reprise des entraînements — toutes catégories', time:'10:00', venue:'Stade de Nozay' },
+        { type:'match', day:'30', wd:'Sam', home:true, comp:'Match amical', team:'FC MNVDB', verb:'reçoit', opp:'US Longjumeau', time:'16:00', venue:'Stade de Nozay' },
+      ]},
+      { label: 'Septembre 2026', items: [
+        { type:'match', day:'07', wd:'Dim', home:true,  comp:'Séniors · D1',   team:'FC MNVDB',       verb:'reçoit',           opp:'US Palaiseau',      time:'15:00', venue:'Stade de Nozay' },
+        { type:'match', day:'14', wd:'Dim', home:false, comp:'Séniors · D1',   team:'FC MNVDB',       verb:'se déplace chez',  opp:'FC Orsay',          time:'15:00', venue:'Orsay' },
+        { type:'match', day:'20', wd:'Sam', home:true,  comp:'Féminines · D1', team:'Les Féminines',  verb:'reçoivent',        opp:'Boissy FC 91',      time:'15:30', venue:'La Ville-du-Bois' },
+        { type:'match', day:'28', wd:'Dim', home:false, comp:'Séniors · D1',   team:'FC MNVDB',       verb:'se déplace chez',  opp:'ES Chilly-Mazarin', time:'15:00', venue:'Chilly-Mazarin' },
+      ]},
+      { label: 'Octobre 2026', items: [
+        { type:'match', day:'05', wd:'Dim', home:true,  comp:'Séniors · D1', team:'FC MNVDB', verb:'reçoit',          opp:'AS Villebon',  time:'15:00', venue:'Stade de Nozay' },
+        { type:'match', day:'12', wd:'Dim', home:false, comp:'Séniors · D1', team:'FC MNVDB', verb:'se déplace chez', opp:'FC Villejust', time:'15:00', venue:'Villejust' },
+      ]},
+    ],
+    results: [
+      { home:'FC MNVDB',   score:'3 – 1', away:'US Longjumeau', date:'31 mai', out:'V' },
+      { home:'AS Villebon', score:'0 – 2', away:'FC MNVDB',     date:'24 mai', out:'V' },
+      { home:'FC MNVDB',   score:'2 – 2', away:'FC Villejust',  date:'17 mai', out:'N' },
+    ],
+    standings: [
+      { pos:1, team:'US Palaiseau',      j:18, g:13, n:3, p:2, pts:42 },
+      { pos:2, team:'FC Orsay',          j:18, g:11, n:4, p:3, pts:37 },
+      { pos:3, team:'FC MNVDB',          j:18, g:10, n:5, p:3, pts:35, me:true },
+      { pos:4, team:'ES Chilly-Mazarin', j:18, g:9,  n:4, p:5, pts:31 },
+      { pos:5, team:'AS Villebon',       j:18, g:8,  n:3, p:7, pts:27 },
+      { pos:6, team:'FC Villejust',      j:18, g:6,  n:5, p:7, pts:23 },
+    ],
+  };
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const shield = 'clip-path:polygon(50% 0,100% 22%,100% 72%,50% 100%,0 72%,0 22%)';
+
+  function matchCard(m) {
+    if (m.type === 'event') {
+      return '<div class="fixture flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-xl border border-line bg-panel/60 border-l-4 border-l-gold p-4 sm:px-5">'
+        + '<div class="flex sm:flex-col sm:w-20 shrink-0 items-baseline sm:items-center gap-2 sm:gap-0"><span class="display text-2xl text-bone leading-none">'+esc(m.day)+'</span><span class="text-[11px] eyebrow text-gold mt-0.5">'+esc(m.wd)+'</span></div>'
+        + '<div class="flex-1"><div class="flex items-center gap-2 mb-1.5"><span class="text-[10px] eyebrow px-2 py-0.5 rounded-full bg-gold/15 text-gold">Événement club</span></div><p class="font-bold text-bone leading-snug">'+esc(m.title)+'</p></div>'
+        + '<div class="sm:text-right shrink-0"><div class="display text-lg text-bone">'+esc(m.time)+'</div><div class="text-[11px] text-ash">'+esc(m.venue)+'</div></div></div>';
+    }
+    const badge = m.home
+      ? '<span class="text-[10px] eyebrow px-2 py-0.5 rounded-full bg-blood/15 text-bone inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blood"></span>Domicile</span>'
+      : '<span class="text-[10px] eyebrow px-2 py-0.5 rounded-full ring-1 ring-line text-ash inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ring-1 ring-ash"></span>Extérieur</span>';
+    return '<div class="fixture flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-xl border border-line bg-panel/60 border-l-4 border-l-blood p-4 sm:px-5">'
+      + '<div class="flex sm:flex-col sm:w-20 shrink-0 items-baseline sm:items-center gap-2 sm:gap-0"><span class="display text-2xl text-bone leading-none">'+esc(m.day)+'</span><span class="text-[11px] eyebrow text-blood mt-0.5">'+esc(m.wd)+'</span></div>'
+      + '<div class="flex-1"><div class="flex flex-wrap items-center gap-2 mb-1.5">'+badge+'<span class="text-[10px] eyebrow text-ash">'+esc(m.comp)+'</span></div><p class="font-bold text-bone leading-snug">'+esc(m.team)+' <span class="text-ash font-medium">'+esc(m.verb)+'</span> '+esc(m.opp)+'</p></div>'
+      + '<div class="sm:text-right shrink-0"><div class="display text-lg text-bone">'+esc(m.time)+'</div><div class="text-[11px] text-ash">'+esc(m.venue)+'</div></div></div>';
+  }
+
+  function resultCard(r) {
+    const map = { V:['bg-emerald-500/15 text-emerald-400','Victoire'], N:['bg-gold/15 text-gold','Match nul'], D:['bg-blood/15 text-blood','Défaite'] };
+    const kv = map[r.out] || map.N;
+    return '<div class="fixture flex items-center gap-3 rounded-xl border border-line bg-panel/60 p-3.5 sm:px-4"><span class="text-[10px] eyebrow px-2 py-1 rounded-md '+kv[0]+' shrink-0" title="'+kv[1]+'">'+esc(r.out)+'</span><p class="flex-1 text-sm font-semibold text-bone leading-snug">'+esc(r.home)+' <span class="text-blood">'+esc(r.score)+'</span> '+esc(r.away)+'</p><span class="text-[11px] eyebrow text-ash shrink-0">'+esc(r.date)+'</span></div>';
+  }
+
+  function standRow(s) {
+    const name = s.me
+      ? '<td class="px-4 py-3 flex items-center gap-2 text-bone font-bold"><span class="w-4 h-5 bg-blood inline-block" style="'+shield+'"></span>'+esc(s.team)+'</td>'
+      : '<td class="px-4 py-3 text-bone">'+esc(s.team)+'</td>';
+    return '<tr class="'+(s.me?'bg-blood/10 text-bone':'text-ash')+'"><td class="py-3 px-4 '+(s.me?'text-blood':'')+'">'+esc(s.pos)+'</td>'+name
+      + '<td class="px-3 py-3 text-center">'+esc(s.j)+'</td><td class="px-3 py-3 text-center">'+esc(s.g)+'</td><td class="px-3 py-3 text-center">'+esc(s.n)+'</td><td class="px-3 py-3 text-center">'+esc(s.p)+'</td>'
+      + '<td class="px-4 py-3 text-center '+(s.me?'text-blood font-bold':'text-bone')+'">'+esc(s.pts)+'</td></tr>';
+  }
+
+  function renderAgenda(data) {
+    const root = document.getElementById('agendaRoot');
+    if (!root) return;
+    const monthTabs = data.months.map((m, i) =>
+      '<button class="tab-btn whitespace-nowrap" role="tab" aria-selected="'+(i===0)+'" data-tab="m'+i+'">'
+      + ((i===0 && m.current) ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-blood mr-2 align-middle"></span>' : '')
+      + esc(m.label.split(' ')[0]) + '</button>').join('');
+    const monthPanels = data.months.map((m, i) =>
+      '<div class="tab-panel" id="panel-m'+i+'" role="tabpanel"'+(i===0?'':' hidden')+'>'
+      + '<div class="flex items-center gap-3 mb-4"><h3 class="display text-xl text-bone">'+esc(m.label)+'</h3>'
+      + (m.current ? '<span class="text-[10px] eyebrow text-blood px-2.5 py-1 rounded-full bg-blood/10 ring-1 ring-blood/30">Ce mois-ci</span>' : '')
+      + '</div><div class="space-y-2.5">'+m.items.map(matchCard).join('')+'</div></div>').join('');
+    const liveTag = data.live ? '<span class="ml-auto hidden sm:inline-flex items-center gap-1.5 text-[10px] eyebrow text-emerald-400 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Live FFF</span>' : '';
+    root.innerHTML =
+      '<div class="flex items-center gap-6 sm:gap-8 border-b border-line mb-8 overflow-x-auto no-scrollbar" role="tablist" aria-label="Agenda du club">'
+      + monthTabs
+      + '<button class="tab-btn whitespace-nowrap" role="tab" aria-selected="false" data-tab="resultats">Résultats</button>'
+      + '<button class="tab-btn whitespace-nowrap" role="tab" aria-selected="false" data-tab="classement">Classement</button>'
+      + liveTag + '</div>'
+      + monthPanels
+      + '<div class="tab-panel" id="panel-resultats" role="tabpanel" hidden><h3 class="display text-xl text-bone mb-4">Derniers résultats</h3><div class="space-y-2.5 max-w-2xl">'+data.results.map(resultCard).join('')+'</div></div>'
+      + '<div class="tab-panel" id="panel-classement" role="tabpanel" hidden><div class="flex items-center justify-between mb-4"><h3 class="display text-xl text-bone">Classement</h3><span class="text-[10px] eyebrow text-ash">'+esc(data.competition)+'</span></div>'
+      + '<div class="overflow-x-auto rounded-xl border border-line"><table class="w-full text-sm min-w-[520px]"><thead><tr class="text-left eyebrow text-[10px] text-ash bg-panel/80"><th class="py-3 px-4">#</th><th class="py-3 px-4">Équipe</th><th class="py-3 px-3 text-center">J</th><th class="py-3 px-3 text-center">G</th><th class="py-3 px-3 text-center">N</th><th class="py-3 px-3 text-center">P</th><th class="py-3 px-4 text-center">Pts</th></tr></thead><tbody class="divide-y divide-line font-semibold">'+data.standings.map(standRow).join('')+'</tbody></table></div></div>';
+
+    const tabs = root.querySelectorAll('.tab-btn');
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+      tab.setAttribute('aria-selected', 'true');
+      root.querySelectorAll('.tab-panel').forEach(p => p.hidden = true);
+      const el = root.querySelector('#panel-' + tab.dataset.tab);
+      if (el) el.hidden = false;
+    }));
+
+    const note = document.getElementById('agendaNote');
+    if (note) {
+      note.innerHTML = data.live
+        ? '<svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Données en direct depuis la <a href="https://www.fff.fr/competition/club/551438-f-c-marcoussis-nozay-la-ville-du-bois/information.html" target="_blank" rel="noopener" class="text-blood underline underline-offset-2 hover:text-ember">FFF</a>, mises à jour automatiquement.'
+        : '<svg class="w-4 h-4 text-blood shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg> Données d’exemple — la connexion en direct à la <a href="https://www.fff.fr/competition/club/551438-f-c-marcoussis-nozay-la-ville-du-bois/information.html" target="_blank" rel="noopener" class="text-blood underline underline-offset-2 hover:text-ember">FFF</a> s’active via l’API (voir README-AGENDA.md).';
+    }
+  }
+
+  async function loadAgenda() {
+    let data = AGENDA_SAMPLE;
+    if (AGENDA_API_URL) {
+      try {
+        const bust = (AGENDA_API_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
+        const r = await fetch(AGENDA_API_URL + bust, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+        if (r.ok) { data = await r.json(); }   // le fichier porte lui-même son drapeau "live"
+      } catch (e) { /* fichier indisponible → on garde les données d'exemple */ }
+    }
+    renderAgenda(data);
+  }
+  loadAgenda();
+
+  // Reveal on scroll — with graceful fallback
+  const reveals = document.querySelectorAll('.reveal');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => { el.style.transitionDelay = '0ms'; el.classList.add('in'); });
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(el => io.observe(el));
+  }
+</script>
+</body>
+</html>

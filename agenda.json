@@ -1,0 +1,44 @@
+{
+  "live": false,
+  "updatedAt": "",
+  "competition": "Séniors D1 · District de l'Essonne",
+  "months": [
+    {
+      "label": "Août 2026",
+      "current": true,
+      "items": [
+        { "type": "event", "day": "23", "wd": "Sam", "title": "Reprise des entraînements — toutes catégories", "time": "10:00", "venue": "Stade de Nozay" },
+        { "type": "match", "day": "30", "wd": "Sam", "home": true, "comp": "Match amical", "team": "FC MNVDB", "verb": "reçoit", "opp": "US Longjumeau", "time": "16:00", "venue": "Stade de Nozay" }
+      ]
+    },
+    {
+      "label": "Septembre 2026",
+      "items": [
+        { "type": "match", "day": "07", "wd": "Dim", "home": true,  "comp": "Séniors · D1",   "team": "FC MNVDB",      "verb": "reçoit",          "opp": "US Palaiseau",      "time": "15:00", "venue": "Stade de Nozay" },
+        { "type": "match", "day": "14", "wd": "Dim", "home": false, "comp": "Séniors · D1",   "team": "FC MNVDB",      "verb": "se déplace chez", "opp": "FC Orsay",          "time": "15:00", "venue": "Orsay" },
+        { "type": "match", "day": "20", "wd": "Sam", "home": true,  "comp": "Féminines · D1", "team": "Les Féminines", "verb": "reçoivent",       "opp": "Boissy FC 91",      "time": "15:30", "venue": "La Ville-du-Bois" },
+        { "type": "match", "day": "28", "wd": "Dim", "home": false, "comp": "Séniors · D1",   "team": "FC MNVDB",      "verb": "se déplace chez", "opp": "ES Chilly-Mazarin", "time": "15:00", "venue": "Chilly-Mazarin" }
+      ]
+    },
+    {
+      "label": "Octobre 2026",
+      "items": [
+        { "type": "match", "day": "05", "wd": "Dim", "home": true,  "comp": "Séniors · D1", "team": "FC MNVDB", "verb": "reçoit",          "opp": "AS Villebon",  "time": "15:00", "venue": "Stade de Nozay" },
+        { "type": "match", "day": "12", "wd": "Dim", "home": false, "comp": "Séniors · D1", "team": "FC MNVDB", "verb": "se déplace chez", "opp": "FC Villejust", "time": "15:00", "venue": "Villejust" }
+      ]
+    }
+  ],
+  "results": [
+    { "home": "FC MNVDB",    "score": "3 – 1", "away": "US Longjumeau", "date": "31 mai", "out": "V" },
+    { "home": "AS Villebon", "score": "0 – 2", "away": "FC MNVDB",      "date": "24 mai", "out": "V" },
+    { "home": "FC MNVDB",    "score": "2 – 2", "away": "FC Villejust",  "date": "17 mai", "out": "N" }
+  ],
+  "standings": [
+    { "pos": 1, "team": "US Palaiseau",      "j": 18, "g": 13, "n": 3, "p": 2, "pts": 42 },
+    { "pos": 2, "team": "FC Orsay",          "j": 18, "g": 11, "n": 4, "p": 3, "pts": 37 },
+    { "pos": 3, "team": "FC MNVDB",          "j": 18, "g": 10, "n": 5, "p": 3, "pts": 35, "me": true },
+    { "pos": 4, "team": "ES Chilly-Mazarin", "j": 18, "g": 9,  "n": 4, "p": 5, "pts": 31 },
+    { "pos": 5, "team": "AS Villebon",       "j": 18, "g": 8,  "n": 3, "p": 7, "pts": 27 },
+    { "pos": 6, "team": "FC Villejust",      "j": 18, "g": 6,  "n": 5, "p": 7, "pts": 23 }
+  ]
+}
