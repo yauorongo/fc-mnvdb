@@ -23,13 +23,22 @@ const EQUIPE_ID = process.env.FFF_EQUIPE_ID || ''; // équipe Séniors 1 (calend
 const POULE_ID  = process.env.FFF_POULE_ID  || ''; // poule (classement)
 
 const DOFA = 'https://api-dofa.prd-aws.fff.fr';
+
+// En-têtes "navigateur" pour éviter les blocages 403 côté FFF.
+const BROWSER = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
+  'Accept': 'application/json, text/plain, */*',
+  'Accept-Language': 'fr-FR,fr;q=0.9',
+  'Referer': 'https://www.fff.fr/',
+  'Origin': 'https://www.fff.fr',
+};
 const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const MOIS_CAP = MOIS.map(m => m[0].toUpperCase() + m.slice(1));
 const JOURS = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
 const pad = n => String(n).padStart(2, '0');
 
 async function getToken() {
-  const r = await fetch('https://www.fff.fr/api/dofa/token', { headers: { 'Accept': 'application/json' } });
+  const r = await fetch('https://www.fff.fr/api/dofa/token', { headers: { ...BROWSER } });
   if (!r.ok) throw new Error('jeton DOFA → HTTP ' + r.status);
   const j = await r.json();
   const token = j.token || j.access_token || (typeof j === 'string' ? j : '');
@@ -38,7 +47,7 @@ async function getToken() {
 }
 
 async function api(path, token) {
-  const r = await fetch(DOFA + path, { headers: { Authorization: 'Bearer ' + token, Accept: 'application/json' } });
+  const r = await fetch(DOFA + path, { headers: { ...BROWSER, Authorization: 'Bearer ' + token } });
   if (!r.ok) throw new Error('DOFA ' + path + ' → HTTP ' + r.status);
   return r.json();
 }
