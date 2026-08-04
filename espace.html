@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Espace Club — FC MNVDB</title>
+<meta name="description" content="Plateforme de gestion du FC MNVDB — joueurs, matchs, notations, planning, convocations et messagerie." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#09090B', coal:'#0F0F12', panel:'#16161A', panel2:'#1C1C21', line:'#26262C', blood:'#E63946', ember:'#FF4D5A', rust:'#B32330', gold:'#F4A261', mint:'#34D399', sky:'#5EB0EF', bone:'#F3EFE7', ash:'#9A9AA2' },
+    fontFamily: { display:['Anton','sans-serif'], alt:['Archivo','sans-serif'], body:['Manrope','sans-serif'] },
+  } } };
+</script>
+<style>
+  :root { --blood:#E63946; }
+  html { scroll-behavior:smooth; }
+  body { background:#09090B; color:#F3EFE7; font-family:'Manrope',sans-serif; }
+  ::selection { background:var(--blood); color:#fff; }
+  .display { font-family:'Anton',sans-serif; letter-spacing:.01em; text-transform:uppercase; line-height:.95; }
+  .eyebrow { font-family:'Archivo',sans-serif; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
+  ::-webkit-scrollbar{ width:10px;height:10px } ::-webkit-scrollbar-thumb{ background:#26262c;border-radius:8px } ::-webkit-scrollbar-track{ background:transparent }
+  .nav-item{ transition:background-color .2s, color .2s; }
+  .nav-item.active{ background:linear-gradient(90deg, rgba(230,57,70,.16), transparent); color:#fff; box-shadow:inset 3px 0 0 var(--blood); }
+  .card{ background:#16161A; border:1px solid #26262C; border-radius:1rem; }
+  .btn{ display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;transition:transform .25s cubic-bezier(.2,.8,.2,1), background-color .2s, box-shadow .25s; }
+  .btn:active{ transform:translateY(1px) }
+  .btn-red{ background:var(--blood);color:#fff;box-shadow:0 8px 24px -10px rgba(230,57,70,.7) } .btn-red:hover{ background:#FF4D5A;transform:translateY(-1px) }
+  .btn-ghost{ box-shadow:inset 0 0 0 1px #33333a;color:#F3EFE7 } .btn-ghost:hover{ background:#1C1C21 }
+  .chip{ font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.62rem }
+  .view{ animation:fade .35s ease both } @keyframes fade{ from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+  .avatar{ display:grid;place-items:center;font-family:'Archivo',sans-serif;font-weight:800;color:#fff;flex:none }
+  .bar{ height:6px;border-radius:99px;background:#26262C;overflow:hidden } .bar>span{ display:block;height:100%;border-radius:99px }
+  .msg-in,.msg-out{ max-width:78%;padding:.6rem .85rem;border-radius:1rem;font-size:.9rem;line-height:1.35 }
+  .msg-in{ background:#1C1C21;border:1px solid #26262C;border-bottom-left-radius:.25rem }
+  .msg-out{ background:var(--blood);color:#fff;border-bottom-right-radius:.25rem;margin-left:auto }
+  input,select,textarea{ font-family:inherit }
+  .field{ width:100%;background:#0c0c0e;border:1px solid #26262C;border-radius:.6rem;padding:.6rem .8rem;color:#F3EFE7;font-size:.9rem }
+  .field:focus{ outline:none;border-color:var(--blood);box-shadow:0 0 0 3px rgba(230,57,70,.15) }
+  [x-hide]{ display:none !important }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- ===================== LOGIN ===================== -->
+<div id="login" class="fixed inset-0 z-50 flex items-center justify-center p-5"
+     style="background:radial-gradient(1200px 600px at 70% -10%, rgba(230,57,70,.18), transparent 60%), #09090B">
+  <div class="w-full max-w-md card p-7 sm:p-9" style="box-shadow:0 40px 90px -40px rgba(230,57,70,.4)">
+    <div class="flex items-center gap-3 mb-7">
+      <svg viewBox="0 0 44 48" class="w-11 h-11"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="2"/><text x="22" y="30" text-anchor="middle" font-family="Anton" font-size="17" fill="#F3EFE7">M</text></svg>
+      <div><p class="display text-xl text-bone leading-none">Espace Club</p><p class="eyebrow text-[9px] text-ash mt-1">FC MNVDB · Marcoussis Nozay Ville-du-Bois</p></div>
+    </div>
+    <p class="text-sm text-ash mb-5">Connectez-vous à la plateforme. <span class="text-gold font-semibold">Démo</span> — choisissez un rôle pour explorer.</p>
+
+    <label class="eyebrow text-[10px] text-ash">Je suis…</label>
+    <div class="grid grid-cols-3 gap-2 mt-2 mb-5" id="roleTabs">
+      <button data-role="Admin"  class="role-tab btn btn-ghost py-2.5 rounded-lg text-sm">Admin</button>
+      <button data-role="Coach"  class="role-tab btn btn-red py-2.5 rounded-lg text-sm">Coach</button>
+      <button data-role="Parent" class="role-tab btn btn-ghost py-2.5 rounded-lg text-sm">Parent</button>
+    </div>
+    <label class="eyebrow text-[10px] text-ash">E-mail</label>
+    <input class="field mt-1 mb-3" id="loginEmail" value="coach@fcmnvdb.fr" />
+    <label class="eyebrow text-[10px] text-ash">Mot de passe</label>
+    <input class="field mt-1 mb-5" type="password" value="demo1234" />
+    <button class="btn btn-red w-full py-3 rounded-lg" onclick="doLogin()">Entrer dans l'espace club →</button>
+    <a href="index.html" class="block text-center text-xs text-ash mt-4 hover:text-bone">← Retour au site public</a>
+  </div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app" x-hide class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed lg:static z-40 inset-y-0 left-0 w-64 bg-coal border-r border-line flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <div class="h-16 flex items-center gap-2.5 px-5 border-b border-line">
+      <svg viewBox="0 0 44 48" class="w-8 h-8"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="2"/><text x="22" y="30" text-anchor="middle" font-family="Anton" font-size="17" fill="#F3EFE7">M</text></svg>
+      <div><p class="display text-base text-bone leading-none">MNVDB</p><p class="eyebrow text-[8px] text-ash">Espace Club</p></div>
+    </div>
+    <nav class="flex-1 py-4 px-3 space-y-1 overflow-y-auto" id="nav"></nav>
+    <div class="p-3 border-t border-line">
+      <div class="flex items-center gap-3 px-2 py-2">
+        <div class="avatar w-9 h-9 rounded-full text-xs" style="background:#B32330" id="meAvatar">CT</div>
+        <div class="min-w-0"><p class="text-sm font-bold text-bone truncate" id="meName">Coach</p><p class="text-[11px] text-ash truncate" id="meRole">—</p></div>
+        <button onclick="logout()" title="Déconnexion" class="ml-auto text-ash hover:text-blood"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 12H3m0 0l4-4m-4 4l4 4M13 4h6a1 1 0 011 1v14a1 1 0 01-1 1h-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </aside>
+  <div id="scrim" onclick="toggleSidebar(false)" x-hide class="fixed inset-0 bg-black/60 z-30 lg:hidden"></div>
+
+  <!-- Main -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-16 border-b border-line bg-ink/80 backdrop-blur sticky top-0 z-20 flex items-center gap-3 px-4 sm:px-6">
+      <button onclick="toggleSidebar(true)" class="lg:hidden text-bone"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg></button>
+      <h1 class="display text-xl sm:text-2xl text-bone" id="pageTitle">Tableau de bord</h1>
+      <div class="ml-auto flex items-center gap-2 sm:gap-3">
+        <div class="hidden sm:flex items-center gap-2 bg-panel border border-line rounded-full px-3 py-1.5 w-56">
+          <svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          <input class="bg-transparent text-sm w-full focus:outline-none placeholder:text-ash" placeholder="Rechercher un joueur…" oninput="quickSearch(this.value)"/>
+        </div>
+        <button class="relative w-10 h-10 grid place-items-center rounded-full border border-line text-bone hover:bg-panel">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-blood"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto" id="content"></main>
+  </div>
+</div>
+
+<script>
+/* ============================ DONNÉES (démo) ============================ */
+const AV = ['#B32330','#1f6f54','#2b4a8b','#8a5a12','#5a2b8b','#0f6f6f','#8b2b5a','#4a5a12'];
+const PLAYERS = [
+  { id:1, name:'Lucas Martin',    cat:'U15', pos:'Attaquant',  num:9,  rating:8.2, matches:14, goals:12, assists:5, presence:94, injured:false, attrs:{Tir:88,Vitesse:84,Passe:72,Défense:40,Physique:70,Technique:82} },
+  { id:2, name:'Yanis Benali',    cat:'U15', pos:'Milieu',     num:8,  rating:7.6, matches:14, goals:4,  assists:9, presence:97, injured:false, attrs:{Tir:66,Vitesse:78,Passe:88,Défense:70,Physique:68,Technique:84} },
+  { id:3, name:'Théo Rousseau',   cat:'U15', pos:'Défenseur',  num:4,  rating:7.1, matches:13, goals:1,  assists:2, presence:90, injured:false, attrs:{Tir:40,Vitesse:72,Passe:70,Défense:86,Physique:82,Technique:64} },
+  { id:4, name:'Adam Cissé',      cat:'U15', pos:'Gardien',    num:1,  rating:7.8, matches:14, goals:0,  assists:0, presence:99, injured:false, attrs:{Tir:20,Vitesse:60,Passe:66,Défense:88,Physique:80,Technique:70} },
+  { id:5, name:'Nathan Petit',    cat:'U13', pos:'Ailier',     num:7,  rating:7.4, matches:12, goals:7,  assists:6, presence:88, injured:true,  attrs:{Tir:76,Vitesse:90,Passe:70,Défense:44,Physique:58,Technique:80} },
+  { id:6, name:'Emma Garnier',    cat:'F U15',pos:'Milieu',    num:10, rating:8.0, matches:13, goals:6,  assists:8, presence:95, injured:false, attrs:{Tir:74,Vitesse:80,Passe:86,Défense:64,Physique:62,Technique:88} },
+  { id:7, name:'Rayan Faure',     cat:'U13', pos:'Défenseur',  num:5,  rating:6.9, matches:11, goals:0,  assists:1, presence:85, injured:false, attrs:{Tir:38,Vitesse:70,Passe:66,Défense:82,Physique:74,Technique:60} },
+  { id:8, name:'Léa Dubois',      cat:'F U15',pos:'Attaquante', num:11, rating:7.9, matches:12, goals:10, assists:3, presence:92, injured:false, attrs:{Tir:86,Vitesse:82,Passe:68,Défense:42,Physique:64,Technique:80} },
+];
+const MATCHES = [
+  { id:1, date:'2026-09-07', opp:'US Palaiseau',      home:true,  comp:'U15 · D1', status:'à venir', time:'15:00', venue:'Stade de Nozay' },
+  { id:2, date:'2026-09-14', opp:'FC Orsay',          home:false, comp:'U15 · D1', status:'à venir', time:'15:00', venue:'Orsay' },
+  { id:3, date:'2026-05-31', opp:'US Longjumeau',     home:true,  comp:'U15 · D1', status:'joué', score:'3 – 1', result:'V' },
+  { id:4, date:'2026-05-24', opp:'AS Villebon',       home:false, comp:'U15 · D1', status:'joué', score:'0 – 2', result:'V' },
+  { id:5, date:'2026-05-17', opp:'FC Villejust',      home:true,  comp:'U15 · D1', status:'joué', score:'2 – 2', result:'N' },
+];
+const REGISTRATIONS = [
+  { name:'Lucas Martin', cat:'U15', parent:'S. Martin', amount:180, status:'Payé',      date:'12 août' },
+  { name:'Inès Lopez',   cat:'U11', parent:'M. Lopez',  amount:170, status:'Payé',      date:'12 août' },
+  { name:'Noah Bernard', cat:'U13', parent:'A. Bernard',amount:175, status:'En attente',date:'11 août' },
+  { name:'Sofia Khelif', cat:'F U15',parent:'K. Khelif',amount:180, status:'Payé',      date:'10 août' },
+  { name:'Tom Girard',   cat:'U9',  parent:'P. Girard', amount:160, status:'Remboursé', date:'09 août' },
+];
+let MESSAGES = JSON.parse(localStorage.getItem('mnvdb_msgs') || 'null') || [
+  { from:'Karim (Coach U15)', me:false, text:'Salut le staff 👋 Compo prête pour dimanche ?', time:'09:12' },
+  { from:'Sophie (Coach F)',  me:false, text:'Oui de mon côté. Emma revient de blessure, je la mets remplaçante.', time:'09:15' },
+  { from:'Moi',               me:true,  text:'Parfait. Je gère les convocations U15 ce soir.', time:'09:18' },
+  { from:'David (Adjoint)',   me:false, text:'Terrain B réservé pour l\'échauffement 14h.', time:'09:24' },
+];
+const CONVOC = {}; // matchId -> {playerId: 'oui'|'non'|null}
+
+/* ============================ ÉTAT ============================ */
+let ME = { role:'Coach', name:'Karim Traoré', initials:'KT' };
+const initials = n => n.replace(/\([^)]*\)/g,'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const save = () => localStorage.setItem('mnvdb_msgs', JSON.stringify(MESSAGES));
+
+const NAV = [
+  { id:'dashboard',    label:'Tableau de bord', icon:'M3 12l9-9 9 9M5 10v10h14V10' },
+  { id:'joueurs',      label:'Joueurs',         icon:'M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M9 7a4 4 0 108 0 4 4 0 00-8 0' },
+  { id:'matchs',       label:'Matchs & notes',  icon:'M12 2a10 10 0 100 20 10 10 0 000-20M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20' },
+  { id:'planning',     label:'Planning',        icon:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z' },
+  { id:'convocations', label:'Convocations',    icon:'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z' },
+  { id:'messagerie',   label:'Messagerie',      icon:'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z' },
+  { id:'inscriptions', label:'Inscriptions',    icon:'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 7a4 4 0 108 0 4 4 0 00-8 0M19 8v6M22 11h-6', admin:true },
+];
+
+/* ============================ RENDER HELPERS ============================ */
+const el = (h) => { const t=document.createElement('template'); t.innerHTML=h.trim(); return t.content.firstChild; };
+function avatar(name, size=40, i=0){ return `<div class="avatar rounded-full" style="width:${size}px;height:${size}px;font-size:${size*0.36}px;background:${AV[i%AV.length]}">${initials(name)}</div>`; }
+function ratingColor(r){ return r>=8?'#34D399':r>=7?'#F4A261':'#E63946'; }
+function kpi(label,val,sub,accent){ return `<div class="card p-5"><p class="eyebrow text-[10px] text-ash mb-2">${label}</p><p class="display text-4xl" style="color:${accent||'#F3EFE7'}">${val}</p><p class="text-xs text-ash mt-1">${sub}</p></div>`; }
+
+/* ============================ VIEWS ============================ */
+function viewDashboard(){
+  const next = MATCHES.find(m=>m.status==='à venir');
+  const wins = MATCHES.filter(m=>m.result==='V').length;
+  return `<div class="view space-y-6">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      ${kpi('Licenciés actifs','127','+8 cette saison','#F3EFE7')}
+      ${kpi('Présence moy.','92%','30 derniers jours','#34D399')}
+      ${kpi('Paiements en attente','3','sur 130 inscrits','#F4A261')}
+      ${kpi('Bilan U15','5V 2N 1D','Séniors D1 · 3e','#E63946')}
+    </div>
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="card p-6 lg:col-span-2">
+        <div class="flex items-center justify-between mb-4"><p class="eyebrow text-[11px] text-blood">Prochain match</p><span class="chip text-ash">${next.comp}</span></div>
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3"><div class="avatar w-14 h-14 rounded-xl" style="background:#B32330;font-size:18px">MN</div><div><p class="font-bold text-bone">FC MNVDB</p><p class="text-xs text-ash">${next.home?'Domicile':'Extérieur'}</p></div></div>
+          <div class="text-center"><p class="display text-2xl text-ash">VS</p><p class="text-xs text-blood eyebrow mt-1">${new Date(next.date).toLocaleDateString('fr-FR',{day:'2-digit',month:'short'})} · ${next.time}</p></div>
+          <div class="flex items-center gap-3 flex-row-reverse text-right"><div class="avatar w-14 h-14 rounded-xl" style="background:#26262C;font-size:16px">${initials(next.opp)}</div><div><p class="font-bold text-bone">${next.opp}</p><p class="text-xs text-ash">${next.venue}</p></div></div>
+        </div>
+        <div class="mt-5 flex gap-3"><button class="btn btn-red px-4 py-2.5 rounded-lg text-sm" onclick="go('convocations')">Préparer la convocation</button><button class="btn btn-ghost px-4 py-2.5 rounded-lg text-sm" onclick="go('planning')">Voir le planning</button></div>
+      </div>
+      <div class="card p-6">
+        <p class="eyebrow text-[11px] text-blood mb-4">Présence à l'entraînement</p>
+        ${['Lun','Mer','Ven','Sam'].map((d,i)=>{const v=[88,92,79,96][i];return `<div class="mb-3"><div class="flex justify-between text-xs mb-1"><span class="text-ash">${d}</span><span class="text-bone font-bold">${v}%</span></div><div class="bar"><span style="width:${v}%;background:${v>=90?'#34D399':v>=80?'#F4A261':'#E63946'}"></span></div></div>`;}).join('')}
+      </div>
+    </div>
+    <div class="card p-6">
+      <p class="eyebrow text-[11px] text-blood mb-4">Activité récente</p>
+      <div class="space-y-3">
+        ${[['Karim a noté 4 joueurs','Match vs Longjumeau','il y a 2h','#F4A261'],
+           ['Nouveau paiement reçu — Inès Lopez','Inscription U11','il y a 5h','#34D399'],
+           ['Convocation envoyée à 14 joueurs','U15 vs Palaiseau','hier','#E63946'],
+           ['Sophie a ajouté une vidéo','But d\'Emma','hier','#5EB0EF']].map(a=>`
+          <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full" style="background:${a[3]}"></span><p class="text-sm text-bone flex-1">${a[0]} <span class="text-ash">· ${a[1]}</span></p><span class="text-xs text-ash">${a[2]}</span></div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function viewJoueurs(filter=''){
+  const list = PLAYERS.filter(p=>p.name.toLowerCase().includes(filter.toLowerCase()));
+  return `<div class="view">
+    <div class="flex flex-wrap gap-2 mb-5" id="catFilter">
+      ${['Tous','U13','U15','F U15'].map((c,i)=>`<button onclick="filterCat('${c}',event)" class="btn ${i===0?'btn-red':'btn-ghost'} px-4 py-2 rounded-full text-sm cat-btn">${c}</button>`).join('')}
+      <button class="btn btn-ghost px-4 py-2 rounded-full text-sm ml-auto"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Ajouter un joueur</button>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="playerGrid">
+      ${list.map((p,i)=>`
+        <button onclick="openPlayer(${p.id})" class="card p-5 text-left hover:border-blood/60 transition-colors group">
+          <div class="flex items-start justify-between mb-4">
+            ${avatar(p.name,52,i)}
+            <div class="text-right"><p class="display text-2xl" style="color:${ratingColor(p.rating)}">${p.rating}</p><p class="chip text-ash">Note moy.</p></div>
+          </div>
+          <p class="font-bold text-bone group-hover:text-blood transition-colors">${p.name} ${p.injured?'<span title="Blessé">🩹</span>':''}</p>
+          <p class="text-xs text-ash mb-3">#${p.num} · ${p.pos} · ${p.cat}</p>
+          <div class="grid grid-cols-3 gap-2 text-center pt-3 border-t border-line">
+            <div><p class="font-bold text-bone text-sm">${p.goals}</p><p class="chip text-ash">Buts</p></div>
+            <div><p class="font-bold text-bone text-sm">${p.assists}</p><p class="chip text-ash">Passes</p></div>
+            <div><p class="font-bold text-bone text-sm">${p.presence}%</p><p class="chip text-ash">Prés.</p></div>
+          </div>
+        </button>`).join('')}
+    </div></div>`;
+}
+
+function openPlayer(id){
+  const p = PLAYERS.find(x=>x.id===id); const i = PLAYERS.indexOf(p);
+  setTitle('Fiche joueur');
+  document.getElementById('content').innerHTML = `<div class="view space-y-6">
+    <button onclick="go('joueurs')" class="text-sm text-ash hover:text-bone flex items-center gap-2 mb-1"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>Retour aux joueurs</button>
+    <div class="card overflow-hidden">
+      <div class="h-28 sm:h-32" style="background:linear-gradient(120deg,#B32330,#09090B)"></div>
+      <div class="px-6 pb-6 -mt-12">
+        <div class="flex flex-col sm:flex-row sm:items-end gap-4">
+          <div class="w-24 h-24 rounded-2xl ring-4 ring-panel avatar" style="background:${AV[i%AV.length]};font-size:32px">${initials(p.name)}</div>
+          <div class="flex-1">
+            <p class="display text-3xl text-bone">${p.name}</p>
+            <p class="text-sm text-ash">#${p.num} · ${p.pos} · ${p.cat} ${p.injured?'· <span class="text-blood font-semibold">Blessé</span>':'· <span class="text-mint font-semibold">Apte</span>'}</p>
+          </div>
+          <div class="text-center card px-5 py-3"><p class="display text-3xl" style="color:${ratingColor(p.rating)}">${p.rating}</p><p class="chip text-ash">Note saison</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="card p-6"><p class="eyebrow text-[11px] text-blood mb-4">Statistiques · saison</p>
+        ${[['Matchs joués',p.matches],['Buts',p.goals],['Passes décisives',p.assists],['Présence',p.presence+'%'],['Cartons','2 🟨']].map(s=>`<div class="flex justify-between py-2.5 border-b border-line last:border-0"><span class="text-sm text-ash">${s[0]}</span><span class="font-bold text-bone">${s[1]}</span></div>`).join('')}
+      </div>
+      <div class="card p-6 lg:col-span-2"><p class="eyebrow text-[11px] text-blood mb-4">Profil technique</p>
+        <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3">
+        ${Object.entries(p.attrs).map(([k,v])=>`<div><div class="flex justify-between text-xs mb-1"><span class="text-ash">${k}</span><span class="text-bone font-bold">${v}</span></div><div class="bar"><span style="width:${v}%;background:${v>=80?'#34D399':v>=60?'#F4A261':'#E63946'}"></span></div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="card p-6"><div class="flex items-center justify-between mb-4"><p class="eyebrow text-[11px] text-blood">Vidéos</p><button class="btn btn-ghost px-3 py-1.5 rounded-full text-xs"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button></div>
+      <div class="grid sm:grid-cols-3 gap-4">
+      ${['But décisif vs Longjumeau','Enchaînement technique','Séance de tirs'].map((t,k)=>`
+        <button class="group relative rounded-xl overflow-hidden aspect-video" style="background:linear-gradient(135deg,#1C1C21,#09090B)">
+          <div class="absolute inset-0 grid place-items-center"><span class="w-12 h-12 rounded-full bg-blood/90 grid place-items-center group-hover:scale-110 transition-transform"><svg class="w-5 h-5 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+          <p class="absolute bottom-2 left-3 right-3 text-xs font-semibold text-bone text-left">${t}</p>
+        </button>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function viewMatchs(){
+  return `<div class="view space-y-6">
+    <div class="card p-6">
+      <p class="eyebrow text-[11px] text-blood mb-4">À venir</p>
+      <div class="space-y-3">
+      ${MATCHES.filter(m=>m.status==='à venir').map(m=>`
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl bg-panel2 border border-line p-4">
+          <div class="text-center sm:w-16"><p class="display text-2xl text-bone">${new Date(m.date).getDate()}</p><p class="chip text-blood">${new Date(m.date).toLocaleDateString('fr-FR',{month:'short'})}</p></div>
+          <div class="flex-1"><p class="font-bold text-bone">FC MNVDB <span class="text-ash font-medium">${m.home?'reçoit':'chez'}</span> ${m.opp}</p><p class="text-xs text-ash">${m.comp} · ${m.time} · ${m.venue}</p></div>
+          <button onclick="go('convocations')" class="btn btn-ghost px-4 py-2 rounded-lg text-sm">Convoquer</button>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card p-6">
+      <p class="eyebrow text-[11px] text-blood mb-4">Derniers matchs — cliquez pour noter les joueurs</p>
+      <div class="space-y-3">
+      ${MATCHES.filter(m=>m.status==='joué').map(m=>{const c=m.result==='V'?'#34D399':m.result==='N'?'#F4A261':'#E63946';return `
+        <button onclick="openMatch(${m.id})" class="w-full flex items-center gap-3 rounded-xl bg-panel2 border border-line p-4 hover:border-blood/60 transition-colors text-left">
+          <span class="w-8 h-8 rounded-lg grid place-items-center font-bold text-sm" style="background:${c}22;color:${c}">${m.result}</span>
+          <div class="flex-1"><p class="font-bold text-bone">FC MNVDB ${m.score} ${m.opp}</p><p class="text-xs text-ash">${m.comp} · ${new Date(m.date).toLocaleDateString('fr-FR',{day:'2-digit',month:'long'})}</p></div>
+          <span class="chip text-ash hidden sm:block">Noter →</span>
+        </button>`;}).join('')}
+      </div>
+    </div></div>`;
+}
+
+function openMatch(id){
+  const m = MATCHES.find(x=>x.id===id);
+  setTitle('Feuille de match');
+  document.getElementById('content').innerHTML = `<div class="view space-y-6">
+    <button onclick="go('matchs')" class="text-sm text-ash hover:text-bone flex items-center gap-2"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>Retour aux matchs</button>
+    <div class="card p-6 flex items-center justify-between">
+      <div><p class="display text-2xl text-bone">FC MNVDB ${m.score} ${m.opp}</p><p class="text-sm text-ash">${m.comp} · ${new Date(m.date).toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'})}</p></div>
+      <span class="display text-3xl" style="color:${m.result==='V'?'#34D399':m.result==='N'?'#F4A261':'#E63946'}">${m.result==='V'?'Victoire':m.result==='N'?'Nul':'Défaite'}</span>
+    </div>
+    <div class="card p-6">
+      <p class="eyebrow text-[11px] text-blood mb-1">Notation des joueurs</p>
+      <p class="text-xs text-ash mb-5">Attribuez une note sur 10 et un commentaire. (démo — glissez le curseur)</p>
+      <div class="space-y-4" id="rateList">
+      ${PLAYERS.filter(p=>p.cat==='U15').map((p,i)=>`
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl bg-panel2 border border-line p-4">
+          <div class="flex items-center gap-3 sm:w-56">${avatar(p.name,40,i)}<div><p class="font-bold text-bone text-sm">${p.name}</p><p class="text-[11px] text-ash">${p.pos}</p></div></div>
+          <div class="flex-1 flex items-center gap-3">
+            <input type="range" min="1" max="10" step="0.5" value="${p.rating.toFixed(1)}" class="flex-1 accent-[#E63946]" oninput="document.getElementById('rv${p.id}').textContent=(+this.value).toFixed(1);document.getElementById('rv${p.id}').style.color=this.value>=8?'#34D399':this.value>=7?'#F4A261':'#E63946'">
+            <span id="rv${p.id}" class="display text-2xl w-12 text-center" style="color:${ratingColor(p.rating)}">${p.rating.toFixed(1)}</span>
+          </div>
+          <input class="field sm:w-52" placeholder="Commentaire…"/>
+        </div>`).join('')}
+      </div>
+      <div class="mt-5 flex justify-end"><button class="btn btn-red px-5 py-2.5 rounded-lg text-sm" onclick="toast('Notes enregistrées ✓')">Enregistrer les notes</button></div>
+    </div></div>`;
+}
+
+function viewPlanning(){
+  const days=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+  const ev={ Lundi:[['18h','Entraînement U15','#E63946']], Mercredi:[['14h','École de foot','#F4A261'],['18h','Entraînement U15','#E63946']], Vendredi:[['18h30','Entraînement F','#5EB0EF']], Samedi:[['10h','Plateau U13','#34D399']], Dimanche:[['15h','Match U15 vs Palaiseau','#E63946']] };
+  return `<div class="view">
+    <div class="flex items-center justify-between mb-5"><p class="eyebrow text-[11px] text-blood">Semaine du 7 au 13 septembre</p><div class="flex gap-2"><button class="btn btn-ghost w-9 h-9 rounded-lg">‹</button><button class="btn btn-ghost w-9 h-9 rounded-lg">›</button></div></div>
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+    ${days.map(d=>`<div class="card p-3 min-h-[130px]"><p class="chip text-ash mb-2">${d}</p>${(ev[d]||[]).map(e=>`<div class="rounded-lg p-2 mb-2" style="background:${e[2]}1a;border-left:3px solid ${e[2]}"><p class="text-[11px] font-bold text-bone">${e[0]}</p><p class="text-[11px] text-ash leading-tight">${e[1]}</p></div>`).join('')||'<p class="text-[11px] text-ash/50">—</p>'}</div>`).join('')}
+    </div>
+    <button class="btn btn-red px-4 py-2.5 rounded-lg text-sm mt-5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Ajouter un événement</button>
+  </div>`;
+}
+
+function viewConvocations(){
+  const m = MATCHES.find(x=>x.status==='à venir');
+  if(!CONVOC[m.id]) CONVOC[m.id]={};
+  const c = CONVOC[m.id];
+  const count = Object.values(c).filter(v=>v==='oui').length;
+  return `<div class="view space-y-6">
+    <div class="card p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+      <div class="flex-1"><p class="eyebrow text-[11px] text-blood mb-1">Convocation</p><p class="font-bold text-bone">FC MNVDB ${m.home?'reçoit':'chez'} ${m.opp} · ${new Date(m.date).toLocaleDateString('fr-FR',{weekday:'long',day:'2-digit',month:'long'})} · ${m.time}</p><p class="text-xs text-ash">RDV 1h avant au ${m.venue}</p></div>
+      <div class="text-center"><p class="display text-3xl text-bone">${count}<span class="text-ash text-xl">/16</span></p><p class="chip text-ash">Convoqués</p></div>
+      <button class="btn btn-red px-5 py-2.5 rounded-lg text-sm" onclick="toast('Convocation envoyée à ${count} joueurs ✓')"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Envoyer</button>
+    </div>
+    <div class="card p-6"><p class="eyebrow text-[11px] text-blood mb-4">Sélectionnez les joueurs</p>
+      <div class="space-y-2" id="convocList">
+      ${PLAYERS.map((p,i)=>{const st=c[p.id];return `
+        <div class="flex items-center gap-3 rounded-xl bg-panel2 border border-line p-3">
+          ${avatar(p.name,38,i)}
+          <div class="flex-1 min-w-0"><p class="font-bold text-bone text-sm truncate">${p.name} ${p.injured?'🩹':''}</p><p class="text-[11px] text-ash">${p.pos} · ${p.cat}</p></div>
+          <div class="flex gap-1.5">
+            <button onclick="setConvoc(${m.id},${p.id},'oui')" class="w-9 h-9 rounded-lg grid place-items-center ${st==='oui'?'bg-mint text-black':'btn-ghost'}" title="Convoqué">✓</button>
+            <button onclick="setConvoc(${m.id},${p.id},'non')" class="w-9 h-9 rounded-lg grid place-items-center ${st==='non'?'bg-blood text-white':'btn-ghost'}" title="Non retenu">✕</button>
+          </div>
+        </div>`;}).join('')}
+      </div>
+    </div></div>`;
+}
+function setConvoc(mid,pid,v){ if(!CONVOC[mid])CONVOC[mid]={}; CONVOC[mid][pid]=CONVOC[mid][pid]===v?null:v; render('convocations'); }
+
+function viewMessagerie(){
+  return `<div class="view">
+    <div class="grid lg:grid-cols-[220px_1fr] gap-4 card overflow-hidden" style="height:calc(100vh - 8.5rem)">
+      <div class="border-r border-line p-3 hidden lg:block">
+        <p class="eyebrow text-[10px] text-ash px-2 mb-2">Salons</p>
+        ${[['# Staff technique',true],['# Coaches U15',false],['# École de foot',false]].map(c=>`<button class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold ${c[1]?'bg-panel2 text-bone':'text-ash hover:text-bone'}">${c[0]}</button>`).join('')}
+        <p class="eyebrow text-[10px] text-ash px-2 mt-4 mb-2">Messages directs</p>
+        ${['Sophie (Coach F)','David (Adjoint)','Karim (Coach U15)'].map((n,i)=>`<button class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-ash hover:text-bone">${avatar(n,24,i+2)}<span class="truncate">${n.split(' ')[0]}</span></button>`).join('')}
+      </div>
+      <div class="flex flex-col min-h-0">
+        <div class="h-14 border-b border-line flex items-center px-4 gap-2"><span class="font-bold text-bone"># Staff technique</span><span class="chip text-ash">· 4 coaches</span></div>
+        <div class="flex-1 overflow-y-auto p-4 space-y-3" id="chatBox">
+          ${MESSAGES.map(m=>msgHTML(m)).join('')}
+        </div>
+        <div class="p-3 border-t border-line flex items-center gap-2">
+          <input id="chatInput" class="field" placeholder="Message au staff…" onkeydown="if(event.key==='Enter')sendMsg()"/>
+          <button class="btn btn-red w-11 h-11 rounded-lg shrink-0" onclick="sendMsg()"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+        </div>
+      </div>
+    </div></div>`;
+}
+function msgHTML(m){ return m.me
+  ? `<div class="flex flex-col items-end"><div class="msg-out">${m.text}</div><span class="text-[10px] text-ash mt-1 mr-1">${m.time}</span></div>`
+  : `<div class="flex gap-2 items-start">${avatar(m.from,30,m.from.length)}<div><div class="msg-in"><p class="text-[11px] font-bold text-blood mb-0.5">${m.from}</p>${m.text}</div><span class="text-[10px] text-ash mt-1 ml-1">${m.time}</span></div></div>`; }
+function sendMsg(){ const i=document.getElementById('chatInput'); const t=i.value.trim(); if(!t)return; MESSAGES.push({from:'Moi',me:true,text:t,time:'maint.'}); save(); i.value=''; const box=document.getElementById('chatBox'); box.insertAdjacentHTML('beforeend',msgHTML(MESSAGES[MESSAGES.length-1])); box.scrollTop=box.scrollHeight; }
+
+function viewInscriptions(){
+  const st = s => s==='Payé'?'text-mint':s==='En attente'?'text-gold':'text-ash';
+  return `<div class="view space-y-6">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      ${kpi('Inscriptions saison','130','+8 vs N-1','#F3EFE7')}
+      ${kpi('Encaissé','22 140 €','sur ~23 400 €','#34D399')}
+      ${kpi('En attente','3','à relancer','#F4A261')}
+      ${kpi('Remboursements','1','ce mois','#E63946')}
+    </div>
+    <div class="card overflow-hidden">
+      <div class="p-5 flex items-center justify-between"><p class="eyebrow text-[11px] text-blood">Dernières inscriptions</p><button class="btn btn-ghost px-3 py-1.5 rounded-full text-xs">Exporter CSV</button></div>
+      <div class="overflow-x-auto"><table class="w-full text-sm min-w-[600px]">
+        <thead><tr class="text-left eyebrow text-[10px] text-ash border-t border-line"><th class="py-3 px-5">Joueur</th><th class="px-3">Catégorie</th><th class="px-3">Responsable</th><th class="px-3">Montant</th><th class="px-3">Statut</th><th class="px-5">Date</th></tr></thead>
+        <tbody class="divide-y divide-line">
+        ${REGISTRATIONS.map((r,i)=>`<tr class="hover:bg-panel2/50"><td class="py-3 px-5 flex items-center gap-2 font-semibold text-bone">${avatar(r.name,28,i)}${r.name}</td><td class="px-3 text-ash">${r.cat}</td><td class="px-3 text-ash">${r.parent}</td><td class="px-3 font-bold text-bone">${r.amount} €</td><td class="px-3 font-semibold ${st(r.status)}">${r.status}</td><td class="px-5 text-ash">${r.date}</td></tr>`).join('')}
+        </tbody></table></div>
+    </div></div>`;
+}
+
+/* ============================ ROUTER ============================ */
+const VIEWS = { dashboard:viewDashboard, joueurs:()=>viewJoueurs(), matchs:viewMatchs, planning:viewPlanning, convocations:viewConvocations, messagerie:viewMessagerie, inscriptions:viewInscriptions };
+const TITLES = { dashboard:'Tableau de bord', joueurs:'Joueurs', matchs:'Matchs & notes', planning:'Planning', convocations:'Convocations', messagerie:'Messagerie', inscriptions:'Inscriptions & paiements' };
+let current='dashboard';
+function setTitle(t){ document.getElementById('pageTitle').textContent=t; }
+function render(id){ document.getElementById('content').innerHTML = VIEWS[id](); if(id==='messagerie'){ const b=document.getElementById('chatBox'); if(b)b.scrollTop=b.scrollHeight; } }
+function go(id){ current=id; setTitle(TITLES[id]); render(id);
+  document.querySelectorAll('#nav .nav-item').forEach(n=>n.classList.toggle('active', n.dataset.id===id));
+  if(window.innerWidth<1024) toggleSidebar(false);
+  document.getElementById('content').scrollTo?.(0,0); window.scrollTo(0,0);
+}
+function filterCat(c,e){ document.querySelectorAll('.cat-btn').forEach(b=>b.classList.replace('btn-red','btn-ghost')); e.target.classList.replace('btn-ghost','btn-red');
+  const list = c==='Tous'?PLAYERS:PLAYERS.filter(p=>p.cat===c);
+  document.getElementById('playerGrid').innerHTML = list.map((p,i)=>document.querySelector(`#playerGrid`)&&'').join?'':''; render('joueurs');
+  // simple re-render with filter
+  const grid=document.getElementById('playerGrid'); if(grid){ grid.innerHTML = (c==='Tous'?PLAYERS:PLAYERS.filter(p=>p.cat===c)).map((p,i)=>playerCard(p,i)).join(''); }
+}
+function playerCard(p,i){ return `<button onclick="openPlayer(${p.id})" class="card p-5 text-left hover:border-blood/60 transition-colors group"><div class="flex items-start justify-between mb-4">${avatar(p.name,52,i)}<div class="text-right"><p class="display text-2xl" style="color:${ratingColor(p.rating)}">${p.rating}</p><p class="chip text-ash">Note moy.</p></div></div><p class="font-bold text-bone group-hover:text-blood transition-colors">${p.name} ${p.injured?'🩹':''}</p><p class="text-xs text-ash mb-3">#${p.num} · ${p.pos} · ${p.cat}</p><div class="grid grid-cols-3 gap-2 text-center pt-3 border-t border-line"><div><p class="font-bold text-bone text-sm">${p.goals}</p><p class="chip text-ash">Buts</p></div><div><p class="font-bold text-bone text-sm">${p.assists}</p><p class="chip text-ash">Passes</p></div><div><p class="font-bold text-bone text-sm">${p.presence}%</p><p class="chip text-ash">Prés.</p></div></div></button>`; }
+function quickSearch(v){ if(current!=='joueurs'){ go('joueurs'); } const grid=document.getElementById('playerGrid'); if(grid) grid.innerHTML = PLAYERS.filter(p=>p.name.toLowerCase().includes(v.toLowerCase())).map((p,i)=>playerCard(p,i)).join(''); }
+
+/* ============================ SHELL ============================ */
+function buildNav(){
+  const nav=document.getElementById('nav'); nav.innerHTML='';
+  NAV.filter(n=>!n.admin || ME.role==='Admin').forEach(n=>{
+    const b=el(`<button data-id="${n.id}" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-ash"><svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${n.icon}" stroke-linecap="round" stroke-linejoin="round"/></svg>${n.label}</button>`);
+    b.onclick=()=>go(n.id); nav.appendChild(b);
+  });
+}
+function toggleSidebar(open){ const s=document.getElementById('sidebar'), sc=document.getElementById('scrim'); s.classList.toggle('-translate-x-full',!open); sc.toggleAttribute('x-hide',!open); }
+function toast(msg){ const t=el(`<div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-panel border border-line text-bone px-5 py-3 rounded-xl shadow-2xl text-sm font-semibold view">${msg}</div>`); document.body.appendChild(t); setTimeout(()=>t.remove(),2200); }
+
+const ROLES = { Admin:{name:'Sarah Lemoine',mail:'admin@fcmnvdb.fr'}, Coach:{name:'Karim Traoré',mail:'coach@fcmnvdb.fr'}, Parent:{name:'S. Martin',mail:'parent@fcmnvdb.fr'} };
+document.querySelectorAll('.role-tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.role-tab').forEach(x=>x.classList.replace('btn-red','btn-ghost'));
+  t.classList.replace('btn-ghost','btn-red');
+  ME.role=t.dataset.role; document.getElementById('loginEmail').value=ROLES[t.dataset.role].mail;
+});
+function doLogin(){
+  ME.name=ROLES[ME.role].name; ME.initials=initials(ME.name);
+  document.getElementById('login').setAttribute('x-hide','');
+  document.getElementById('app').removeAttribute('x-hide');
+  document.getElementById('meName').textContent=ME.name;
+  document.getElementById('meRole').textContent=ME.role+' · FC MNVDB';
+  document.getElementById('meAvatar').textContent=ME.initials;
+  buildNav(); go('dashboard');
+}
+function logout(){ document.getElementById('app').setAttribute('x-hide',''); document.getElementById('login').removeAttribute('x-hide'); }
+</script>
+</body>
+</html>
