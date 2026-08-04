@@ -109,6 +109,7 @@
 
     <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto" id="content"></main>
   </div>
+  <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="onPhoto(event)">
 </div>
 
 <script>
@@ -150,6 +151,21 @@ const CONVOC = {}; // matchId -> {playerId: 'oui'|'non'|null}
 let ME = { role:'Coach', name:'Karim Traoré', initials:'KT' };
 const initials = n => n.replace(/\([^)]*\)/g,'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const save = () => localStorage.setItem('mnvdb_msgs', JSON.stringify(MESSAGES));
+
+/* Photos de profil joueurs (démo : stockées dans le navigateur) */
+let PHOTOS = JSON.parse(localStorage.getItem('mnvdb_photos') || '{}');
+const savePhotos = () => localStorage.setItem('mnvdb_photos', JSON.stringify(PHOTOS));
+function photoImg(p, size, i, extra=''){
+  const dim = 'width:'+size+'px;height:'+size+'px';
+  return PHOTOS[p.id]
+    ? '<img src="'+PHOTOS[p.id]+'" alt="'+p.name+'" class="object-cover '+extra+'" style="'+dim+'">'
+    : '<div class="avatar '+extra+'" style="'+dim+';background:'+AV[i%AV.length]+';font-size:'+Math.round(size*0.36)+'px">'+initials(p.name)+'</div>';
+}
+let _pid = null;
+function pickPhoto(id){ _pid = id; document.getElementById('photoInput').click(); }
+function onPhoto(e){ const f = e.target.files[0]; if(!f) return; const r = new FileReader();
+  r.onload = () => { PHOTOS[_pid] = r.result; savePhotos(); openPlayer(_pid); toast('Photo de profil mise à jour ✓'); };
+  r.readAsDataURL(f); e.target.value=''; }
 
 const NAV = [
   { id:'dashboard',    label:'Tableau de bord', icon:'M3 12l9-9 9 9M5 10v10h14V10' },
@@ -217,7 +233,7 @@ function viewJoueurs(filter=''){
       ${list.map((p,i)=>`
         <button onclick="openPlayer(${p.id})" class="card p-5 text-left hover:border-blood/60 transition-colors group">
           <div class="flex items-start justify-between mb-4">
-            ${avatar(p.name,52,i)}
+            ${photoImg(p,52,i,'rounded-full')}
             <div class="text-right"><p class="display text-2xl" style="color:${ratingColor(p.rating)}">${p.rating}</p><p class="chip text-ash">Note moy.</p></div>
           </div>
           <p class="font-bold text-bone group-hover:text-blood transition-colors">${p.name} ${p.injured?'<span title="Blessé">🩹</span>':''}</p>
@@ -240,7 +256,10 @@ function openPlayer(id){
       <div class="h-28 sm:h-32" style="background:linear-gradient(120deg,#B32330,#09090B)"></div>
       <div class="px-6 pb-6 -mt-12">
         <div class="flex flex-col sm:flex-row sm:items-end gap-4">
-          <div class="w-24 h-24 rounded-2xl ring-4 ring-panel avatar" style="background:${AV[i%AV.length]};font-size:32px">${initials(p.name)}</div>
+          <div class="relative shrink-0">
+            ${photoImg(p,96,i,'rounded-2xl ring-4 ring-panel')}
+            <button onclick="pickPhoto(${p.id})" title="Changer la photo" class="absolute -bottom-1.5 -right-1.5 w-9 h-9 rounded-full bg-blood grid place-items-center ring-2 ring-panel hover:bg-ember transition-colors"><svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+          </div>
           <div class="flex-1">
             <p class="display text-3xl text-bone">${p.name}</p>
             <p class="text-sm text-ash">#${p.num} · ${p.pos} · ${p.cat} ${p.injured?'· <span class="text-blood font-semibold">Blessé</span>':'· <span class="text-mint font-semibold">Apte</span>'}</p>
@@ -313,7 +332,7 @@ function openMatch(id){
       <div class="space-y-4" id="rateList">
       ${PLAYERS.filter(p=>p.cat==='U15').map((p,i)=>`
         <div class="flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl bg-panel2 border border-line p-4">
-          <div class="flex items-center gap-3 sm:w-56">${avatar(p.name,40,i)}<div><p class="font-bold text-bone text-sm">${p.name}</p><p class="text-[11px] text-ash">${p.pos}</p></div></div>
+          <div class="flex items-center gap-3 sm:w-56">${photoImg(p,40,i,'rounded-full')}<div><p class="font-bold text-bone text-sm">${p.name}</p><p class="text-[11px] text-ash">${p.pos}</p></div></div>
           <div class="flex-1 flex items-center gap-3">
             <input type="range" min="1" max="10" step="0.5" value="${p.rating.toFixed(1)}" class="flex-1 accent-[#E63946]" oninput="document.getElementById('rv${p.id}').textContent=(+this.value).toFixed(1);document.getElementById('rv${p.id}').style.color=this.value>=8?'#34D399':this.value>=7?'#F4A261':'#E63946'">
             <span id="rv${p.id}" class="display text-2xl w-12 text-center" style="color:${ratingColor(p.rating)}">${p.rating.toFixed(1)}</span>
@@ -352,7 +371,7 @@ function viewConvocations(){
       <div class="space-y-2" id="convocList">
       ${PLAYERS.map((p,i)=>{const st=c[p.id];return `
         <div class="flex items-center gap-3 rounded-xl bg-panel2 border border-line p-3">
-          ${avatar(p.name,38,i)}
+          ${photoImg(p,38,i,'rounded-full')}
           <div class="flex-1 min-w-0"><p class="font-bold text-bone text-sm truncate">${p.name} ${p.injured?'🩹':''}</p><p class="text-[11px] text-ash">${p.pos} · ${p.cat}</p></div>
           <div class="flex gap-1.5">
             <button onclick="setConvoc(${m.id},${p.id},'oui')" class="w-9 h-9 rounded-lg grid place-items-center ${st==='oui'?'bg-mint text-black':'btn-ghost'}" title="Convoqué">✓</button>
@@ -426,7 +445,7 @@ function filterCat(c,e){ document.querySelectorAll('.cat-btn').forEach(b=>b.clas
   // simple re-render with filter
   const grid=document.getElementById('playerGrid'); if(grid){ grid.innerHTML = (c==='Tous'?PLAYERS:PLAYERS.filter(p=>p.cat===c)).map((p,i)=>playerCard(p,i)).join(''); }
 }
-function playerCard(p,i){ return `<button onclick="openPlayer(${p.id})" class="card p-5 text-left hover:border-blood/60 transition-colors group"><div class="flex items-start justify-between mb-4">${avatar(p.name,52,i)}<div class="text-right"><p class="display text-2xl" style="color:${ratingColor(p.rating)}">${p.rating}</p><p class="chip text-ash">Note moy.</p></div></div><p class="font-bold text-bone group-hover:text-blood transition-colors">${p.name} ${p.injured?'🩹':''}</p><p class="text-xs text-ash mb-3">#${p.num} · ${p.pos} · ${p.cat}</p><div class="grid grid-cols-3 gap-2 text-center pt-3 border-t border-line"><div><p class="font-bold text-bone text-sm">${p.goals}</p><p class="chip text-ash">Buts</p></div><div><p class="font-bold text-bone text-sm">${p.assists}</p><p class="chip text-ash">Passes</p></div><div><p class="font-bold text-bone text-sm">${p.presence}%</p><p class="chip text-ash">Prés.</p></div></div></button>`; }
+function playerCard(p,i){ return `<button onclick="openPlayer(${p.id})" class="card p-5 text-left hover:border-blood/60 transition-colors group"><div class="flex items-start justify-between mb-4">${photoImg(p,52,i,'rounded-full')}<div class="text-right"><p class="display text-2xl" style="color:${ratingColor(p.rating)}">${p.rating}</p><p class="chip text-ash">Note moy.</p></div></div><p class="font-bold text-bone group-hover:text-blood transition-colors">${p.name} ${p.injured?'🩹':''}</p><p class="text-xs text-ash mb-3">#${p.num} · ${p.pos} · ${p.cat}</p><div class="grid grid-cols-3 gap-2 text-center pt-3 border-t border-line"><div><p class="font-bold text-bone text-sm">${p.goals}</p><p class="chip text-ash">Buts</p></div><div><p class="font-bold text-bone text-sm">${p.assists}</p><p class="chip text-ash">Passes</p></div><div><p class="font-bold text-bone text-sm">${p.presence}%</p><p class="chip text-ash">Prés.</p></div></div></button>`; }
 function quickSearch(v){ if(current!=='joueurs'){ go('joueurs'); } const grid=document.getElementById('playerGrid'); if(grid) grid.innerHTML = PLAYERS.filter(p=>p.name.toLowerCase().includes(v.toLowerCase())).map((p,i)=>playerCard(p,i)).join(''); }
 
 /* ============================ SHELL ============================ */

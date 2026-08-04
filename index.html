@@ -159,7 +159,7 @@
     </div>
 
     <div class="flex items-center gap-3">
-      <a href="#inscription" class="btn btn-primary hidden sm:inline-flex text-sm px-5 py-2.5 rounded-full">
+      <a href="inscription.html" class="btn btn-primary hidden sm:inline-flex text-sm px-5 py-2.5 rounded-full">
         S'inscrire
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
@@ -219,7 +219,7 @@
         des U6 aux Vétérans, filles et garçons.
       </p>
       <div class="flex flex-wrap items-center gap-4">
-        <a href="#inscription" class="btn btn-primary px-7 py-4 rounded-full text-sm sm:text-base">
+        <a href="inscription.html" class="btn btn-primary px-7 py-4 rounded-full text-sm sm:text-base">
           Inscrire mon enfant
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -532,7 +532,7 @@
         <span class="text-xs text-ash mt-6 font-semibold">Compétition · Palmarès</span>
       </a>
 
-      <a href="#inscription" class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-blood text-white p-6 flex flex-col justify-between" data-rv style="transition-delay:.12s">
+      <a href="inscription.html" class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-blood text-white p-6 flex flex-col justify-between" data-rv style="transition-delay:.12s">
         <div>
           <span class="text-[10px] eyebrow text-white/80">Recrutement</span>
           <h3 class="display text-2xl mt-2 leading-tight">Inscriptions ouvertes — saison 2026/2027</h3>
@@ -563,6 +563,89 @@
     </div>
   </div>
 </section>
+
+<!-- ================= MÉDIAS & RÉSEAUX ================= -->
+<section id="medias" class="relative py-24 sm:py-32 overflow-hidden">
+  <div class="glow w-[26rem] h-[26rem] bg-rust/25 right-0 top-10"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+    <!-- Vidéos -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">Vidéos</p>
+        <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Le club en <span class="text-blood">images.</span></h2>
+      </div>
+      <p class="reveal max-w-sm text-ash text-sm leading-relaxed" data-rv style="transition-delay:.1s">Résumés de matchs, gestes techniques et temps forts du club — à retrouver en vidéo.</p>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-6 mb-28">
+      <button onclick="openVid('Résumé — MNVDB 3-1 Longjumeau')" data-rv class="reveal group relative rounded-2xl overflow-hidden aspect-video card">
+        <div class="absolute inset-0" style="background:linear-gradient(135deg,#B32330,#09090B)"></div>
+        <div class="absolute inset-0 grid place-items-center"><span class="w-16 h-16 rounded-full bg-blood/90 grid place-items-center group-hover:scale-110 transition-transform"><svg class="w-6 h-6 text-white ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-ink to-transparent"><span class="chip text-[10px] eyebrow text-white/80">Résumé de match · 3:24</span><p class="display text-xl text-bone">MNVDB 3-1 Longjumeau</p></div>
+      </button>
+      <button onclick="openVid('Le but d\'Emma vs Boissy')" data-rv style="transition-delay:.06s" class="reveal group relative rounded-2xl overflow-hidden aspect-video card">
+        <div class="absolute inset-0" style="background:linear-gradient(135deg,#1f6f54,#09090B)"></div>
+        <div class="absolute inset-0 grid place-items-center"><span class="w-16 h-16 rounded-full bg-blood/90 grid place-items-center group-hover:scale-110 transition-transform"><svg class="w-6 h-6 text-white ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-ink to-transparent"><span class="chip text-[10px] eyebrow text-white/80">But de la semaine · 0:42</span><p class="display text-xl text-bone">Le but d'Emma</p></div>
+      </button>
+      <button onclick="openVid('Immersion : une journée à l\'école de foot')" data-rv style="transition-delay:.12s" class="reveal group relative rounded-2xl overflow-hidden aspect-video card">
+        <div class="absolute inset-0" style="background:linear-gradient(135deg,#2b4a8b,#09090B)"></div>
+        <div class="absolute inset-0 grid place-items-center"><span class="w-16 h-16 rounded-full bg-blood/90 grid place-items-center group-hover:scale-110 transition-transform"><svg class="w-6 h-6 text-white ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-ink to-transparent"><span class="chip text-[10px] eyebrow text-white/80">Immersion · 2:10</span><p class="display text-xl text-bone">Une journée à l'école de foot</p></div>
+      </button>
+    </div>
+
+    <!-- Réseaux -->
+    <div class="reveal mb-10" data-rv>
+      <p class="eyebrow text-blood text-xs mb-4">Réseaux sociaux</p>
+      <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Suivez-nous <span class="text-blood">au quotidien.</span></h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-6">
+      <!-- Facebook (fil réel via widget officiel) -->
+      <div class="reveal card overflow-hidden" data-rv>
+        <div class="flex items-center gap-3 p-5 border-b border-line">
+          <span class="w-10 h-10 rounded-xl grid place-items-center text-white" style="background:#1877F2"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></span>
+          <div class="flex-1"><p class="font-bold text-bone">FC MNVDB</p><p class="text-xs text-ash">Fil Facebook · publications récentes</p></div>
+          <a href="https://www.facebook.com/FC.MNVDB/" target="_blank" rel="noopener" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs">Suivre</a>
+        </div>
+        <div class="bg-white/[0.02] min-h-[400px]">
+          <iframe title="Facebook FC MNVDB" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FFC.MNVDB%2F&tabs=timeline&width=500&height=500&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" width="100%" height="500" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
+        </div>
+      </div>
+      <!-- Instagram (simulé pour la démo) -->
+      <div class="reveal card overflow-hidden" data-rv style="transition-delay:.08s">
+        <div class="flex items-center gap-3 p-5 border-b border-line">
+          <span class="w-10 h-10 rounded-xl grid place-items-center text-white" style="background:linear-gradient(45deg,#F4A261,#E63946,#8a5a8b)"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <div class="flex-1"><p class="font-bold text-bone">@fcmnvdb</p><p class="text-xs text-ash">Instagram · aperçu</p></div>
+          <a href="https://www.instagram.com/fcmnvdb/" target="_blank" rel="noopener" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs">Suivre</a>
+        </div>
+        <div class="grid grid-cols-3 gap-0.5">
+          <a href="https://www.instagram.com/fcmnvdb/" target="_blank" rel="noopener" class="group relative aspect-square" style="background:linear-gradient(135deg,#B32330,#7a1620)"><span class="absolute inset-0 grid place-items-center opacity-0 group-hover:opacity-100 bg-ink/60 transition text-xs font-bold text-white gap-3 flex">♥ 214 · 💬 9</span></a>
+          <a href="https://www.instagram.com/fcmnvdb/" target="_blank" rel="noopener" class="group relative aspect-square" style="background:linear-gradient(135deg,#1f6f54,#0c3a2c)"><span class="absolute inset-0 grid place-items-center opacity-0 group-hover:opacity-100 bg-ink/60 transition text-xs font-bold text-white gap-3 flex">♥ 156 · 💬 4</span></a>
+          <a href="https://www.instagram.com/fcmnvdb/" target="_blank" rel="noopener" class="group relative aspect-square" style="background:linear-gradient(135deg,#2b4a8b,#14264d)"><span class="absolute inset-0 grid place-items-center opacity-0 group-hover:opacity-100 bg-ink/60 transition text-xs font-bold text-white gap-3 flex">♥ 302 · 💬 12</span></a>
+          <a href="https://www.instagram.com/fcmnvdb/" target="_blank" rel="noopener" class="group relative aspect-square" style="background:linear-gradient(135deg,#8a5a12,#4a2f08)"><span class="absolute inset-0 grid place-items-center opacity-0 group-hover:opacity-100 bg-ink/60 transition text-xs font-bold text-white gap-3 flex">♥ 98 · 💬 3</span></a>
+          <a href="https://www.instagram.com/fcmnvdb/" target="_blank" rel="noopener" class="group relative aspect-square" style="background:linear-gradient(135deg,#8a2b5a,#4a1730)"><span class="absolute inset-0 grid place-items-center opacity-0 group-hover:opacity-100 bg-ink/60 transition text-xs font-bold text-white gap-3 flex">♥ 187 · 💬 7</span></a>
+          <a href="https://www.instagram.com/fcmnvdb/" target="_blank" rel="noopener" class="group relative aspect-square" style="background:linear-gradient(135deg,#0f6f6f,#093f3f)"><span class="absolute inset-0 grid place-items-center opacity-0 group-hover:opacity-100 bg-ink/60 transition text-xs font-bold text-white gap-3 flex">♥ 241 · 💬 5</span></a>
+        </div>
+        <p class="text-[11px] text-ash text-center p-3 border-t border-line">Aperçu de démonstration — le vrai fil Instagram se connecte via l'API officielle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video lightbox -->
+<div id="vidModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-5 bg-black/85 backdrop-blur-sm" onclick="if(event.target===this)closeVid()">
+  <div class="w-full max-w-3xl">
+    <div class="aspect-video rounded-2xl overflow-hidden card grid place-items-center relative" style="background:linear-gradient(135deg,#1C1C21,#09090B)">
+      <div class="text-center px-6">
+        <span class="w-16 h-16 rounded-full bg-blood grid place-items-center mx-auto mb-4"><svg class="w-7 h-7 text-white ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <p class="display text-2xl text-bone" id="vidTitle">Vidéo</p>
+        <p class="text-ash text-xs mt-2">Lecteur de démonstration — vos vidéos YouTube / Facebook se branchent ici.</p>
+      </div>
+    </div>
+    <div class="text-center"><button onclick="closeVid()" class="btn btn-ghost mt-4 px-6 py-2.5 rounded-full text-sm">Fermer ✕</button></div>
+  </div>
+</div>
 
 <!-- ================= INSCRIPTION ================= -->
 <section id="inscription" class="relative py-24 sm:py-32 overflow-hidden">
@@ -716,6 +799,11 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Video lightbox
+  window.openVid = (t) => { document.getElementById('vidTitle').textContent = t; const m = document.getElementById('vidModal'); m.classList.remove('hidden'); m.classList.add('flex'); };
+  window.closeVid = () => { const m = document.getElementById('vidModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVid(); });
 
   // Nav background on scroll
   const nav = document.getElementById('nav');
