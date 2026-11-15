@@ -10,22 +10,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
 <script>
   tailwind.config = { theme: { extend: {
-    colors: { ink:'#09090B', coal:'#0F0F12', panel:'#16161A', panel2:'#1C1C21', line:'#26262C', blood:'#E63946', ember:'#FF4D5A', rust:'#B32330', gold:'#F4A261', mint:'#34D399', bone:'#F3EFE7', ash:'#9A9AA2' },
+    colors: { ink:'#FFFFFF', coal:'#F6F3EE', panel:'#FFFFFF', panel2:'#F6F3EE', line:'#E7E3DC', blood:'#E63946', ember:'#FF4D5A', rust:'#B32330', gold:'#F4A261', mint:'#34D399', bone:'#15151A', ash:'#6E6C72' },
     fontFamily: { display:['Anton','sans-serif'], alt:['Archivo','sans-serif'], body:['Manrope','sans-serif'] } } } };
 </script>
 <style>
-  body{ background:#09090B;color:#F3EFE7;font-family:'Manrope',sans-serif }
+  body{ background:#FFFFFF;color:#15151A;font-family:'Manrope',sans-serif }
   .display{ font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.95 }
   .eyebrow{ font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:.22em;text-transform:uppercase }
-  .card{ background:#16161A;border:1px solid #26262C;border-radius:1rem }
+  .card{ background:#FFFFFF;border:1px solid #E7E3DC;border-radius:1rem;box-shadow:0 20px 44px -28px rgba(21,21,26,.18) }
   .btn{ display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .2s,box-shadow .25s }
   .btn:active{ transform:translateY(1px) } .btn:disabled{ opacity:.5;cursor:not-allowed }
   .btn-red{ background:#E63946;color:#fff;box-shadow:0 10px 28px -12px rgba(230,57,70,.8) } .btn-red:hover:not(:disabled){ background:#FF4D5A;transform:translateY(-1px) }
-  .btn-ghost{ box-shadow:inset 0 0 0 1px #33333a;color:#F3EFE7 } .btn-ghost:hover{ background:#1C1C21 }
-  .field{ width:100%;background:#0c0c0e;border:1px solid #26262C;border-radius:.6rem;padding:.7rem .9rem;color:#F3EFE7;font-size:.95rem }
+  .btn-ghost{ box-shadow:inset 0 0 0 1px #E7E3DC;color:#15151A } .btn-ghost:hover{ background:#F6F3EE }
+  .field{ width:100%;background:#FFFFFF;border:1px solid #E7E3DC;border-radius:.6rem;padding:.7rem .9rem;color:#15151A;font-size:.95rem }
   .field:focus{ outline:none;border-color:#E63946;box-shadow:0 0 0 3px rgba(230,57,70,.15) }
   .field::placeholder{ color:#6b6b72 }
-  .lbl{ font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.62rem;color:#9A9AA2;display:block;margin-bottom:.35rem }
+  .lbl{ font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.62rem;color:#6E6C72;display:block;margin-bottom:.35rem }
   .step{ animation:fade .35s ease both } @keyframes fade{ from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
   .formule{ transition:border-color .2s, background-color .2s } .formule.sel{ border-color:#E63946;background:rgba(230,57,70,.08) }
   .spin{ animation:spin 1s linear infinite } @keyframes spin{ to{ transform:rotate(360deg) } }
