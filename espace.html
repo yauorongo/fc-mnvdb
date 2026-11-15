@@ -101,6 +101,11 @@
     .gxp > span, .gbar > span, .gform > span{ transform:none; }
     .gcard{ transition:none; }
   }
+  /* Logo → accueil */
+  .home-link{ border-radius:.6rem; transition:opacity .2s ease; }
+  .home-link:hover{ opacity:.85; }
+  .home-link:active{ opacity:.7; }
+  .home-link:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(230,57,70,.6); }
 </style>
 </head>
 <body class="min-h-screen">
@@ -109,10 +114,10 @@
 <div id="login" class="fixed inset-0 z-50 flex items-center justify-center p-5"
      style="background:radial-gradient(1200px 600px at 70% -10%, rgba(230,57,70,.18), transparent 60%), #FFFFFF">
   <div class="w-full max-w-md card p-7 sm:p-9" style="box-shadow:0 40px 90px -40px rgba(230,57,70,.4)">
-    <div class="flex items-center gap-3 mb-7">
+    <a href="index.html" class="home-link flex items-center gap-3 mb-7 w-fit" title="Retour à l'accueil du site" aria-label="FC MNVDB — retour à l'accueil">
       <svg viewBox="0 0 44 48" class="w-11 h-11"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="2"/><text x="22" y="30" text-anchor="middle" font-family="Anton" font-size="17" fill="#F3EFE7">M</text></svg>
       <div><p class="display text-xl text-bone leading-none">Espace Club</p><p class="eyebrow text-[9px] text-ash mt-1">FC MNVDB · Marcoussis Nozay Ville-du-Bois</p></div>
-    </div>
+    </a>
     <p class="text-sm text-ash mb-5">Connectez-vous à la plateforme. <span class="text-gold font-semibold">Démo</span> — choisissez un rôle pour explorer.</p>
 
     <label class="eyebrow text-[10px] text-ash">Je suis…</label>
@@ -140,7 +145,7 @@
 
   <!-- Sidebar -->
   <aside id="sidebar" class="fixed lg:static z-40 inset-y-0 left-0 w-64 bg-coal border-r border-line flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-300">
-    <a href="index.html" class="h-16 flex items-center gap-2.5 px-5 border-b border-line hover:bg-panel2 transition-colors" title="Retour à l'accueil du site">
+    <a href="index.html" class="home-link h-16 flex items-center gap-2.5 px-5 border-b border-line hover:bg-panel2 transition-colors" title="Retour à l'accueil du site" aria-label="FC MNVDB — retour à l'accueil">
       <svg viewBox="0 0 44 48" class="w-8 h-8"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="2"/><text x="22" y="30" text-anchor="middle" font-family="Anton" font-size="17" fill="#F3EFE7">M</text></svg>
       <div><p class="display text-base text-bone leading-none">MNVDB</p><p class="eyebrow text-[8px] text-ash">Espace Club</p></div>
     </a>
@@ -159,6 +164,7 @@
   <div class="flex-1 min-w-0 flex flex-col">
     <header class="h-16 border-b border-line bg-ink/80 backdrop-blur sticky top-0 z-20 flex items-center gap-3 px-4 sm:px-6">
       <button onclick="toggleSidebar(true)" class="lg:hidden text-bone"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg></button>
+      <a href="index.html" class="home-link lg:hidden shrink-0" title="Retour à l'accueil du site" aria-label="FC MNVDB — retour à l'accueil"><svg viewBox="0 0 44 48" class="w-8 h-8"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="2"/><text x="22" y="30" text-anchor="middle" font-family="Anton" font-size="17" fill="#F3EFE7">M</text></svg></a>
       <h1 class="display text-xl sm:text-2xl text-bone" id="pageTitle">Tableau de bord</h1>
       <div class="ml-auto flex items-center gap-2 sm:gap-3">
         <div id="searchBox" class="hidden sm:flex items-center gap-2 bg-panel border border-line rounded-full px-3 py-1.5 w-56">

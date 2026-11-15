@@ -1,5 +1,5 @@
 // Menus du site — source unique, utilisée par toutes les pages (voir scripts/build-pages.mjs).
-// Structure : Compétition · Loisir · Espace Club · Stages & entraînement · Actus & événements · Le Club.
+// Structure : Compétition · Loisir · Stages & entraînement · Actus & événements · Le Club · Espace Club.
 const MAIL = 'mailto:fc.mnvdb@free.fr';
 export const MENU = [
   { label: 'Compétition', href: 'competition.html', wide: true, items: [
@@ -16,12 +16,6 @@ export const MENU = [
     ['Foot ados', 'loisir.html#ados'],
     ["Phase d'automne", 'loisir.html#automne'],
     ['Phase de printemps', 'loisir.html#printemps'],
-  ] },
-  { label: 'Espace Club', href: 'espace.html', accent: true, items: [
-    ['Espace joueur — ma carte', 'espace.html#joueur'],
-    ['Coachs, parents & dirigeants', 'espace.html'],
-    ['Inscription en ligne', 'inscription.html'],
-    ['Effectif & joueurs', 'index.html#joueurs'],
   ] },
   { label: 'Stages', more: ' & entraînement', href: 'stages.html', items: [
     ['Perfectionnement', 'stages.html#perfectionnement'],
@@ -42,6 +36,12 @@ export const MENU = [
     ['Faire un don', 'club.html#don'],
     ['Aide & contact', 'club.html#aide'],
     ['Boutique du club', 'boutique.html'],
+  ] },
+  { label: 'Espace Club', href: 'espace.html', accent: true, items: [
+    ['Espace joueur — ma carte', 'espace.html#joueur'],
+    ['Coachs, parents & dirigeants', 'espace.html'],
+    ['Inscription en ligne', 'inscription.html'],
+    ['Effectif & joueurs', 'index.html#joueurs'],
   ] },
 ];
 
@@ -97,7 +97,6 @@ ${desktop}
 
     <div class="flex items-center gap-3">
       <a href="espace.html" class="hidden sm:inline-flex lg:hidden nav-link items-center gap-1.5 text-sm font-semibold text-blood whitespace-nowrap">${LOGIN}Espace Club</a>
-      <a href="inscription.html" class="btn btn-primary hidden sm:inline-flex text-sm px-5 py-2.5 rounded-full whitespace-nowrap">S'inscrire${ARROW}</a>
       <button id="burger" type="button" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false" class="burger lg:hidden w-11 h-11 grid place-items-center rounded-full ring-1 ring-line text-bone">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
       </button>
@@ -107,7 +106,6 @@ ${desktop}
   <div id="mobileMenu" class="lg:hidden hidden border-t border-line bg-white shadow-[0_34px_60px_-34px_rgba(179,35,48,.4),0_18px_30px_-22px_rgba(21,21,26,.3)]">
     <div class="px-6 py-6 flex flex-col gap-1 text-lg font-semibold max-h-[70vh] overflow-y-auto">
 ${mobile}
-      <a href="inscription.html" class="mobile-close btn btn-primary mt-5 px-6 py-3.5 rounded-full text-sm">S'inscrire${ARROW}</a>
     </div>
   </div>
 </header>`;
