@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Profil joueur — FC MNVDB</title>
+<meta name="description" content="Carte de joueur partagée par un licencié du FC MNVDB, avec l'accord de ses parents et de son coach." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#E63946" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#FFFFFF', coal:'#F6F3EE', panel:'#FFFFFF', panel2:'#F6F3EE', line:'#E7E3DC', blood:'#E63946', ember:'#FF4D5A', rust:'#B32330', gold:'#F4A261', mint:'#34D399', bone:'#15151A', ash:'#6E6C72' },
+    fontFamily: { display:['Anton','sans-serif'], alt:['Archivo','sans-serif'], body:['Manrope','sans-serif'] },
+  } } };
+</script>
+<style>
+  :root { --blood:#E63946; }
+  body { background:#FFFFFF; color:#15151A; font-family:'Manrope',sans-serif; }
+  ::selection { background:var(--blood); color:#fff; }
+  .display { font-family:'Anton',sans-serif; letter-spacing:.01em; text-transform:uppercase; line-height:.95; }
+  .eyebrow { font-family:'Archivo',sans-serif; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
+  .chip{ font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.62rem }
+  .card{ background:#FFFFFF; border:1px solid #E7E3DC; border-radius:1rem; }
+  .btn{ display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;transition:transform .25s cubic-bezier(.2,.8,.2,1), background-color .2s, box-shadow .25s; }
+  .btn:active{ transform:translateY(1px) }
+  .btn-red{ background:var(--blood);color:#fff;box-shadow:0 8px 24px -10px rgba(230,57,70,.7) } .btn-red:hover{ background:#FF4D5A;transform:translateY(-1px) }
+  .btn-ghost{ box-shadow:inset 0 0 0 1px #E7E3DC;color:#15151A } .btn-ghost:hover{ background:#F6F3EE }
+  .btn:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(230,57,70,.65); }
+  .home-link{ border-radius:.6rem; transition:opacity .2s ease; } .home-link:hover{ opacity:.85; } .home-link:active{ opacity:.7; }
+  .home-link:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(230,57,70,.6); }
+  .page{ background:radial-gradient(900px 500px at 80% -10%, rgba(230,57,70,.14), transparent 60%), radial-gradient(700px 400px at -10% 110%, rgba(244,162,97,.14), transparent 60%), #FFFFFF; }
+  .view{ animation:fade .35s ease both } @keyframes fade{ from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+  /* ===================== MODE JOUEUR — « Ma carte » (façon jeu vidéo) ===================== */
+  .gstage{ position:relative; border-radius:1.25rem; border:1px solid #E7E3DC; overflow:hidden;
+    background:
+      radial-gradient(440px 320px at 50% 0%, rgba(230,57,70,.16), transparent 70%),
+      repeating-linear-gradient(0deg, rgba(21,21,26,.035) 0 1px, transparent 1px 34px),
+      #F6F3EE; }
+  .gcard-wrap{ width:min(300px,76vw); perspective:1000px;
+    filter:drop-shadow(0 28px 30px rgba(21,21,26,.3)) drop-shadow(0 8px 14px rgba(179,35,48,.22));
+    animation:cardIn 1.1s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes cardIn{ from{ opacity:0; transform:translateY(34px) rotateY(-60deg) scale(.86); } to{ opacity:1; transform:none; } }
+  .gcard{ position:relative; aspect-ratio:5/7; clip-path:polygon(50% 0,100% 6.5%,100% 85%,50% 100%,0 85%,0 6.5%);
+    padding:15% 10% 0; display:flex; flex-direction:column; align-items:center; overflow:hidden;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1); will-change:transform; }
+  .gcard::before{ content:""; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(118deg, rgba(255,255,255,.16) 0 2px, transparent 2px 10px); }
+  .tier-or{ background:linear-gradient(150deg,#FFF1C9 0%,#F2CB6E 28%,#C99632 64%,#F6DC96 100%); color:#2B1D06; }
+  .tier-argent{ background:linear-gradient(150deg,#FFFFFF 0%,#D9DDE4 30%,#9EA5B1 66%,#E8EBF0 100%); color:#1D2128; }
+  .tier-bronze{ background:linear-gradient(150deg,#FBD9BD 0%,#DB9A6B 30%,#9C5B33 66%,#EFC09C 100%); color:#2C1608; }
+  .gcard-sheen{ position:absolute; inset:-20% -70%; pointer-events:none; mix-blend-mode:soft-light;
+    background:linear-gradient(105deg, transparent 43%, rgba(255,255,255,.95) 50%, transparent 57%);
+    transform:translateX(-60%); animation:sheen 4.4s cubic-bezier(.4,0,.2,1) 1.2s infinite; }
+  @keyframes sheen{ 0%{ transform:translateX(-60%); } 42%,100%{ transform:translateX(60%); } }
+  .gcard-ovr{ font-family:'Anton',sans-serif; font-size:4rem; line-height:.86; }
+  .gcard-pos{ font-family:'Archivo',sans-serif; font-weight:800; font-size:.8rem; letter-spacing:.14em; }
+  .gcard-name{ font-family:'Anton',sans-serif; text-transform:uppercase; font-size:1.8rem; line-height:1; letter-spacing:.02em; }
+  .gcard-stat{ font-family:'Archivo',sans-serif; font-weight:700; font-size:.74rem; letter-spacing:.12em; display:flex; align-items:baseline; gap:.4rem; }
+  .gcard-stat b{ font-family:'Anton',sans-serif; font-weight:400; font-size:1.4rem; letter-spacing:0; min-width:1.7rem; text-align:right; }
+  .gcard-rule{ width:100%; height:1.5px; background:currentColor; opacity:.28; }
+  .tierchip-or{ background:#FBEFCF; color:#8A6410; } .tierchip-argent{ background:#ECEEF2; color:#4B5361; } .tierchip-bronze{ background:#F6E0D0; color:#84451F; }
+
+  .gxp{ height:12px; border-radius:99px; background:#EFEBE4; overflow:hidden; box-shadow:inset 0 1px 2px rgba(21,21,26,.08); }
+  .gxp > span{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#B32330,#E63946 55%,#FF7A6B);
+    transform-origin:left; transform:scaleX(0); animation:growX 1.3s cubic-bezier(.16,1,.3,1) .4s forwards; }
+  @keyframes growX{ to{ transform:scaleX(1); } }
+  .gbar{ position:relative; height:8px; border-radius:99px; background:#EFEBE4; }
+  .gbar > span{ display:block; height:100%; border-radius:99px; transform-origin:left; transform:scaleX(0);
+    animation:growX .9s cubic-bezier(.16,1,.3,1) forwards; animation-delay:var(--d,0s); }
+  .gbar > i{ position:absolute; top:-3px; bottom:-3px; width:2px; margin-left:-1px; background:#15151A; opacity:.42; border-radius:2px; }
+  .gtile{ transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; }
+  .gtile:hover{ transform:translateY(-3px); box-shadow:0 18px 30px -22px rgba(21,21,26,.35), 0 6px 14px -10px rgba(230,57,70,.25); }
+  .radar-shape{ transform-origin:130px 130px; animation:radarIn 1.1s cubic-bezier(.16,1,.3,1) .35s both; }
+  @keyframes radarIn{ from{ transform:scale(0); opacity:0; } to{ transform:scale(1); opacity:1; } }
+  .gmedal{ width:46px; height:46px; flex:none; display:grid; place-items:center; clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%); }
+  .gmedal.on{ background:linear-gradient(150deg,#FFE9A8,#E9B44C 55%,#B8862B); color:#3A2706; }
+  .gmedal.off{ background:#EFEBE4; color:#A9A6AC; }
+  .gtrophy.on{ animation:pop .6s cubic-bezier(.2,1.4,.4,1) both; animation-delay:var(--d,0s); }
+  @keyframes pop{ from{ opacity:0; transform:scale(.82); } to{ opacity:1; transform:none; } }
+  .gform > span{ display:block; width:100%; border-radius:6px 6px 2px 2px; transform-origin:bottom; transform:scaleY(0);
+    animation:growY .8s cubic-bezier(.16,1,.3,1) forwards; animation-delay:var(--d,0s); }
+  @keyframes growY{ to{ transform:scaleY(1); } }
+  @media (prefers-reduced-motion: reduce){
+    .gcard-wrap, .gcard-sheen, .gxp > span, .gbar > span, .gform > span, .radar-shape, .gtrophy.on{ animation:none !important; }
+    .gxp > span, .gbar > span, .gform > span{ transform:none; }
+    .gcard{ transition:none; }
+  }
+  /* Photo manquante : silhouette sans visage + rappel « ajouter une photo » */
+  .ph-wrap{ display:block; position:relative; }
+  .avatar-ph{ display:grid; place-items:center; overflow:hidden; background:#E9E5DE; flex:none; }
+  .avatar-ph svg{ width:100%; height:100%; display:block; }
+  .ph-hint{ position:absolute; right:2%; bottom:2%; width:28%; height:28%; min-width:22px; min-height:22px; border-radius:50%; background:var(--blood); color:#fff;
+    display:grid; place-items:center; box-shadow:0 0 0 2px #fff, 0 6px 14px -6px rgba(230,57,70,.8); pointer-events:none; }
+  .ph-hint svg{ width:58%; height:58%; }
+  /* Mini carte (liste des joueurs côté staff) */
+  .gcard-mini{ width:150px; animation-delay:var(--d,0s); filter:drop-shadow(0 14px 16px rgba(21,21,26,.22)) drop-shadow(0 4px 8px rgba(179,35,48,.18)); }
+  .gcard-mini .gcard-ovr{ font-size:1.9rem; } .gcard-mini .gcard-pos{ font-size:.46rem; letter-spacing:.1em; } .gcard-mini .gcrest{ width:.85rem; height:.85rem; }
+  .gcard-mini .gcard-name{ font-size:.9rem; margin-top:.4rem; } .gcard-mini .gcard-stat{ font-size:.4rem; gap:.2rem; letter-spacing:.08em; } .gcard-mini .gcard-stat b{ font-size:.72rem; min-width:.9rem; }
+  .gcard-mini .chip{ font-size:.38rem; } .gcard-mini .gcard-rule{ margin-top:.3rem; } .gcard-mini .gcard-sheen{ animation-delay:calc(1.2s + var(--d,0s)); }
+  .ptile{ transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .25s ease; }
+  .ptile:hover{ transform:translateY(-4px); border-color:rgba(230,57,70,.5); box-shadow:0 24px 44px -26px rgba(179,35,48,.45), 0 10px 20px -14px rgba(21,21,26,.25); }
+  .ptile:active{ transform:translateY(-1px); }
+  .ptile:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(230,57,70,.6); }
+  .soc{ transition:transform .25s cubic-bezier(.2,.8,.2,1), color .2s ease; } .soc:hover{ transform:translateY(-2px); color:var(--blood); } .soc:focus-visible{ outline:none; box-shadow:0 0 0 3px rgba(230,57,70,.5); }
+
+</style>
+</head>
+<body class="min-h-screen page">
+
+<header class="h-16 border-b border-line bg-ink/80 backdrop-blur sticky top-0 z-20">
+  <div class="max-w-5xl mx-auto h-full px-5 flex items-center justify-between gap-3">
+    <a href="index.html" class="home-link flex items-center gap-2.5" aria-label="FC MNVDB — site du club">
+      <svg viewBox="0 0 44 48" class="w-9 h-9" aria-hidden="true"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="2"/><text x="22" y="30" text-anchor="middle" font-family="Anton" font-size="17" fill="#F3EFE7">M</text></svg>
+      <span><span class="block display text-base text-bone leading-none">FC MNVDB</span><span class="block eyebrow text-[8px] text-ash mt-0.5">Profil joueur partagé</span></span>
+    </a>
+    <a href="index.html" class="btn btn-ghost px-4 py-2 rounded-full text-xs">Site du club</a>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-5 py-8 sm:py-12" id="content">
+  <div class="card p-8 text-center max-w-md mx-auto">
+    <p class="display text-2xl text-bone mb-2">Chargement…</p>
+  </div>
+</main>
+
+<footer class="max-w-5xl mx-auto px-5 pb-10 text-center text-[11px] text-ash">
+  <p>FC MNVDB — Football Club Marcoussis · Nozay · La Ville-du-Bois. Profil partagé par le joueur avec l'accord d'un parent et de son coach.</p>
+</footer>
+
+<script>
+const ABBR = { Tir:'TIR', Vitesse:'VIT', Passe:'PAS', 'Défense':'DEF', Physique:'PHY', Technique:'TEC' };
+const POS_ABBR = { Attaquant:'ATT', Attaquante:'ATT', Milieu:'MIL', 'Défenseur':'DEF', Gardien:'GAR', Ailier:'AIL' };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const ovr = a => { const v = Object.values(a).sort((x, y) => y - x).slice(0, 4); return Math.round(v.reduce((x, y) => x + y, 0) / 4); };
+const tierOf = o => o >= 80 ? { k:'or', label:'Or' } : o >= 76 ? { k:'argent', label:'Argent' } : { k:'bronze', label:'Bronze' };
+const ratingColor = r => r >= 8 ? '#34D399' : r >= 7 ? '#F4A261' : '#E63946';
+const silhouette = size => '<svg viewBox="0 0 64 64" width="' + size + '" height="' + size + '" aria-label="Sans photo"><rect width="64" height="64" fill="#E9E5DE"/><circle cx="32" cy="24" r="11" fill="#B9B4AC"/><path d="M10 62c0-13 10-21 22-21s22 8 22 21z" fill="#B9B4AC"/></svg>';
+const handleOk = s => /^[A-Za-z0-9._]{1,40}$/.test(s || '');
+
+function decode(){
+  const raw = location.hash.slice(1); if (!raw) return null;
+  try {
+    const b = raw.replace(/-/g, '+').replace(/_/g, '/'), pad = b + '==='.slice(0, (4 - b.length % 4) % 4);
+    const d = JSON.parse(decodeURIComponent(escape(atob(pad))));
+    if (!d || d.v !== 1 || !d.n || !d.a || !d.s) return null;
+    if (d.ph && !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.ph)) d.ph = '';
+    return d;
+  } catch (e) { return null; }
+}
+
+function render(){
+  const d = decode(), root = document.getElementById('content');
+  if (!d) {
+    root.innerHTML = `<div class="card p-8 text-center max-w-md mx-auto view">
+      <p class="eyebrow text-[10px] text-blood mb-3">Profil joueur</p>
+      <p class="display text-3xl text-bone mb-3">Lien invalide ou profil non partagé</p>
+      <p class="text-sm text-ash mb-6">Ce lien ne contient pas de profil, ou le partage n'a pas été activé par le joueur. Demandez-lui un nouveau lien depuis son Espace Club.</p>
+      <a href="index.html" class="btn btn-red px-5 py-2.5 rounded-full text-sm">Découvrir le FC MNVDB</a>
+    </div>`;
+    return;
+  }
+  const o = ovr(d.a), t = tierOf(o), parts = String(d.n).split(' '), first = parts[0], last = parts.slice(1).join(' ') || d.n;
+  const photo = d.ph ? '<img src="' + d.ph + '" alt="' + esc(d.n) + '" class="object-cover rounded-full" style="width:124px;height:124px">' : '<span class="avatar-ph rounded-full" style="width:124px;height:124px">' + silhouette(124) + '</span>';
+  const tile = (label, val, color, suf = '') => `<div class="card gtile p-4"><p class="chip text-ash mb-1.5">${label}</p><p class="display text-4xl" style="color:${color}">${esc(val)}${suf}</p></div>`;
+  const socials = [
+    handleOk(d.ig) ? `<a href="https://www.instagram.com/${encodeURIComponent(d.ig)}/" target="_blank" rel="noopener" class="btn btn-ghost px-4 py-2 rounded-full text-xs bg-white"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@${esc(d.ig)}</a>` : '',
+    handleOk(d.tt) ? `<a href="https://www.tiktok.com/@${encodeURIComponent(d.tt)}" target="_blank" rel="noopener" class="btn btn-ghost px-4 py-2 rounded-full text-xs bg-white"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3c.3 2.4 1.9 4 4 4.2v3.1c-1.5 0-2.9-.5-4-1.3V15a5.5 5.5 0 11-5.5-5.5c.3 0 .7 0 1 .1v3.2a2.4 2.4 0 102.5 2.4V3z"/></svg>@${esc(d.tt)}</a>` : '',
+  ].join('');
+  document.title = esc(d.n) + ' — Profil joueur FC MNVDB';
+  root.innerHTML = `<div class="view grid lg:grid-cols-[360px_minmax(0,1fr)] gap-6">
+    <div class="gstage p-6 sm:p-8 flex flex-col items-center justify-center lg:sticky lg:top-24 lg:self-start">
+      <p class="eyebrow text-[10px] text-blood mb-5">Carte de ${esc(first)} · Saison 2026/27</p>
+      <div class="gcard-wrap" id="gcardWrap">
+        <div class="gcard tier-${t.k}" id="gcard">
+          <div class="gcard-sheen"></div>
+          <div class="relative w-full flex items-start justify-between">
+            <div class="flex flex-col items-center gap-1 pt-1">
+              <span class="gcard-ovr">${o}</span>
+              <span class="gcard-pos">${esc(POS_ABBR[d.pos] || String(d.pos).slice(0, 3).toUpperCase())}</span>
+              <span class="block w-7 h-px bg-current opacity-30 my-0.5"></span>
+              <svg viewBox="0 0 44 48" class="gcrest w-6 h-6" aria-hidden="true"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="3"/><text x="22" y="31" text-anchor="middle" font-family="Anton" font-size="18" fill="#F3EFE7">M</text></svg>
+            </div>
+            <div class="rounded-full p-1 bg-white/55 shadow-[0_10px_22px_-10px_rgba(21,21,26,.6)]">${photo}</div>
+          </div>
+          <p class="gcard-name relative mt-3">${esc(last)}</p>
+          <span class="gcard-rule relative mt-2"></span>
+          <div class="relative grid grid-cols-2 gap-x-5 gap-y-0.5 mt-2">${Object.entries(d.a).map(([k, v]) => `<span class="gcard-stat"><b>${esc(v)}</b>${esc(ABBR[k] || k.slice(0, 3).toUpperCase())}</span>`).join('')}</div>
+          <span class="gcard-rule relative mt-2 !w-10"></span>
+          <p class="relative chip mt-1.5 opacity-70">${esc(d.c)} · N° ${esc(d.num)}</p>
+        </div>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2"><span class="chip px-3 py-1.5 rounded-full tierchip-${t.k}">Carte ${t.label} · ${o}</span></div>
+    </div>
+    <div class="space-y-6 min-w-0">
+      <div class="card p-6">
+        <p class="eyebrow text-[10px] text-ash mb-1.5">${esc(d.pos)} · ${esc(d.c)} · N° ${esc(d.num)}</p>
+        <p class="display text-4xl sm:text-5xl text-bone">${esc(d.n)}</p>
+        <p class="text-sm text-ash mt-3">Licencié${/e$/.test(d.pos) ? 'e' : ''} au FC MNVDB — Football Club Marcoussis · Nozay · La Ville-du-Bois.</p>
+        ${socials ? `<div class="flex flex-wrap gap-2 mt-4">${socials}</div>` : ''}
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        ${tile('Matchs', d.s.m, '#15151A')}${tile('Buts', d.s.g, '#E63946')}${tile('Passes D.', d.s.as, '#15151A')}${tile('Présence', d.s.pr, '#15151A', '<span class="text-xl">%</span>')}${tile('Note', d.s.r, ratingColor(+d.s.r))}
+      </div>
+      <div class="card p-6">
+        <p class="eyebrow text-[11px] text-blood mb-4">Qualités</p>
+        <div class="space-y-3.5">${Object.entries(d.a).map(([k, v], n) => `<div>
+          <div class="flex items-baseline justify-between text-xs mb-1.5"><span class="font-semibold text-bone">${esc(k)}</span><b class="text-bone text-sm">${esc(v)}</b></div>
+          <div class="gbar"><span style="width:${Math.max(0, Math.min(100, +v || 0))}%;--d:${.3 + n * .07}s;background:${v >= 80 ? '#34D399' : v >= 60 ? '#F4A261' : '#E63946'}"></span></div>
+        </div>`).join('')}</div>
+      </div>
+      <p class="text-[11px] text-ash">Profil partagé volontairement par le joueur, avec l'accord d'un parent et de son coach. Les données complètes restent réservées à l'Espace Club.</p>
+    </div>
+  </div>`;
+  const wrap = document.getElementById('gcardWrap'), card = document.getElementById('gcard');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  wrap.addEventListener('pointermove', e => { const r = wrap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; card.style.transform = 'rotateY(' + (x * 18).toFixed(1) + 'deg) rotateX(' + (-y * 14).toFixed(1) + 'deg) scale(1.03)'; });
+  wrap.addEventListener('pointerleave', () => { card.style.transform = ''; });
+}
+render();
+window.addEventListener('hashchange', render);
+</script>
+<script src="contact.js"></script>
+</body>
+</html>

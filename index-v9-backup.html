@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FC MNVDB — Football Club Marcoussis · Nozay · La Ville-du-Bois</title>
+<meta name="description" content="Site officiel du FC MNVDB — Football Club Marcoussis, Nozay et La Ville-du-Bois. École de foot filles & garçons dès 5 ans, 650 licenciés, 36 équipes, des U6 aux Vétérans. Depuis 2011." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="brand_assets/hero.webp" type="image/webp" fetchpriority="high">
+<meta name="theme-color" content="#E63946" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:title" content="FC MNVDB — Football Club Marcoussis · Nozay · La Ville-du-Bois" />
+<meta property="og:description" content="École de foot filles &amp; garçons dès 5 ans, 650 licenciés, 36 équipes, des U6 aux Vétérans." />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:   '#FFFFFF',
+          coal:  '#F6F3EE',
+          panel: '#FFFFFF',
+          line:  '#E7E3DC',
+          blood: '#E63946',   /* brand red (from club prototype) */
+          ember: '#FF4D5A',
+          rust:  '#B32330',
+          gold:  '#F4A261',   /* warm accent */
+          cream: '#F5F1E8',
+          bone:  '#15151A',
+          ash:   '#6E6C72',
+        },
+        fontFamily: {
+          display: ['Anton', 'sans-serif'],
+          alt:     ['Archivo', 'sans-serif'],
+          body:    ['Manrope', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  :root { --blood:#E63946; --ember:#FF4D5A; --gold:#F4A261; }
+  html { scroll-behavior: smooth; }
+  body { background:#FFFFFF; color:#15151A; font-family:'Manrope',sans-serif; overflow-x:hidden; }
+  ::selection { background:var(--blood); color:#fff; }
+
+  /* Grain overlay */
+  .grain::after{
+    content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .display { font-family:'Anton',sans-serif; letter-spacing:.005em; line-height:.92; text-transform:uppercase; }
+  .tighthead { letter-spacing:-0.02em; }
+  .eyebrow { font-family:'Archivo',sans-serif; font-weight:700; letter-spacing:.34em; text-transform:uppercase; }
+
+  /* Red glow blobs */
+  .glow { position:absolute; border-radius:9999px; filter:blur(90px); opacity:.5; pointer-events:none; }
+
+  /* Diagonal jersey sash */
+  .sash { background:linear-gradient(115deg, transparent 0 44%, var(--blood) 44% 56%, transparent 56% 100%); }
+
+  /* Stroke text */
+  .stroke-text{ color:transparent; -webkit-text-stroke:1.4px rgba(21,21,26,.15); }
+  .stroke-red{ color:transparent; -webkit-text-stroke:1.6px rgba(230,57,70,.55); }
+
+  /* Buttons */
+  .btn{ position:relative; display:inline-flex; align-items:center; justify-content:center; gap:.55rem; font-weight:700; letter-spacing:.02em;
+        transition:transform .35s cubic-bezier(.2,.8,.2,1), background-color .3s ease, color .3s ease, box-shadow .35s ease; }
+  .btn:active{ transform:translateY(1px) scale(.985); }
+  .btn-primary{ background:var(--blood); color:#fff; box-shadow:0 10px 30px -8px rgba(230,57,70,.55), inset 0 0 0 1px rgba(255,255,255,.06); }
+  .btn-primary:hover{ background:var(--ember); transform:translateY(-2px); box-shadow:0 18px 40px -10px rgba(255,77,90,.6); }
+  .btn-primary:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px var(--ember); }
+  .btn-ghost{ color:#15151A; box-shadow:inset 0 0 0 1px rgba(21,21,26,.18); }
+  .btn-ghost:hover{ background:rgba(21,21,26,.05); transform:translateY(-2px); box-shadow:inset 0 0 0 1px rgba(21,21,26,.4); }
+  .btn-ghost:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(21,21,26,.5); }
+
+  /* Marquee */
+  .marquee{ display:flex; gap:2.5rem; width:max-content; animation:scroll 32s linear infinite; }
+  @keyframes scroll{ to{ transform:translateX(-50%);} }
+  .marquee-wrap:hover .marquee{ animation-play-state:paused; }
+
+  /* NAV-CSS:START */
+  /* ===== Navigation & méga-menu (généré depuis scripts/site/menu.mjs) ===== */
+  .nav-link{ position:relative; }
+  .nav-link::after{ content:""; position:absolute; left:0; right:0; bottom:-4px; height:2px; background:var(--blood);
+    transform:scaleX(0); transform-origin:left; transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+  .nav-link:hover::after,.nav-link:focus-visible::after,.nav-link[aria-current]::after{ transform:scaleX(1); }
+  .nav-link:focus-visible{ outline:none; }
+  .nav-link:active{ opacity:.7; }
+  .logo-link{ border-radius:.6rem; transition:opacity .2s ease; }
+  .logo-link:hover{ opacity:.85; }
+  .logo-link:active{ opacity:.7; }
+  .logo-link:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(230,57,70,.6); }
+  .burger{ transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+  .burger:hover{ background:#F6F3EE; }
+  .burger:active{ transform:scale(.94); }
+  .burger:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(230,57,70,.6); }
+  .mega-wrap{ position:relative; }
+  .mega-trigger{ display:inline-flex; align-items:center; gap:.3rem; }
+  .mega-trigger .chev{ transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+  .mega-wrap:hover .chev, .mega-wrap:focus-within .chev{ transform:rotate(180deg); }
+  .mega-panel{ position:absolute; left:50%; top:100%; transform:translate(-50%,8px); width:16rem; padding-top:.75rem;
+               opacity:0; visibility:hidden; pointer-events:none; transition:opacity .25s ease, transform .25s cubic-bezier(.2,.8,.2,1); z-index:40; }
+  .mega-panel.wide{ width:31rem; }
+  .mega-wrap:hover .mega-panel, .mega-wrap:focus-within .mega-panel{ opacity:1; visibility:visible; pointer-events:auto; transform:translate(-50%,0); }
+  .mega-wrap:last-child .mega-panel{ left:auto; right:-1rem; transform:translate(0,8px); }
+  .mega-wrap:last-child:hover .mega-panel, .mega-wrap:last-child:focus-within .mega-panel{ transform:translate(0,0); }
+  .mega-panel-inner{ background:#FFFFFF; border:1px solid #E7E3DC; border-radius:1rem; padding:.5rem;
+    box-shadow:0 30px 60px -28px rgba(179,35,48,.35), 0 18px 36px -22px rgba(21,21,26,.28); }
+  .mega-cols{ display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:column; grid-template-rows:repeat(4,auto); column-gap:.25rem; }
+  .mega-item{ display:block; padding:.65rem .9rem; border-radius:.6rem; font-size:.84rem; font-weight:600; color:#15151A; white-space:normal; line-height:1.35;
+    transition:background-color .2s ease, color .2s ease; }
+  .mega-item:hover, .mega-item[aria-current]{ background:#F6F3EE; color:var(--blood); }
+  .mega-item:focus-visible{ outline:none; background:#F6F3EE; color:var(--blood); box-shadow:inset 0 0 0 2px rgba(230,57,70,.55); }
+  .mega-item:active{ opacity:.7; }
+  .mob-accordion summary{ list-style:none; cursor:pointer; border-radius:.4rem; }
+  .mob-accordion summary::-webkit-details-marker{ display:none; }
+  .mob-accordion summary svg{ transition:transform .3s ease; }
+  .mob-accordion[open] summary svg{ transform:rotate(180deg); }
+  .mob-accordion summary:hover{ color:var(--blood); }
+  .mob-accordion summary:active{ opacity:.7; }
+  .mob-accordion summary:focus-visible, .mob-link:focus-visible{ outline:none; box-shadow:0 0 0 2px rgba(230,57,70,.6); }
+  .mob-link{ border-radius:.3rem; }
+  .mob-link:hover{ color:#15151A; }
+  .mob-link:active{ opacity:.7; }
+  .foot-link{ transition:opacity .2s ease; }
+  .foot-link:hover{ color:var(--blood); }
+  .foot-link:active{ opacity:.7; }
+  .foot-link:focus-visible{ outline:none; box-shadow:0 0 0 2px rgba(230,57,70,.6); border-radius:3px; }
+
+/* NAV-CSS:END */
+
+  /* Cards */
+  .card{ transition:transform .45s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .45s; }
+  .card:hover{ transform:translateY(-6px); border-color:rgba(230,57,70,.55); box-shadow:0 24px 50px -22px rgba(230,57,70,.4), 0 8px 20px -12px rgba(21,21,26,.12); }
+  .card:hover .card-img{ transform:scale(1.06); }
+  .card-img{ transition:transform .7s cubic-bezier(.2,.8,.2,1); }
+
+  .img-treat{ filter:grayscale(.35) contrast(1.05); }
+  .img-mask{ position:absolute; inset:0; background:linear-gradient(to top, rgba(9,9,11,.92), rgba(9,9,11,.15) 55%, transparent); }
+  .img-red{ position:absolute; inset:0; background:var(--blood); mix-blend-mode:multiply; opacity:.14; }
+
+  /* Reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* Hero load animation */
+  @keyframes rise{ from{opacity:0; transform:translateY(40px);} to{opacity:1; transform:none;} }
+  .rise{ opacity:0; animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards; }
+
+  /* Pitch line texture */
+  .pitch-lines{
+    background-image:
+      linear-gradient(rgba(243,239,231,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(243,239,231,.035) 1px, transparent 1px);
+    background-size:64px 64px;
+  }
+
+  /* Agenda tabs */
+  .tab-btn{ position:relative; font-family:'Archivo',sans-serif; font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem;
+            color:rgba(21,21,26,.45); padding:.9rem 0; transition:color .3s; }
+  .tab-btn:hover{ color:#15151A; }
+  .tab-btn[aria-selected="true"]{ color:#15151A; }
+  .tab-btn::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; background:var(--blood); transform:scaleX(0); transform-origin:left; transition:transform .35s cubic-bezier(.2,.8,.2,1); }
+  .tab-btn[aria-selected="true"]::after{ transform:scaleX(1); }
+  .tab-panel[hidden]{ display:none; }
+  .no-scrollbar::-webkit-scrollbar{ display:none; }
+  .no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+
+  .fixture{ transition:transform .3s cubic-bezier(.2,.8,.2,1), background-color .3s, border-color .3s; }
+  .fixture:hover{ transform:translateX(6px); background:#F6F3EE; border-color:rgba(230,57,70,.5); }
+
+  /* Form fields */
+  .field{ width:100%; background:#FFFFFF; border:1px solid #E7E3DC; color:#15151A; border-radius:.6rem;
+          padding:.85rem 1rem; font-family:'Manrope',sans-serif; font-size:.95rem; transition:border-color .3s, box-shadow .3s; }
+  .field::placeholder{ color:#6b6b72; }
+  .field:focus{ outline:none; border-color:var(--blood); box-shadow:0 0 0 3px rgba(230,57,70,.18); }
+  select.field{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239A9AA2' stroke-width='2'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 1rem center; }
+
+
+  /* ===== Fiches joueurs (simplifiées, publiques) ===== */
+  .ptile{ transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .35s ease; }
+  .ptile:hover{ transform:translateY(-4px); border-color:rgba(230,57,70,.4); box-shadow:0 20px 40px -24px rgba(21,21,26,.18); }
+  .ptile:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px var(--blood); }
+  .pcat-chip{ font-family:'Archivo',sans-serif; font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.7rem;
+              padding:.5rem 1.1rem; border-radius:999px; transition:background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+  .pcat-chip[aria-pressed="true"]{ background:var(--blood); color:#fff; box-shadow:0 8px 20px -8px rgba(230,57,70,.5); }
+  .pcat-chip[aria-pressed="false"]{ background:transparent; color:#6E6C72; box-shadow:inset 0 0 0 1px #E7E3DC; }
+  .pcat-chip:hover{ color:#15151A; }
+  .lock-badge{ font-family:'Archivo',sans-serif; font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.62rem; }
+
+
+  /* Visuel générique de secours (écusson du club en filigrane) — tant qu'une vraie photo n'est pas fournie */
+  .crest-fallback{ position:absolute; inset:0; display:grid; place-items:center; overflow:hidden; pointer-events:none; }
+  .crest-fallback svg{ width:62%; height:62%; opacity:.16; }
+  .crest-fallback .ball{ position:absolute; width:17%; opacity:.14; }
+
+
+  /* ===== Hero « cinéma UGC » — seuls transform et opacity sont animés ===== */
+  .cine{ background:#0B0B0E; color:#fff; isolation:isolate; }
+  .cine-stage{ position:absolute; inset:0; overflow:hidden; opacity:0; animation:cineFade 1.4s ease .25s forwards; }
+  @keyframes cineFade{ to{ opacity:1; } }
+  /* caméra à l'épaule */
+  .cine-rig{ position:absolute; inset:-16px; animation:handheld 7s ease-in-out infinite; will-change:transform; }
+  @keyframes handheld{
+    0%,100%{ transform:translate3d(0,0,0) rotate(0deg); }
+    22%{ transform:translate3d(6px,-4px,0) rotate(.14deg); }
+    47%{ transform:translate3d(-5px,3px,0) rotate(-.1deg); }
+    73%{ transform:translate3d(3px,6px,0) rotate(.08deg); }
+  }
+  /* plans : même image, cadrages différents — coupe franche pilotée en JS */
+  .cine-shot{ position:absolute; inset:0; opacity:0; --bx:0%; --by:0%; --dx:0%; --dy:0%; }
+  .cine-shot.on{ opacity:1; }
+  .cine-shot img{ width:100%; height:100%; object-fit:cover; object-position:var(--op,50% 40%); transform-origin:var(--to,50% 40%);
+                  transform:scale(var(--s0)) translate3d(var(--bx),var(--by),0); will-change:transform; }
+  .cine-shot.on img{ animation:kenburns 7s cubic-bezier(.3,.1,.3,1) forwards; }
+  @keyframes kenburns{
+    from{ transform:scale(var(--s0)) translate3d(var(--bx),var(--by),0); }
+    to{   transform:scale(var(--s1)) translate3d(calc(var(--bx) + var(--dx)),calc(var(--by) + var(--dy)),0); }
+  }
+  .cs1{ --to:58% 40%; --s0:1.03; --s1:1.12; --dx:-1%; }
+  .cs2{ --to:50% 28%; --s0:1.42; --s1:1.55; --bx:8%;  --dx:1.5%; --dy:1%; }
+  .cs3{ --to:70% 38%; --s0:1.5;  --s1:1.6;  --bx:-6%; --dx:1.5%; }
+  .cs4{ --to:82% 72%; --s0:1.5;  --s1:1.62; --bx:-2%; --dx:-1%; --dy:-1%; }
+  @media (max-width:1023px){
+    .cine-shot{ --to:50% 34%; --s0:1.03; --s1:1.13; --bx:0%; --by:0%; --dx:0%; --dy:-1%; }
+    .cs1{ --op:50% 40%; } .cs2{ --op:65% 40%; } .cs3{ --op:12% 40%; } .cs4{ --op:84% 40%; }
+  }
+  .cine-grade{ position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(120% 90% at 60% 35%, transparent 40%, rgba(11,11,14,.55) 100%),
+      linear-gradient(to top, rgba(11,11,14,.97) 0%, rgba(11,11,14,.78) 30%, rgba(11,11,14,.12) 68%, rgba(11,11,14,.35) 100%); }
+  .cine-grade-side{ position:absolute; inset:0; pointer-events:none; background:linear-gradient(to right, rgba(11,11,14,.82), rgba(11,11,14,.4) 42%, transparent 68%); }
+  /* fuite de lumière */
+  .cine-leak{ position:absolute; width:60vw; height:60vw; left:-20vw; top:-25vw; border-radius:50%; pointer-events:none; mix-blend-mode:screen; opacity:.5;
+    background:radial-gradient(closest-side, rgba(255,120,70,.55), rgba(230,57,70,.22) 45%, transparent 70%); animation:leak 16s ease-in-out infinite alternate; will-change:transform; }
+  @keyframes leak{ from{ transform:translate3d(0,0,0) scale(1); } to{ transform:translate3d(70vw,12vw,0) scale(1.25); } }
+  /* grain pellicule */
+  .cine-grain{ position:absolute; inset:-60%; pointer-events:none; opacity:.16; mix-blend-mode:overlay; animation:grainShift .9s steps(6) infinite;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+  @keyframes grainShift{ 0%{ transform:translate3d(0,0,0);} 20%{ transform:translate3d(-4%,3%,0);} 40%{ transform:translate3d(3%,-5%,0);} 60%{ transform:translate3d(-2%,4%,0);} 80%{ transform:translate3d(5%,-2%,0);} 100%{ transform:translate3d(0,0,0);} }
+  .cine-flash{ position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; }
+  .cine-flash.go{ animation:cutFlash .32s ease-out; }
+  @keyframes cutFlash{ from{ opacity:.2; } to{ opacity:0; } }
+
+  /* bandes cinémascope + HUD caméra */
+  .cine-bar-top,.cine-bar-bot{ position:absolute; left:0; right:0; background:#050506; z-index:3; transform:scaleY(0); animation:barIn .9s cubic-bezier(.16,1,.3,1) .1s forwards; }
+  .cine-bar-top{ top:5rem; height:2.5rem; transform-origin:top; }
+  .cine-bar-bot{ bottom:0; height:3.5rem; transform-origin:bottom; }
+  @keyframes barIn{ to{ transform:scaleY(1); } }
+  .cine-hud{ font-family:'Archivo',sans-serif; font-weight:700; font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; font-variant-numeric:tabular-nums; color:rgba(255,255,255,.82); }
+  .cine-rec{ width:.5rem; height:.5rem; border-radius:50%; background:#FF3B47; box-shadow:0 0 10px 1px rgba(255,59,71,.8); animation:recBlink 1.2s steps(1) infinite; }
+  @keyframes recBlink{ 0%,55%{ opacity:1; } 56%,100%{ opacity:.15; } }
+  .cine-corner{ position:absolute; width:1.4rem; height:1.4rem; border:0 solid rgba(255,255,255,.55); z-index:2; pointer-events:none; opacity:0; animation:cineFade .8s ease 1s forwards; }
+  .cine-corner.tl{ left:1rem; top:8.5rem; border-left-width:1.5px; border-top-width:1.5px; }
+  .cine-corner.tr{ right:1rem; top:8.5rem; border-right-width:1.5px; border-top-width:1.5px; }
+  .cine-corner.bl{ left:1rem; bottom:4.5rem; border-left-width:1.5px; border-bottom-width:1.5px; }
+  .cine-corner.br{ right:1rem; bottom:4.5rem; border-right-width:1.5px; border-bottom-width:1.5px; }
+  .cine-toggle{ display:inline-grid; place-items:center; width:1.6rem; height:1.6rem; border-radius:50%; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+                transition:transform .3s cubic-bezier(.2,.8,.2,1), background-color .25s ease; }
+  .cine-toggle:hover{ background:rgba(255,255,255,.16); transform:scale(1.1); }
+  .cine-toggle:active{ transform:scale(.94); }
+  .cine-toggle:focus-visible{ outline:none; box-shadow:0 0 0 2px #050506, 0 0 0 4px var(--ember); }
+  .cine-toggle .ic-play{ display:none; }
+  .cine.paused .cine-toggle .ic-play{ display:block; } .cine.paused .cine-toggle .ic-pause{ display:none; }
+  .cine.paused *{ animation-play-state:paused !important; }
+  /* sous-titres */
+  .cine-sub{ position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:0 1rem; font-size:.8rem; font-weight:600; color:#F4E9C8; letter-spacing:.01em;
+             opacity:0; transform:translateY(6px); transition:opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+  .cine-sub.on{ opacity:1; transform:none; }
+
+  /* titre : lignes qui montent derrière un cache */
+  .cine-line{ display:block; overflow:hidden; padding-top:.05em; }
+  .cine-line > span{ display:inline-block; transform:translateY(108%); animation:lineUp 1.1s cubic-bezier(.16,1,.3,1) forwards; animation-delay:var(--d,0s); }
+  @keyframes lineUp{ to{ transform:none; } }
+  .cine-stroke{ color:transparent; -webkit-text-stroke:1.6px rgba(255,255,255,.78); }
+  .btn-ghost-light{ color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.4); }
+  .btn-ghost-light:hover{ background:rgba(255,255,255,.12); transform:translateY(-2px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.8); }
+  .btn-ghost-light:focus-visible{ outline:none; box-shadow:0 0 0 3px #0B0B0E, 0 0 0 5px rgba(255,255,255,.8); }
+
+  /* clip « story » vertical, filmé depuis les tribunes */
+  .cine-pip{ position:absolute; z-index:2; right:4%; top:23%; width:clamp(168px,14.5vw,218px); opacity:0; transform:translate3d(40px,24px,0) rotate(9deg);
+             animation:pipIn 1.2s cubic-bezier(.16,1,.3,1) .9s forwards; }
+  @keyframes pipIn{ to{ opacity:1; transform:translate3d(0,0,0) rotate(4deg); } }
+  .cine-pip-par{ transition:transform .7s cubic-bezier(.2,.8,.2,1); will-change:transform; }
+  .cine-pip-float{ animation:pipFloat 6s ease-in-out infinite alternate; }
+  @keyframes pipFloat{ from{ transform:translate3d(0,-7px,0); } to{ transform:translate3d(0,9px,0); } }
+  .cine-phone{ position:relative; aspect-ratio:9/16; border-radius:1.5rem; overflow:hidden; background:#0B0B0E;
+               box-shadow:0 0 0 3px #0B0B0E, 0 0 0 4px rgba(255,255,255,.22), 0 40px 70px -24px rgba(0,0,0,.85), 0 18px 40px -18px rgba(230,57,70,.55); }
+  .cine-clip{ position:absolute; inset:0; opacity:0; }
+  .cine-clip.on{ opacity:1; }
+  .cine-clip img{ width:100%; height:100%; object-fit:cover; object-position:var(--op); transform-origin:var(--to); transform:scale(var(--s0)); }
+  .cine-clip.on img{ animation:clipPush 7s linear forwards; }
+  @keyframes clipPush{ from{ transform:scale(var(--s0)); } to{ transform:scale(var(--s1)); } }
+  .pc1{ --op:11% 50%;  --to:45% 46%; --s0:1.3;  --s1:1.5; }
+  .pc2{ --op:100% 50%; --to:62% 80%; --s0:1.5;  --s1:1.75; }
+  .pc3{ --op:53% 50%;  --to:52% 88%; --s0:1.35; --s1:1.6; }
+  .pc4{ --op:23% 50%;  --to:50% 72%; --s0:1.6;  --s1:1.85; }
+  .cine-phone-shade{ position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,.55), transparent 26%, transparent 62%, rgba(0,0,0,.8)); }
+  .cine-story{ flex:1; height:2px; border-radius:2px; background:rgba(255,255,255,.3); overflow:hidden; }
+  .cine-story i{ display:block; height:100%; background:#fff; transform:scaleX(0); transform-origin:left; }
+  .cine-story.done i{ transform:scaleX(1); }
+  .cine-story.cur i{ animation:storyFill var(--cut,4.6s) linear forwards; }
+  @keyframes storyFill{ to{ transform:scaleX(1); } }
+  .cine-heart{ animation:heartBeat 1.6s cubic-bezier(.2,.8,.2,1) infinite; }
+  @keyframes heartBeat{ 0%,60%,100%{ transform:scale(1); } 30%{ transform:scale(1.28); } }
+  .cine-rise{ opacity:0; transform:translateY(28px); animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards; }
+
+  @media (prefers-reduced-motion: reduce){
+    .cine *, .cine *::before, .cine *::after{ animation:none !important; transition:none !important; }
+    .cine-stage, .cine-corner, .cine-rise{ opacity:1; }
+    .cine-bar-top, .cine-bar-bot, .cine-line > span, .cine-rise{ transform:none; }
+    .cine-pip{ opacity:1; transform:rotate(4deg); }
+    .cine-grain{ opacity:.1; }
+  }
+
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ================= NAV ================= -->
+<!-- NAV:START -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-xl border-b border-line">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-20" aria-label="Navigation principale">
+    <a href="#top" class="logo-link flex items-center gap-3" aria-label="FC MNVDB — accueil">
+      <svg viewBox="0 0 44 48" class="w-11 h-11" aria-hidden="true"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="2"/><text x="22" y="30" text-anchor="middle" font-family="Anton" font-size="17" fill="#F3EFE7">M</text></svg>
+      <span class="leading-none">
+        <span class="block display text-xl tracking-wide text-bone">MNVDB</span>
+        <span class="block text-[9px] eyebrow text-ash mt-1 whitespace-nowrap">Football Club</span>
+      </span>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-semibold text-bone/85 whitespace-nowrap">
+      <div class="mega-wrap">
+        <a href="competition.html" class="nav-link mega-trigger">Compétition<svg class="chev w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="mega-panel wide"><div class="mega-panel-inner mega-cols">
+          <a href="essais.html" class="mega-item">Essais &amp; détection</a>
+          <a href="garcons.html" class="mega-item">Football masculin</a>
+          <a href="feminines.html" class="mega-item">Football féminin</a>
+          <a href="encadrement.html" class="mega-item">Encadrement &amp; direction</a>
+          <a href="engagement.html" class="mega-item">Engagement &amp; cotisations</a>
+          <a href="developpement.html" class="mega-item">Développement du joueur</a>
+          <a href="gardiens.html" class="mega-item">Gardiens de but</a>
+          <a href="parcours.html" class="mega-item">Parcours &amp; orientation</a>
+        </div></div>
+      </div>
+      <div class="mega-wrap">
+        <a href="loisir.html" class="nav-link mega-trigger">Loisir<svg class="chev w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="mega-panel"><div class="mega-panel-inner">
+          <a href="loisir.html#ados" class="mega-item">Foot ados</a>
+          <a href="loisir.html#automne" class="mega-item">Phase d'automne</a>
+          <a href="loisir.html#printemps" class="mega-item">Phase de printemps</a>
+        </div></div>
+      </div>
+      <div class="mega-wrap">
+        <a href="stages.html" class="nav-link mega-trigger">Stages<span class="hidden xl:inline"> &amp; entraînement</span><svg class="chev w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="mega-panel"><div class="mega-panel-inner">
+          <a href="stages.html#perfectionnement" class="mega-item">Perfectionnement</a>
+          <a href="stages.html#ete" class="mega-item">Stages d'été</a>
+          <a href="stages.html#vacances" class="mega-item">Stages des vacances scolaires</a>
+        </div></div>
+      </div>
+      <div class="mega-wrap">
+        <a href="#actu" class="nav-link mega-trigger">Actus<span class="hidden xl:inline"> &amp; événements</span><svg class="chev w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="mega-panel"><div class="mega-panel-inner">
+          <a href="#actu" class="mega-item">Actualités</a>
+          <a href="#agenda" class="mega-item">Calendrier &amp; résultats</a>
+          <a href="mailto:fc.mnvdb@free.fr?subject=Photos%20et%20infos%20%C3%A0%20partager" class="mega-item">Envoyer photos &amp; infos</a>
+        </div></div>
+      </div>
+      <div class="mega-wrap">
+        <a href="club.html" class="nav-link mega-trigger">Le Club<svg class="chev w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="mega-panel"><div class="mega-panel-inner">
+          <a href="club.html#bureau" class="mega-item">Bureau &amp; comité directeur</a>
+          <a href="encadrement.html" class="mega-item">Encadrement &amp; direction</a>
+          <a href="#installations" class="mega-item">Terrains &amp; installations</a>
+          <a href="club.html#partenariat" class="mega-item">Devenir partenaire</a>
+          <a href="club.html#partenaires" class="mega-item">Nos partenaires</a>
+          <a href="club.html#don" class="mega-item">Faire un don</a>
+          <a href="club.html#aide" class="mega-item">Aide &amp; contact</a>
+          <a href="boutique.html" class="mega-item">Boutique du club</a>
+        </div></div>
+      </div>
+      <div class="mega-wrap">
+        <a href="espace.html" class="nav-link mega-trigger text-blood"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" stroke-linecap="round" stroke-linejoin="round"/></svg>Espace Club<svg class="chev w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="mega-panel"><div class="mega-panel-inner">
+          <a href="espace.html#joueur" class="mega-item">Espace joueur — ma carte</a>
+          <a href="espace.html" class="mega-item">Coachs, parents &amp; dirigeants</a>
+          <a href="inscription.html" class="mega-item">Inscription en ligne</a>
+          <a href="#joueurs" class="mega-item">Effectif &amp; joueurs</a>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="espace.html" class="hidden sm:inline-flex lg:hidden nav-link items-center gap-1.5 text-sm font-semibold text-blood whitespace-nowrap"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" stroke-linecap="round" stroke-linejoin="round"/></svg>Espace Club</a>
+      <button id="burger" type="button" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false" class="burger lg:hidden w-11 h-11 grid place-items-center rounded-full ring-1 ring-line text-bone">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobileMenu" class="lg:hidden hidden border-t border-line bg-white shadow-[0_34px_60px_-34px_rgba(179,35,48,.4),0_18px_30px_-22px_rgba(21,21,26,.3)]">
+    <div class="px-6 py-6 flex flex-col gap-1 text-lg font-semibold max-h-[70vh] overflow-y-auto">
+      <details class="mob-accordion py-2 border-b border-line">
+        <summary class="flex items-center justify-between">Compétition<svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="flex flex-col gap-3 text-base font-medium text-ash pt-3 pb-1 pl-2">
+          <a href="competition.html" class="mobile-close mob-link text-bone font-bold">Vue d'ensemble →</a>
+          <a href="essais.html" class="mobile-close mob-link">Essais &amp; détection</a>
+          <a href="garcons.html" class="mobile-close mob-link">Football masculin</a>
+          <a href="feminines.html" class="mobile-close mob-link">Football féminin</a>
+          <a href="encadrement.html" class="mobile-close mob-link">Encadrement &amp; direction</a>
+          <a href="engagement.html" class="mobile-close mob-link">Engagement &amp; cotisations</a>
+          <a href="developpement.html" class="mobile-close mob-link">Développement du joueur</a>
+          <a href="gardiens.html" class="mobile-close mob-link">Gardiens de but</a>
+          <a href="parcours.html" class="mobile-close mob-link">Parcours &amp; orientation</a>
+        </div>
+      </details>
+      <details class="mob-accordion py-2 border-b border-line">
+        <summary class="flex items-center justify-between">Loisir<svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="flex flex-col gap-3 text-base font-medium text-ash pt-3 pb-1 pl-2">
+          <a href="loisir.html" class="mobile-close mob-link text-bone font-bold">Vue d'ensemble →</a>
+          <a href="loisir.html#ados" class="mobile-close mob-link">Foot ados</a>
+          <a href="loisir.html#automne" class="mobile-close mob-link">Phase d'automne</a>
+          <a href="loisir.html#printemps" class="mobile-close mob-link">Phase de printemps</a>
+        </div>
+      </details>
+      <details class="mob-accordion py-2 border-b border-line">
+        <summary class="flex items-center justify-between">Stages &amp; entraînement<svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="flex flex-col gap-3 text-base font-medium text-ash pt-3 pb-1 pl-2">
+          <a href="stages.html" class="mobile-close mob-link text-bone font-bold">Vue d'ensemble →</a>
+          <a href="stages.html#perfectionnement" class="mobile-close mob-link">Perfectionnement</a>
+          <a href="stages.html#ete" class="mobile-close mob-link">Stages d'été</a>
+          <a href="stages.html#vacances" class="mobile-close mob-link">Stages des vacances scolaires</a>
+        </div>
+      </details>
+      <details class="mob-accordion py-2 border-b border-line">
+        <summary class="flex items-center justify-between">Actus &amp; événements<svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="flex flex-col gap-3 text-base font-medium text-ash pt-3 pb-1 pl-2">
+          <a href="#actu" class="mobile-close mob-link">Actualités</a>
+          <a href="#agenda" class="mobile-close mob-link">Calendrier &amp; résultats</a>
+          <a href="mailto:fc.mnvdb@free.fr?subject=Photos%20et%20infos%20%C3%A0%20partager" class="mobile-close mob-link">Envoyer photos &amp; infos</a>
+        </div>
+      </details>
+      <details class="mob-accordion py-2 border-b border-line">
+        <summary class="flex items-center justify-between">Le Club<svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="flex flex-col gap-3 text-base font-medium text-ash pt-3 pb-1 pl-2">
+          <a href="club.html" class="mobile-close mob-link text-bone font-bold">Vue d'ensemble →</a>
+          <a href="club.html#bureau" class="mobile-close mob-link">Bureau &amp; comité directeur</a>
+          <a href="encadrement.html" class="mobile-close mob-link">Encadrement &amp; direction</a>
+          <a href="#installations" class="mobile-close mob-link">Terrains &amp; installations</a>
+          <a href="club.html#partenariat" class="mobile-close mob-link">Devenir partenaire</a>
+          <a href="club.html#partenaires" class="mobile-close mob-link">Nos partenaires</a>
+          <a href="club.html#don" class="mobile-close mob-link">Faire un don</a>
+          <a href="club.html#aide" class="mobile-close mob-link">Aide &amp; contact</a>
+          <a href="boutique.html" class="mobile-close mob-link">Boutique du club</a>
+        </div>
+      </details>
+      <details class="mob-accordion py-2 border-b border-line">
+        <summary class="flex items-center justify-between text-blood">Espace Club<svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="flex flex-col gap-3 text-base font-medium text-ash pt-3 pb-1 pl-2">
+          <a href="espace.html#joueur" class="mobile-close mob-link">Espace joueur — ma carte</a>
+          <a href="espace.html" class="mobile-close mob-link">Coachs, parents &amp; dirigeants</a>
+          <a href="inscription.html" class="mobile-close mob-link">Inscription en ligne</a>
+          <a href="#joueurs" class="mobile-close mob-link">Effectif &amp; joueurs</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<!-- NAV:END -->
+
+<main id="top">
+
+<!-- ================= HERO (cinéma UGC animé) ================= -->
+<!-- Les « plans » sont des recadrages de la même photo (brand_assets/hero.webp). Pour passer à une vraie vidéo, voir HERO_VIDEO dans le script du hero. -->
+<section id="hero" class="cine relative min-h-[100svh] flex items-end overflow-hidden">
+  <div class="cine-stage" aria-hidden="true">
+    <div class="cine-rig">
+      <div class="cine-shot cs1 on"><img src="brand_assets/hero.webp" alt="" fetchpriority="high" decoding="async" onerror="this.style.display='none'" /></div>
+      <div class="cine-shot cs2"><img src="brand_assets/hero.webp" alt="" decoding="async" onerror="this.style.display='none'" /></div>
+      <div class="cine-shot cs3"><img src="brand_assets/hero.webp" alt="" decoding="async" onerror="this.style.display='none'" /></div>
+      <div class="cine-shot cs4"><img src="brand_assets/hero.webp" alt="" decoding="async" onerror="this.style.display='none'" /></div>
+    </div>
+    <div class="img-red"></div>
+    <div class="cine-leak"></div>
+    <div class="cine-grade"></div>
+    <div class="cine-grade-side hidden lg:block"></div>
+    <div class="cine-grain"></div>
+    <div class="cine-flash" id="cineFlash"></div>
+  </div>
+
+  <!-- bande haute : HUD caméra -->
+  <div class="cine-bar-top">
+    <div class="cine-hud max-w-7xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-4">
+      <span class="flex items-center gap-2.5"><span class="cine-rec"></span>REC<span class="text-white/55" id="cineTc">00:00:00:00</span></span>
+      <span class="hidden md:block text-white/50">Stade de Nozay · Essonne 91 · Saison 2026/27</span>
+      <span class="flex items-center gap-3">
+        <span id="cineCam">CAM 01</span>
+        <span class="hidden sm:inline text-white/50">4K · 50p</span>
+        <button type="button" id="cineToggle" class="cine-toggle" aria-pressed="false" aria-label="Mettre l'animation en pause">
+          <svg class="ic-pause w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          <svg class="ic-play w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </span>
+    </div>
+  </div>
+  <span class="cine-corner tl"></span><span class="cine-corner tr"></span><span class="cine-corner bl"></span><span class="cine-corner br"></span>
+
+  <!-- clip vertical « story » (vu des tribunes) -->
+  <div class="cine-pip hidden lg:block" aria-hidden="true">
+    <div class="cine-pip-par" id="cinePar"><div class="cine-pip-float">
+      <div class="cine-phone">
+        <div class="cine-clip pc1 on"><img src="brand_assets/hero.webp" alt="" decoding="async" /></div>
+        <div class="cine-clip pc2"><img src="brand_assets/hero.webp" alt="" decoding="async" /></div>
+        <div class="cine-clip pc3"><img src="brand_assets/hero.webp" alt="" decoding="async" /></div>
+        <div class="cine-clip pc4"><img src="brand_assets/hero.webp" alt="" decoding="async" /></div>
+        <div class="cine-phone-shade"></div>
+        <div class="absolute top-2.5 inset-x-2.5 flex gap-1">
+          <span class="cine-story cur"><i></i></span><span class="cine-story"><i></i></span><span class="cine-story"><i></i></span><span class="cine-story"><i></i></span>
+        </div>
+        <div class="absolute top-5 inset-x-3 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-blood grid place-items-center ring-1 ring-white/60"><svg viewBox="0 0 44 48" class="w-3 h-3" fill="none" stroke="#fff" stroke-width="4"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg></span>
+          <span class="leading-tight"><span class="block text-[10px] font-bold text-white">fcmnvdb</span><span class="block text-[8px] text-white/70">Vu des tribunes</span></span>
+        </div>
+        <div class="absolute bottom-3 inset-x-3 flex items-end justify-between gap-2">
+          <p class="text-[10px] font-semibold leading-snug text-white" id="cineCap">La volée du samedi</p>
+          <svg class="cine-heart w-4 h-4 shrink-0 text-ember" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C7 17.5 3 14 3 9.5 3 6.5 5.2 4.500 8 4.500c1.600 0 3 .8 4 2 1-1.200 2.400-2 4-2 2.800 0 5 2 5 5 0 4.500-4 8-9 11.500z"/></svg>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- contenu -->
+  <div class="relative z-[2] max-w-7xl mx-auto px-5 sm:px-8 w-full pt-40 pb-24 sm:pb-28">
+    <p class="eyebrow text-white/80 text-[11px] sm:text-sm mb-5 cine-rise" style="animation-delay:.2s">
+      <span class="hidden sm:inline-block w-8 h-px bg-blood align-middle mr-3"></span>École de foot · <span class="hidden sm:inline">Filles &amp; garçons · </span>Dès 5 ans
+    </p>
+
+    <h1 class="display text-white text-[14.5vw] sm:text-[11vw] lg:text-[6.6rem] xl:text-[8rem]">
+      <span class="cine-line"><span style="--d:.35s">Marcoussis</span></span>
+      <span class="cine-line"><span style="--d:.47s">Nozay <span class="text-blood">·</span></span></span>
+      <span class="cine-line"><span class="cine-stroke" style="--d:.59s">Ville-du-Bois</span></span>
+    </h1>
+
+    <div class="mt-7 flex flex-col lg:flex-row lg:items-end gap-7 lg:gap-12 cine-rise" style="animation-delay:.85s">
+      <p class="max-w-md text-white/75 text-base sm:text-lg leading-relaxed">
+        Un club, trois villes, une même passion. On apprend le foot dans la joie et la confiance —
+        <span class="text-white font-semibold">650 licenciés</span>, <span class="text-white font-semibold">36 équipes</span>,
+        des U6 aux Vétérans, filles et garçons.
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="inscription.html" class="btn btn-primary px-7 py-4 rounded-full text-sm sm:text-base">
+          Inscrire mon enfant
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#equipes" class="btn btn-ghost-light px-7 py-4 rounded-full text-sm sm:text-base">Notre école de foot</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- bande basse : sous-titres -->
+  <div class="cine-bar-bot">
+    <div class="relative h-full max-w-3xl mx-auto" aria-hidden="true">
+      <p class="cine-sub on">« Un club, une famille, une passion. »</p>
+      <p class="cine-sub">« 650 licenciés. 36 équipes. Trois villes. »</p>
+      <p class="cine-sub">« Filles et garçons, dès 5 ans. »</p>
+      <p class="cine-sub">« Ici, on apprend le foot dans la joie. »</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee-wrap relative overflow-hidden border-y border-line bg-blood text-white py-4">
+  <div class="marquee">
+    <span class="flex gap-10 items-center whitespace-nowrap display text-2xl tracking-wide">
+      <span>École de Foot</span><span class="text-white/40">✦</span>
+      <span>Jeunes</span><span class="text-white/40">✦</span>
+      <span>Séniors</span><span class="text-white/40">✦</span>
+      <span>Féminines</span><span class="text-white/40">✦</span>
+      <span>Vétérans</span><span class="text-white/40">✦</span>
+      <span>Futsal</span><span class="text-white/40">✦</span>
+      <span>Foot Loisir</span><span class="text-white/40">✦</span>
+    </span>
+    <span class="flex gap-10 items-center whitespace-nowrap display text-2xl tracking-wide" aria-hidden="true">
+      <span>École de Foot</span><span class="text-white/40">✦</span>
+      <span>Jeunes</span><span class="text-white/40">✦</span>
+      <span>Séniors</span><span class="text-white/40">✦</span>
+      <span>Féminines</span><span class="text-white/40">✦</span>
+      <span>Vétérans</span><span class="text-white/40">✦</span>
+      <span>Futsal</span><span class="text-white/40">✦</span>
+      <span>Foot Loisir</span><span class="text-white/40">✦</span>
+    </span>
+  </div>
+</div>
+
+<!-- ================= TROUVER SA VOIE (program finder) ================= -->
+<section class="relative py-20 sm:py-28 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal mb-12 text-center max-w-xl mx-auto" data-rv>
+      <p class="eyebrow text-blood text-xs mb-4">Trouvez votre voie</p>
+      <h2 class="display text-3xl sm:text-5xl tighthead text-bone">Comment nous rejoindre.</h2>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-5">
+      <a href="#equipes" class="reveal card group rounded-2xl border border-line bg-panel p-7" data-rv>
+        <div class="w-12 h-12 rounded-xl bg-blood/10 text-blood grid place-items-center mb-5"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4a2 2 0 002 4M17 6h3a2 2 0 01-2 4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p class="display text-xl text-bone mb-2">Compétition</p>
+        <p class="text-sm text-ash leading-relaxed mb-5">Des U6 aux Séniors, dans les championnats du District de l'Essonne — filles et garçons.</p>
+        <span class="text-sm font-bold text-blood inline-flex items-center gap-1.5">Découvrir les équipes <svg class="w-3.5 h-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="#equipes" class="reveal card group rounded-2xl border border-line bg-panel p-7" data-rv style="transition-delay:.06s">
+        <div class="w-12 h-12 rounded-xl bg-blood/10 text-blood grid place-items-center mb-5"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p class="display text-xl text-bone mb-2">Loisir &amp; Vétérans</p>
+        <p class="text-sm text-ash leading-relaxed mb-5">Le foot plaisir, sans classement — pour les +35 ans, en toute convivialité.</p>
+        <span class="text-sm font-bold text-blood inline-flex items-center gap-1.5">Découvrir les équipes <svg class="w-3.5 h-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="espace.html" class="reveal group rounded-2xl p-7 text-white" data-rv style="transition-delay:.12s; background:linear-gradient(150deg,#FF4D5A,#E63946 55%,#B32330)">
+        <div class="w-12 h-12 rounded-xl bg-white/15 grid place-items-center mb-5"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <p class="display text-xl mb-2">Espace Club</p>
+        <p class="text-sm text-white/85 leading-relaxed mb-5">Coaches et familles : statistiques, convocations, planning et messagerie du club, au même endroit.</p>
+        <span class="text-sm font-bold inline-flex items-center gap-1.5">Se connecter <svg class="w-3.5 h-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="relative bg-coal border-b border-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 divide-line">
+    <div class="reveal py-10 lg:py-14 lg:px-8 border-line lg:border-r flex flex-col gap-2" data-rv>
+      <span class="display text-5xl sm:text-6xl text-bone">2011</span>
+      <span class="text-sm text-ash font-semibold">Année de fondation<br>Fusion de 2 clubs historiques</span>
+    </div>
+    <div class="reveal py-10 lg:py-14 lg:px-8 border-line lg:border-r flex flex-col gap-2" data-rv style="transition-delay:.08s">
+      <span class="display text-5xl sm:text-6xl text-blood">650</span>
+      <span class="text-sm text-ash font-semibold">Licenciés<br>Toutes catégories confondues</span>
+    </div>
+    <div class="reveal py-10 lg:py-14 lg:px-8 border-line lg:border-r flex flex-col gap-2" data-rv style="transition-delay:.16s">
+      <span class="display text-5xl sm:text-6xl text-bone">36</span>
+      <span class="text-sm text-ash font-semibold">Équipes engagées<br>Compétition &amp; loisir</span>
+    </div>
+    <div class="reveal py-10 lg:py-14 lg:px-8 flex flex-col gap-2" data-rv style="transition-delay:.24s">
+      <span class="display text-5xl sm:text-6xl text-bone">U6<span class="text-blood">→</span>V</span>
+      <span class="text-sm text-ash font-semibold">Des enfants aux vétérans<br>Filles &amp; garçons</span>
+    </div>
+  </div>
+</section>
+
+<section id="educateurs" class="relative py-24 sm:py-32 overflow-hidden">
+  <div class="glow w-[26rem] h-[26rem] bg-gold/10 -right-40 top-10"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">L'encadrement</p>
+        <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Formés pour vous<br>accompagner.</h2>
+      </div>
+      <p class="reveal max-w-sm text-ash text-sm leading-relaxed" data-rv style="transition-delay:.1s">
+        Tous nos éducateurs sont diplômés ou en formation fédérale, et suivent chaque catégorie sur la durée — de l'école de foot aux séniors.
+        <a href="encadrement.html" class="group mt-4 flex w-fit items-center gap-1.5 text-blood font-bold rounded hover:text-rust active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood focus-visible:ring-offset-2">Encadrement &amp; direction <svg class="w-3.5 h-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-[1.1fr_1fr] gap-6">
+      <!-- Éducateur en vedette -->
+      <div class="reveal rounded-2xl border border-line bg-panel p-7 sm:p-9 flex flex-col sm:flex-row gap-6 items-start" data-rv>
+        <div class="w-20 h-20 rounded-2xl bg-blood/10 text-blood grid place-items-center shrink-0">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <p class="eyebrow text-[10px] text-blood mb-2">Responsable technique</p>
+          <p class="display text-2xl text-bone mb-2">Karim Traoré</p>
+          <p class="text-sm text-ash leading-relaxed mb-4">Diplômé BMF, Karim coordonne la formation des U13 à U18 depuis cinq saisons et encadre la préparation des éducateurs bénévoles du club.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[11px] font-bold px-3 py-1.5 rounded-full ring-1 ring-line text-bone/90">BMF</span>
+            <span class="text-[11px] font-bold px-3 py-1.5 rounded-full ring-1 ring-line text-bone/90">5 saisons au club</span>
+            <span class="text-[11px] font-bold px-3 py-1.5 rounded-full ring-1 ring-line text-bone/90">U13 → U18</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reste de l'encadrement -->
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="reveal rounded-2xl border border-line bg-panel p-5" data-rv style="transition-delay:.06s">
+          <div class="w-11 h-11 rounded-full bg-blood/10 text-blood grid place-items-center mb-3"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" stroke-linecap="round"/></svg></div>
+          <p class="font-bold text-bone text-sm">Sophie Diallo</p>
+          <p class="text-xs text-ash">Coach Féminines · Diplômée CFF3</p>
+        </div>
+        <div class="reveal rounded-2xl border border-line bg-panel p-5" data-rv style="transition-delay:.1s">
+          <div class="w-11 h-11 rounded-full bg-blood/10 text-blood grid place-items-center mb-3"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" stroke-linecap="round"/></svg></div>
+          <p class="font-bold text-bone text-sm">David Moreau</p>
+          <p class="text-xs text-ash">Adjoint Séniors · Diplômé CFF2</p>
+        </div>
+        <div class="reveal rounded-2xl border border-line bg-panel p-5" data-rv style="transition-delay:.14s">
+          <div class="w-11 h-11 rounded-full bg-blood/10 text-blood grid place-items-center mb-3"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" stroke-linecap="round"/></svg></div>
+          <p class="font-bold text-bone text-sm">Amandine Royer</p>
+          <p class="text-xs text-ash">École de foot · En formation CFF1</p>
+        </div>
+        <div class="reveal rounded-2xl border-2 border-dashed border-line bg-coal p-5 flex flex-col justify-center" data-rv style="transition-delay:.18s">
+          <p class="font-bold text-bone text-sm mb-1">Rejoignez l'encadrement</p>
+          <a href="mailto:fc.mnvdb@free.fr?subject=Devenir%20%C3%A9ducateur%20b%C3%A9n%C3%A9vole" class="text-xs font-bold text-blood inline-flex items-center gap-1">Devenir éducateur bénévole <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="club" class="relative py-24 sm:py-32 overflow-hidden">
+  <div class="glow w-[30rem] h-[30rem] bg-rust/30 -right-40 top-20"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+    <div class="reveal relative" data-rv>
+      <div class="relative rounded-2xl overflow-hidden ring-1 ring-line aspect-[4/5]">
+        <img loading="lazy" decoding="async" src="brand_assets/club.jpg" alt="Équipe du FC MNVDB" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+        <div class="absolute inset-0 bg-gradient-to-br from-rust/40 to-ink -z-10"></div>
+        <div class="crest-fallback">
+          <svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.5"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg>
+        </div>
+        <div class="img-red"></div>
+        <div class="img-mask"></div>
+        <div class="absolute bottom-5 left-5 right-5">
+          <p class="eyebrow text-[10px] text-blood mb-1">Notre maison</p>
+          <p class="display text-2xl">Stade de la Ville-du-Bois</p>
+        </div>
+      </div>
+      <div class="absolute -top-6 -left-4 sm:-left-6 bg-blood text-white rounded-xl px-5 py-4 shadow-[0_18px_40px_-12px_rgba(230,57,70,.7)] rotate-[-4deg]">
+        <span class="block display text-3xl leading-none">15</span>
+        <span class="block text-[10px] eyebrow mt-1">Saisons de passion</span>
+      </div>
+    </div>
+
+    <div class="reveal" data-rv style="transition-delay:.1s">
+      <p class="eyebrow text-blood text-xs mb-5">Le Club</p>
+      <h2 class="display text-4xl sm:text-6xl tighthead text-bone mb-7">
+        Trois villes,<br>un seul <span class="text-blood">maillot.</span>
+      </h2>
+      <p class="text-ash leading-relaxed mb-5">
+        Né en <span class="text-bone font-semibold">2011</span> de la fusion de l'AS Marcoussis et du FC Saint-Éloi,
+        le Football Club Marcoussis · Nozay · La Ville-du-Bois rassemble aujourd'hui plus de
+        <span class="text-bone font-semibold">650 licenciés</span> autour d'un même projet : faire vivre le football
+        pour toutes et tous, du premier ballon aux plus belles années vétérans.
+      </p>
+      <p class="text-ash leading-relaxed mb-8">
+        Depuis 2020, notre partenariat avec le FC Avenir de Villejust a permis de créer une
+        <span class="text-bone font-semibold">section féminine</span>, une équipe <span class="text-bone font-semibold">futsal</span>
+        et une pratique <span class="text-bone font-semibold">loisir</span>. Ici, chacun trouve sa place — dans la convivialité et l'esprit famille.
+      </p>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-line bg-panel/60 p-4">
+          <p class="display text-2xl text-bone mb-1">Formation</p>
+          <p class="text-xs text-ash">Un encadrement diplômé FFF à chaque catégorie.</p>
+        </div>
+        <div class="rounded-xl border border-line bg-panel/60 p-4">
+          <p class="display text-2xl text-bone mb-1">Convivialité</p>
+          <p class="text-xs text-ash">Un club familial, ouvert et bienveillant.</p>
+        </div>
+        <div class="rounded-xl border border-line bg-panel/60 p-4">
+          <p class="display text-2xl text-bone mb-1">Ambition</p>
+          <p class="text-xs text-ash">Progresser ensemble, saison après saison.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOS INSTALLATIONS ================= -->
+<section id="installations" class="relative py-24 sm:py-32 bg-coal border-y border-line overflow-hidden">
+  <div class="glow w-[26rem] h-[26rem] bg-rust/20 -left-40 top-10"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">Nos installations</p>
+        <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Un vrai terrain,<br>une vraie maison.</h2>
+      </div>
+      <p class="reveal max-w-sm text-ash text-sm leading-relaxed" data-rv style="transition-delay:.1s">
+        Le stade municipal de la Ville-du-Bois accueille entraînements et matchs toute la saison, à deux pas de Marcoussis et Nozay.
+      </p>
+    </div>
+    <div class="grid lg:grid-cols-[1.1fr_1fr] gap-6">
+      <div class="reveal relative rounded-2xl overflow-hidden ring-1 ring-line aspect-[16/10]" data-rv>
+        <img loading="lazy" decoding="async" src="brand_assets/installations.jpg" alt="Stade municipal de la Ville-du-Bois" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+        <div class="absolute inset-0 bg-gradient-to-br from-rust/40 to-ink -z-10"></div>
+        <div class="crest-fallback">
+          <svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.5"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg>
+        </div>
+        <div class="img-red"></div>
+        <div class="img-mask"></div>
+        <div class="absolute bottom-5 left-5 right-5">
+          <p class="eyebrow text-[10px] text-blood mb-1">Terrain principal</p>
+          <p class="display text-2xl">Stade municipal · La Ville-du-Bois</p>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4 content-start">
+        <div class="reveal rounded-2xl border border-line bg-panel p-5" data-rv style="transition-delay:.06s">
+          <div class="w-11 h-11 rounded-xl bg-blood/10 text-blood grid place-items-center mb-4"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <p class="font-bold text-bone text-sm mb-1">Terrain gazon &amp; synthétique</p>
+          <p class="text-xs text-ash leading-relaxed">Deux surfaces de jeu homologuées, éclairées pour les entraînements du soir.</p>
+        </div>
+        <div class="reveal rounded-2xl border border-line bg-panel p-5" data-rv style="transition-delay:.1s">
+          <div class="w-11 h-11 rounded-xl bg-blood/10 text-blood grid place-items-center mb-4"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1m-6 4h1m4 0h1"/></svg></div>
+          <p class="font-bold text-bone text-sm mb-1">Vestiaires &amp; club-house</p>
+          <p class="text-xs text-ash leading-relaxed">Vestiaires joueurs et arbitres, buvette associative les jours de match.</p>
+        </div>
+        <div class="reveal rounded-2xl border border-line bg-panel p-5" data-rv style="transition-delay:.14s">
+          <div class="w-11 h-11 rounded-xl bg-blood/10 text-blood grid place-items-center mb-4"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17H3V9l2-5h11l3 5h2v8h-2M5 9h12"/></svg></div>
+          <p class="font-bold text-bone text-sm mb-1">Parking &amp; accès</p>
+          <p class="text-xs text-ash leading-relaxed">Parking gratuit sur place, accès de plain-pied pour les personnes à mobilité réduite.</p>
+        </div>
+        <div class="reveal rounded-2xl border border-line bg-panel p-5" data-rv style="transition-delay:.18s">
+          <div class="w-11 h-11 rounded-xl bg-blood/10 text-blood grid place-items-center mb-4"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <p class="font-bold text-bone text-sm mb-1">78 Route de Nozay</p>
+          <p class="text-xs text-ash leading-relaxed">91620 La Ville-du-Bois — à 5 min de Marcoussis et de Nozay.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="actu" class="relative py-24 sm:py-32 bg-coal border-y border-line overflow-hidden">
+  <div class="glow w-[28rem] h-[28rem] bg-blood/25 -left-40 bottom-0"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex items-end justify-between mb-14">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">Actualités</p>
+        <h2 class="display text-4xl sm:text-6xl tighthead text-bone">La vie du club</h2>
+      </div>
+      <a href="#contact" class="reveal hidden sm:inline-flex btn btn-ghost px-5 py-3 rounded-full text-sm" data-rv style="transition-delay:.1s">Toutes les actus</a>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+      <a href="#actu" class="reveal card group relative lg:row-span-2 rounded-2xl overflow-hidden border border-line bg-panel min-h-[26rem] flex flex-col justify-end" data-rv>
+        <img loading="lazy" decoding="async" src="brand_assets/actu-coupe.jpg" alt="" class="card-img absolute inset-0 w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+        <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+        <div class="crest-fallback">
+          <svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.5"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg>
+        </div>
+        <div class="img-red"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-transparent"></div>
+        <div class="relative p-7">
+          <span class="text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">À la une</span>
+          <h3 class="display text-3xl sm:text-4xl text-bone mt-4 leading-tight">Coupe de France : le petit poucet crée la sensation</h3>
+          <p class="text-ash text-sm mt-3 max-w-md">Retour sur l'exploit de nos Séniors qui ont fait trembler un club de division supérieure.</p>
+          <span class="inline-flex items-center gap-2 text-blood font-semibold text-sm mt-5">Lire l'article
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="#actu" class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel p-6 flex flex-col justify-between" data-rv style="transition-delay:.06s">
+        <div>
+          <span class="text-[10px] eyebrow text-blood">Vétérans</span>
+          <h3 class="display text-2xl text-bone mt-2 leading-tight">Champions de l'Essonne +35 !</h3>
+          <p class="text-sm text-ash mt-2">Nos vétérans décrochent la Coupe de l'Essonne au terme d'une saison exceptionnelle.</p>
+        </div>
+        <span class="text-xs text-ash mt-6 font-semibold">Compétition · Palmarès</span>
+      </a>
+
+      <a href="inscription.html" class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-blood text-white p-6 flex flex-col justify-between" data-rv style="transition-delay:.12s">
+        <div>
+          <span class="text-[10px] eyebrow text-white/80">Recrutement</span>
+          <h3 class="display text-2xl mt-2 leading-tight">Inscriptions ouvertes — saison 2026/2027</h3>
+          <p class="text-sm text-white/85 mt-2">Rejoignez le FC MNVDB dès maintenant. Toutes catégories, filles et garçons.</p>
+        </div>
+        <span class="inline-flex items-center gap-2 font-semibold text-sm mt-6">Je m'inscris
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+
+      <a href="#actu" class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel p-6 flex flex-col justify-between" data-rv style="transition-delay:.06s">
+        <div>
+          <span class="text-[10px] eyebrow text-blood">Section féminine</span>
+          <h3 class="display text-2xl text-bone mt-2 leading-tight">Le foot féminin monte en puissance</h3>
+          <p class="text-sm text-ash mt-2">De plus en plus de licenciées : découvrez nos créneaux et venez essayer.</p>
+        </div>
+        <span class="text-xs text-ash mt-6 font-semibold">Club · Développement</span>
+      </a>
+
+      <a href="boutique.html" class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel p-6 flex flex-col justify-between" data-rv style="transition-delay:.12s">
+        <div>
+          <span class="text-[10px] eyebrow text-blood">Boutique</span>
+          <h3 class="display text-2xl text-bone mt-2 leading-tight">La nouvelle collection est arrivée</h3>
+          <p class="text-sm text-ash mt-2">Maillots, survêtements et accessoires aux couleurs du club, à commander en ligne.</p>
+        </div>
+        <span class="text-xs text-ash mt-6 font-semibold">Équipement · 2026</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACCÈS & SOLIDARITÉ ================= -->
+<section id="solidarite" class="relative py-24 sm:py-32 bg-coal border-y border-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal mb-14" data-rv>
+      <p class="eyebrow text-blood text-xs mb-4">Accès &amp; solidarité</p>
+      <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Le foot pour <span class="text-blood">tous.</span></h2>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-5">
+      <div class="reveal rounded-2xl border border-line bg-panel p-7" data-rv>
+        <div class="w-12 h-12 rounded-xl bg-blood/10 text-blood grid place-items-center mb-5"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 10-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg></div>
+        <p class="display text-xl text-bone mb-2">Aide financière</p>
+        <p class="text-sm text-ash leading-relaxed mb-5">Aucune famille ne doit renoncer au club pour des raisons financières. Les demandes sont étudiées en toute confidentialité par le bureau.</p>
+        <a href="mailto:fc.mnvdb@free.fr?subject=Demande%20d%27aide%20financi%C3%A8re" class="text-sm font-bold text-blood inline-flex items-center gap-1.5">Faire une demande <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="reveal rounded-2xl border border-line bg-panel p-7" data-rv style="transition-delay:.06s">
+        <div class="w-12 h-12 rounded-xl bg-blood/10 text-blood grid place-items-center mb-5"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <p class="display text-xl text-bone mb-2">Faire un don</p>
+        <p class="text-sm text-ash leading-relaxed mb-5">Vos dons financent l'équipement, les déplacements des équipes jeunes et l'entretien de nos installations.</p>
+        <a href="mailto:fc.mnvdb@free.fr?subject=Je%20souhaite%20faire%20un%20don" class="text-sm font-bold text-blood inline-flex items-center gap-1.5">Faire un don <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="reveal rounded-2xl border border-line bg-panel p-7" data-rv style="transition-delay:.12s">
+        <div class="w-12 h-12 rounded-xl bg-blood/10 text-blood grid place-items-center mb-5"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></div>
+        <p class="display text-xl text-bone mb-2">Devenir partenaire</p>
+        <p class="text-sm text-ash leading-relaxed mb-5">Associez votre entreprise aux couleurs du club et à ses 650 licenciés, du quartier jusqu'au département.</p>
+        <a href="mailto:fc.mnvdb@free.fr?subject=Devenir%20partenaire%20du%20club" class="text-sm font-bold text-blood inline-flex items-center gap-1.5">Nous écrire <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENDA (FFF) ================= -->
+<section id="agenda" class="relative py-24 sm:py-32 overflow-hidden">
+  <div class="glow w-[28rem] h-[28rem] bg-blood/20 -left-40 top-20"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">Agenda · Saison 2026–2027</p>
+        <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Le club en <span class="text-blood">match.</span></h2>
+      </div>
+      <a href="https://www.fff.fr/competition/club/551438-f-c-marcoussis-nozay-la-ville-du-bois/information.html" target="_blank" rel="noopener"
+         class="reveal btn btn-ghost px-5 py-3 rounded-full text-sm self-start sm:self-auto" data-rv style="transition-delay:.1s">
+        <svg class="w-4 h-4 text-blood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg>
+        Calendrier officiel FFF
+      </a>
+    </div>
+
+    <div class="reveal" data-rv>
+      <div id="agendaRoot" class="min-h-[280px]"><!-- Agenda rendu par JS (renderAgenda), dans le style du site --></div>
+    </div>
+
+    <p class="reveal text-xs text-ash mt-6 flex items-center gap-2" data-rv id="agendaNote"></p>
+  </div>
+</section>
+
+<section id="equipes" class="relative py-24 sm:py-32 bg-coal border-y border-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">Nos Équipes</p>
+        <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Une place pour<br>chaque joueur.</h2>
+      </div>
+      <p class="reveal max-w-sm text-ash text-sm leading-relaxed" data-rv style="transition-delay:.1s">
+        Filles et garçons, en compétition ou pour le plaisir : nos 36 équipes couvrent toutes les catégories d'âge et toutes les envies.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- École -->
+      <article class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel" data-rv>
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img loading="lazy" decoding="async" src="brand_assets/equipe-ecole.jpg" alt="École de foot" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+          <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+          <div class="crest-fallback">
+            <svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.5"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg>
+          </div>
+          <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">U6 → U13</span>
+        </div>
+        <div class="p-6">
+          <h3 class="display text-2xl text-bone mb-1">École de Foot</h3>
+          <p class="text-sm text-ash mb-4">Le premier ballon, le goût du jeu et les fondamentaux, dans la bonne humeur.</p>
+          <div class="flex items-center justify-between text-xs border-t border-line pt-3">
+            <span class="text-ash">Effectif <span class="text-bone font-bold">≈ 180</span></span>
+            <span class="text-ash">Éducateurs <span class="text-bone font-bold">FFF</span></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Jeunes -->
+      <article class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel" data-rv style="transition-delay:.06s">
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img loading="lazy" decoding="async" src="brand_assets/equipe-jeunes.jpg" alt="Jeunes" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+          <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+          <div class="crest-fallback">
+            <svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.5"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg>
+          </div>
+          <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">U14 → U18</span>
+        </div>
+        <div class="p-6">
+          <h3 class="display text-2xl text-bone mb-1">Les Jeunes</h3>
+          <p class="text-sm text-ash mb-4">La formation au cœur du projet : progresser, s'affirmer, prendre du plaisir.</p>
+          <div class="flex items-center justify-between text-xs border-t border-line pt-3">
+            <span class="text-ash">Effectif <span class="text-bone font-bold">≈ 150</span></span>
+            <span class="text-ash">2 <span class="text-bone font-bold">entraînements/sem.</span></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Séniors -->
+      <article class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel" data-rv style="transition-delay:.12s">
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img loading="lazy" decoding="async" src="brand_assets/equipe-seniors.jpg" alt="Séniors" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+          <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+          <div class="crest-fallback">
+            <svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.5"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg>
+          </div>
+          <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">Séniors D1</span>
+        </div>
+        <div class="p-6">
+          <h3 class="display text-2xl text-bone mb-1">Séniors</h3>
+          <p class="text-sm text-ash mb-4">Nos équipes fanions qui portent haut les couleurs du club chaque week-end.</p>
+          <div class="flex items-center justify-between text-xs border-t border-line pt-3">
+            <span class="text-ash">Niveau <span class="text-bone font-bold">D1 Essonne</span></span>
+            <span class="text-ash">Masc. <span class="text-bone font-bold">&amp;</span> Fém.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Féminines -->
+      <article class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel" data-rv>
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img loading="lazy" decoding="async" src="brand_assets/equipe-feminines.jpg" alt="Féminines" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+          <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+          <div class="crest-fallback">
+            <svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.5"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg>
+          </div>
+          <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">Depuis 2020</span>
+        </div>
+        <div class="p-6">
+          <h3 class="display text-2xl text-bone mb-1">Féminines</h3>
+          <p class="text-sm text-ash mb-4">Une section en plein essor, ouverte à toutes, de la découverte à la compétition.</p>
+          <div class="flex items-center justify-between text-xs border-t border-line pt-3">
+            <span class="text-ash">Dès <span class="text-bone font-bold">5 ans</span></span>
+            <span class="text-ash">Foot à <span class="text-bone font-bold">11 &amp; futsal</span></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Futsal -->
+      <article class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel" data-rv style="transition-delay:.06s">
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img loading="lazy" decoding="async" src="brand_assets/equipe-futsal.jpg" alt="Futsal" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+          <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+          <div class="crest-fallback">
+            <svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.5"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg>
+          </div>
+          <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">Indoor</span>
+        </div>
+        <div class="p-6">
+          <h3 class="display text-2xl text-bone mb-1">Futsal</h3>
+          <p class="text-sm text-ash mb-4">Le football en salle, rapide et technique, pour se faire plaisir toute l'année.</p>
+          <div class="flex items-center justify-between text-xs border-t border-line pt-3">
+            <span class="text-ash">Saison <span class="text-bone font-bold">hiver</span></span>
+            <span class="text-ash">Tous <span class="text-bone font-bold">niveaux</span></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Vétérans -->
+      <article class="reveal card group relative rounded-2xl overflow-hidden border border-line bg-panel" data-rv style="transition-delay:.12s">
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img loading="lazy" decoding="async" src="brand_assets/equipe-veterans.jpg" alt="Vétérans &amp; Loisir" class="card-img w-full h-full object-cover img-treat" onerror="this.style.opacity=0" />
+          <div class="absolute inset-0 bg-gradient-to-br from-rust/50 to-ink -z-10"></div>
+          <div class="crest-fallback">
+            <svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.5"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg>
+          </div>
+          <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 text-[10px] eyebrow px-3 py-1 rounded-full bg-blood text-white">+35 · Loisir</span>
+        </div>
+        <div class="p-6">
+          <h3 class="display text-2xl text-bone mb-1">Vétérans &amp; Loisir</h3>
+          <p class="text-sm text-ash mb-4">La passion sans limite d'âge — et un titre de Champion de l'Essonne au palmarès.</p>
+          <div class="flex items-center justify-between text-xs border-t border-line pt-3">
+            <span class="text-ash">Champions <span class="text-bone font-bold">Essonne +35</span></span>
+            <span class="text-ash">Convivialité <span class="text-bone font-bold">avant tout</span></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ESSAIS & DÉTECTION ================= -->
+<section id="essais" class="relative py-24 sm:py-32 overflow-hidden">
+  <div class="glow w-[24rem] h-[24rem] bg-gold/10 -right-40 bottom-0"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+    <div class="reveal" data-rv>
+      <p class="eyebrow text-blood text-xs mb-5">Essais &amp; détection</p>
+      <h2 class="display text-4xl sm:text-5xl tighthead text-bone mb-7">Viens tenter<br>ta chance.</h2>
+      <p class="text-ash leading-relaxed mb-5">
+        Les équipes compétition (U13 et plus) organisent des <span class="text-bone font-semibold">séances d'essai gratuites</span> avant chaque rentrée sportive. Aucune obligation d'engagement, juste l'occasion de rencontrer le groupe et le staff.
+      </p>
+      <p class="text-ash leading-relaxed mb-8">
+        Les joueurs sont observés sur plusieurs séances par les éducateurs de la catégorie, qui échangent ensuite avec les familles sur l'orientation la plus adaptée — compétition, loisir ou futsal.
+      </p>
+      <div class="flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="mailto:fc.mnvdb@free.fr?subject=Demande%20d%27essai" class="btn btn-primary px-6 py-3.5 rounded-full text-sm">Demander une séance d'essai
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="essais.html" class="nav-link inline-flex items-center gap-2 text-sm font-bold text-blood ">Comment se passe un essai<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div class="reveal grid sm:grid-cols-2 gap-4" data-rv style="transition-delay:.1s">
+      <div class="rounded-2xl border border-line bg-panel p-5">
+        <p class="display text-3xl text-blood mb-1">1</p>
+        <p class="font-bold text-bone text-sm mb-1">Prise de contact</p>
+        <p class="text-xs text-ash leading-relaxed">Par mail, en précisant l'âge et la catégorie souhaitée.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-panel p-5">
+        <p class="display text-3xl text-blood mb-1">2</p>
+        <p class="font-bold text-bone text-sm mb-1">Séances d'observation</p>
+        <p class="text-xs text-ash leading-relaxed">2 à 3 entraînements avec le groupe concerné.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-panel p-5">
+        <p class="display text-3xl text-blood mb-1">3</p>
+        <p class="font-bold text-bone text-sm mb-1">Retour de l'éducateur</p>
+        <p class="text-xs text-ash leading-relaxed">Échange avec la famille sur la catégorie la plus adaptée.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-panel p-5">
+        <p class="display text-3xl text-blood mb-1">4</p>
+        <p class="font-bold text-bone text-sm mb-1">Inscription</p>
+        <p class="text-xs text-ash leading-relaxed">Dossier à compléter en ligne, licence FFF à l'appui.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENCADREMENT & TARIFS ================= -->
+<section id="tarifs" class="relative py-24 sm:py-32 bg-coal border-y border-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">Encadrement &amp; tarifs</p>
+        <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Une cotisation,<br>tout compris.</h2>
+      </div>
+      <p class="reveal max-w-sm text-ash text-sm leading-relaxed" data-rv style="transition-delay:.1s">
+        Licence FFF, assurance, encadrement diplômé et équipement — le prix affiché est le seul que vous payez. Voir aussi <a href="#educateurs" class="text-blood font-semibold">nos éducateurs</a>.
+      </p>
+    </div>
+    <div class="reveal overflow-x-auto rounded-2xl border border-line" data-rv>
+      <table class="w-full text-sm min-w-[560px] bg-panel">
+        <thead>
+          <tr class="text-left eyebrow text-[10px] text-ash bg-ink/40">
+            <th class="py-4 px-5">Catégorie</th>
+            <th class="py-4 px-4">Âge</th>
+            <th class="py-4 px-4">Encadrement</th>
+            <th class="py-4 px-5 text-right">Cotisation</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line font-semibold">
+          <tr><td class="py-4 px-5 text-bone">École de foot</td><td class="px-4 text-ash">U6 – U13</td><td class="px-4 text-ash">Éducateurs diplômés FFF</td><td class="px-5 text-right text-bone">160 €</td></tr>
+          <tr><td class="py-4 px-5 text-bone">Les Jeunes</td><td class="px-4 text-ash">U14 – U18</td><td class="px-4 text-ash">Éducateurs diplômés FFF</td><td class="px-5 text-right text-bone">175 €</td></tr>
+          <tr><td class="py-4 px-5 text-bone">Séniors</td><td class="px-4 text-ash">+18</td><td class="px-4 text-ash">Staff technique D1</td><td class="px-5 text-right text-bone">190 €</td></tr>
+          <tr><td class="py-4 px-5 text-bone">Féminines</td><td class="px-4 text-ash">Tous âges</td><td class="px-4 text-ash">Section dédiée</td><td class="px-5 text-right text-bone">170 €</td></tr>
+          <tr><td class="py-4 px-5 text-bone">Futsal</td><td class="px-4 text-ash">Tous âges</td><td class="px-4 text-ash">Encadrement spécifique</td><td class="px-5 text-right text-bone">140 €</td></tr>
+          <tr><td class="py-4 px-5 text-bone">Loisir &amp; Vétérans</td><td class="px-4 text-ash">+35</td><td class="px-4 text-ash">Autogéré</td><td class="px-5 text-right text-bone">150 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal text-xs text-ash mt-5 flex items-center gap-2" data-rv>
+      <svg class="w-4 h-4 text-blood shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      Facilités de paiement en plusieurs fois. Besoin d'aide ? Voir notre page <a href="#solidarite" class="text-blood font-semibold">Accès &amp; solidarité</a>.
+    </p>
+    <p class="reveal mt-6" data-rv>
+      <a href="engagement.html" class="nav-link inline-flex items-center gap-2 text-sm font-bold text-blood ">Engagement &amp; frais : ce qu'une saison implique<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </p>
+  </div>
+</section>
+
+<!-- ================= DÉVELOPPEMENT & GARDIENS ================= -->
+<section id="developpement" class="relative py-24 sm:py-32 overflow-hidden">
+  <div class="glow w-[24rem] h-[24rem] bg-blood/10 -left-40 top-10"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="reveal mb-12" data-rv>
+      <p class="eyebrow text-blood text-xs mb-4">Développement du joueur</p>
+      <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Progresser,<br>à son rythme.</h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="reveal rounded-2xl border border-line bg-panel p-7 sm:p-9" data-rv>
+        <div class="w-12 h-12 rounded-xl bg-blood/10 text-blood grid place-items-center mb-5"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p class="display text-xl text-bone mb-3">Suivi individuel</p>
+        <p class="text-sm text-ash leading-relaxed">Chaque joueur est suivi sur la saison par son éducateur : technique individuelle, placement, lecture du jeu. Les familles sont tenues informées des progrès lors de points réguliers.</p>
+        <a href="developpement.html" class="nav-link inline-flex items-center gap-2 text-sm font-bold text-blood mt-6">Le parcours de développement<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="reveal rounded-2xl border border-line bg-panel p-7 sm:p-9" data-rv style="transition-delay:.08s">
+        <div class="w-12 h-12 rounded-xl bg-blood/10 text-blood grid place-items-center mb-5"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <p class="display text-xl text-bone mb-3">Formation gardiens</p>
+        <p class="text-sm text-ash leading-relaxed">Une séance hebdomadaire dédiée, encadrée par un éducateur spécialisé, pour tous les gardiens du club — des plus jeunes aux séniors. Plots, cages mobiles et matériel spécifique fournis.</p>
+        <a href="gardiens.html" class="nav-link inline-flex items-center gap-2 text-sm font-bold text-blood mt-6">La formation des gardiens<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="joueurs" class="relative py-24 sm:py-32 overflow-hidden">
+  <div class="glow w-[26rem] h-[26rem] bg-blood/10 -right-40 top-10"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">L'équipe</p>
+        <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Notre <span class="text-blood">effectif.</span></h2>
+      </div>
+      <p class="reveal max-w-sm text-ash text-sm leading-relaxed" data-rv style="transition-delay:.1s">
+        Statistiques, notes de match et vidéos complètes réservées aux membres connectés à l'Espace Club.
+      </p>
+    </div>
+
+    <div class="reveal flex flex-wrap items-center gap-2 mb-8" data-rv>
+      <button class="pcat-chip" data-cat="tous" aria-pressed="true">Tous</button>
+      <button class="pcat-chip" data-cat="U15" aria-pressed="false">U15</button>
+      <button class="pcat-chip" data-cat="U13" aria-pressed="false">U13</button>
+      <button class="pcat-chip" data-cat="F U15" aria-pressed="false">Féminines U15</button>
+    </div>
+
+    <div id="rosterGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+  </div>
+</section>
+
+<!-- Fiche joueur (simplifiée, publique) -->
+<div id="playerModal" class="fixed inset-0 z-[65] hidden items-center justify-center p-4 sm:p-6 bg-[#15151A]/60 backdrop-blur-sm overflow-y-auto" onclick="if(event.target===this)closePlayerCard()">
+  <div class="w-full max-w-sm my-auto card bg-panel border border-line rounded-2xl p-6 sm:p-7 pmodal-card">
+    <div class="flex items-start justify-between gap-4 mb-5">
+      <div class="flex items-center gap-3">
+        <div id="pmAvatar" class="w-14 h-14 rounded-full bg-blood/10 text-blood grid place-items-center shrink-0"></div>
+        <div>
+          <p class="eyebrow text-[10px] text-blood mb-1" id="pmCat">—</p>
+          <h3 class="display text-2xl text-bone" id="pmName">—</h3>
+        </div>
+      </div>
+      <button onclick="closePlayerCard()" aria-label="Fermer" class="w-10 h-10 shrink-0 rounded-full ring-1 ring-line text-bone hover:bg-coal hover:text-blood transition-colors grid place-items-center">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="text-ash text-sm leading-relaxed mb-5" id="pmBio">—</p>
+
+    <div class="rounded-xl border border-line bg-coal p-4 mb-3">
+      <div class="relative aspect-video rounded-lg overflow-hidden mb-3" style="background:linear-gradient(135deg,#E7E3DC,#F6F3EE)">
+        <div class="absolute inset-0 grid place-items-center"><span class="w-11 h-11 rounded-full bg-white/80 grid place-items-center shadow-sm"><svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+        <span class="absolute top-2 right-2 inline-flex items-center gap-1 lock-badge bg-[#15151A]/70 text-white px-2 py-1 rounded-full"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Verrouillé</span>
+      </div>
+      <div class="flex items-start gap-2.5">
+        <svg class="w-4 h-4 text-blood shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+        <p class="text-xs text-ash leading-relaxed">Statistiques, notes de match et vidéos complètes réservées aux membres.</p>
+      </div>
+    </div>
+    <a href="espace.html#joueur" class="btn btn-primary w-full py-3 rounded-full text-sm">Se connecter à l'Espace Club
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+<section id="medias" class="relative py-24 sm:py-32 overflow-hidden">
+  <div class="glow w-[26rem] h-[26rem] bg-rust/25 right-0 top-10"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+    <!-- Vidéos -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">Vidéos</p>
+        <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Le club en <span class="text-blood">images.</span></h2>
+      </div>
+      <p class="reveal max-w-sm text-ash text-sm leading-relaxed" data-rv style="transition-delay:.1s">Résumés de matchs, gestes techniques et temps forts du club — à retrouver en vidéo.</p>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-6 mb-28">
+      <button onclick="openVid('Résumé — MNVDB 3-1 Longjumeau')" data-rv class="reveal group relative rounded-2xl overflow-hidden aspect-video card">
+        <div class="absolute inset-0" style="background:linear-gradient(135deg,#B32330,#09090B)"></div>
+        <div class="absolute inset-0 grid place-items-center"><span class="w-16 h-16 rounded-full bg-blood/90 grid place-items-center group-hover:scale-110 transition-transform"><svg class="w-6 h-6 text-white ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-ink to-transparent"><span class="chip text-[10px] eyebrow text-white/80">Résumé de match · 3:24</span><p class="display text-xl text-bone">MNVDB 3-1 Longjumeau</p></div>
+      </button>
+      <button onclick="openVid('Le but d\'Emma vs Boissy')" data-rv style="transition-delay:.06s" class="reveal group relative rounded-2xl overflow-hidden aspect-video card">
+        <div class="absolute inset-0" style="background:linear-gradient(135deg,#1f6f54,#09090B)"></div>
+        <div class="absolute inset-0 grid place-items-center"><span class="w-16 h-16 rounded-full bg-blood/90 grid place-items-center group-hover:scale-110 transition-transform"><svg class="w-6 h-6 text-white ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-ink to-transparent"><span class="chip text-[10px] eyebrow text-white/80">But de la semaine · 0:42</span><p class="display text-xl text-bone">Le but d'Emma</p></div>
+      </button>
+      <button onclick="openVid('Immersion : une journée à l\'école de foot')" data-rv style="transition-delay:.12s" class="reveal group relative rounded-2xl overflow-hidden aspect-video card">
+        <div class="absolute inset-0" style="background:linear-gradient(135deg,#2b4a8b,#09090B)"></div>
+        <div class="absolute inset-0 grid place-items-center"><span class="w-16 h-16 rounded-full bg-blood/90 grid place-items-center group-hover:scale-110 transition-transform"><svg class="w-6 h-6 text-white ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-ink to-transparent"><span class="chip text-[10px] eyebrow text-white/80">Immersion · 2:10</span><p class="display text-xl text-bone">Une journée à l'école de foot</p></div>
+      </button>
+    </div>
+
+    <!-- Réseaux -->
+    <div class="reveal mb-10" data-rv>
+      <p class="eyebrow text-blood text-xs mb-4">Réseaux sociaux</p>
+      <h2 class="display text-4xl sm:text-6xl tighthead text-bone">Suivez-nous <span class="text-blood">au quotidien.</span></h2>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-6 items-start">
+      <!-- Facebook — dernière publication (widget officiel réel) -->
+      <div class="reveal card overflow-hidden rounded-2xl border border-line bg-panel" data-rv>
+        <div class="flex items-center gap-3 p-5 border-b border-line">
+          <span class="w-10 h-10 rounded-xl grid place-items-center text-white" style="background:#1877F2"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></span>
+          <div class="flex-1"><p class="font-bold text-bone">FC MNVDB</p><p class="text-xs text-ash">Dernière publication · Facebook</p></div>
+          <a href="https://www.facebook.com/FC.MNVDB/" target="_blank" rel="noopener" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs">Suivre</a>
+        </div>
+        <div class="bg-coal p-3 flex justify-center">
+          <iframe title="Dernière publication Facebook FC MNVDB" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FFC.MNVDB%2F&tabs=timeline&width=500&height=520&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false" width="100%" height="520" style="border:none;overflow:hidden;border-radius:.6rem" scrolling="no" frameborder="0" allowfullscreen="true" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
+        </div>
+        <p class="text-[11px] text-ash text-center px-4 py-3 border-t border-line">Publication de la page Facebook officielle (rendu aux couleurs de Facebook).</p>
+      </div>
+
+      <!-- Instagram — dernière publication (aperçu, dans le thème du site) -->
+      <div class="reveal card overflow-hidden rounded-2xl border border-line bg-panel" data-rv style="transition-delay:.08s">
+        <div class="flex items-center gap-3 p-5 border-b border-line">
+          <span class="w-10 h-10 rounded-xl grid place-items-center text-white" style="background:linear-gradient(45deg,#F4A261,#E63946,#8a5a8b)"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <div class="flex-1"><p class="font-bold text-bone">@fcmnvdb</p><p class="text-xs text-ash">Dernière publication · Instagram</p></div>
+          <a href="https://www.instagram.com/fcmnvdb/" target="_blank" rel="noopener" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs">Suivre</a>
+        </div>
+        <div class="relative">
+          <img loading="lazy" decoding="async" src="brand_assets/hero.webp" alt="" class="w-full aspect-[4/5] object-cover" style="object-position:center 22%" onerror="this.style.opacity=0">
+          <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent"></div>
+          <p class="absolute bottom-0 inset-x-0 p-5 text-sm text-bone font-medium leading-snug">🔴⚫ Un club, une famille, une passion. Belle victoire de nos U15 ce week-end — bravo les jeunes ! <span class="text-ash">#FCMNVDB #Essonne #Marcoussis</span></p>
+        </div>
+        <div class="flex items-center gap-5 px-5 py-4">
+          <span class="flex items-center gap-1.5 text-sm font-semibold text-bone"><svg class="w-5 h-5 text-blood" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.35-9.5-8.5C1 9 3 5.5 6.5 5.5c2 0 3.4 1.1 5.5 3.5 2.1-2.4 3.5-3.5 5.5-3.5C21 5.5 23 9 21.5 12.5 19 16.65 12 21 12 21z"/></svg>214</span>
+          <span class="flex items-center gap-1.5 text-sm text-ash"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-9 8.5 9 9 0 01-4-.9L3 21l1.9-5A8.4 8.4 0 1121 11.5z"/></svg>9</span>
+          <a href="https://www.instagram.com/fcmnvdb/" target="_blank" rel="noopener" class="ml-auto text-blood font-semibold text-xs inline-flex items-center gap-1">Voir sur Instagram <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <p class="text-[11px] text-ash text-center px-4 py-3 border-t border-line">Aperçu de démonstration — le vrai fil se branche via un widget Instagram.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video lightbox -->
+<div id="vidModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-5 bg-black/85 backdrop-blur-sm" onclick="if(event.target===this)closeVid()">
+  <div class="w-full max-w-3xl">
+    <div class="aspect-video rounded-2xl overflow-hidden card grid place-items-center relative" style="background:linear-gradient(135deg,#1C1C21,#09090B)">
+      <div class="text-center px-6">
+        <span class="w-16 h-16 rounded-full bg-blood grid place-items-center mx-auto mb-4"><svg class="w-7 h-7 text-white ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <p class="display text-2xl text-bone" id="vidTitle">Vidéo</p>
+        <p class="text-ash text-xs mt-2">Lecteur de démonstration — vos vidéos YouTube / Facebook se branchent ici.</p>
+      </div>
+    </div>
+    <div class="text-center"><button onclick="closeVid()" class="btn btn-ghost mt-4 px-6 py-2.5 rounded-full text-sm">Fermer ✕</button></div>
+  </div>
+</div>
+
+<!-- ================= INSCRIPTION ================= -->
+<section id="inscription" class="relative py-24 sm:py-32 overflow-hidden">
+  <div class="absolute inset-0 sash opacity-[0.05]"></div>
+  <div class="glow w-[26rem] h-[26rem] bg-blood/25 left-1/4 top-0"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <!-- left -->
+    <div class="reveal" data-rv>
+      <p class="eyebrow text-blood text-xs mb-5">Inscription · Saison 2026–2027</p>
+      <h2 class="display text-4xl sm:text-6xl tighthead text-bone mb-6">
+        Deviens un <span class="text-blood">MNVDBois</span>,<br>dès 5 ans.
+      </h2>
+      <p class="text-ash leading-relaxed mb-8 max-w-md">
+        Rejoindre le FC MNVDB, c'est intégrer une famille de passionnés, progresser avec des
+        éducateurs diplômés, et vivre l'esprit d'équipe à chaque entraînement. Débutant ou confirmé,
+        fille ou garçon — ta place t'attend ici.
+      </p>
+      <ul class="space-y-3 mb-8">
+        <li class="flex items-center gap-3 text-bone font-semibold text-sm"><span class="w-2.5 h-2.5 bg-blood rotate-45 shrink-0"></span>Encadrement par des éducateurs diplômés FFF</li>
+        <li class="flex items-center gap-3 text-bone font-semibold text-sm"><span class="w-2.5 h-2.5 bg-blood rotate-45 shrink-0"></span>École de foot filles &amp; garçons dès 5 ans</li>
+        <li class="flex items-center gap-3 text-bone font-semibold text-sm"><span class="w-2.5 h-2.5 bg-blood rotate-45 shrink-0"></span>Équipement aux couleurs du club</li>
+        <li class="flex items-center gap-3 text-bone font-semibold text-sm"><span class="w-2.5 h-2.5 bg-blood rotate-45 shrink-0"></span>Séances d'essai gratuites toute l'année</li>
+      </ul>
+      <a href="mailto:fc.mnvdb@free.fr?subject=Demande%20de%20dossier%20d'inscription" class="btn btn-ghost px-6 py-3.5 rounded-full text-sm">
+        Télécharger le dossier
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- form -->
+    <div class="reveal" data-rv style="transition-delay:.1s">
+      <form id="joinForm" class="rounded-2xl border border-line bg-panel p-6 sm:p-8 border-t-4 border-t-blood shadow-[0_30px_60px_-30px_rgba(230,57,70,.4)]">
+        <h3 class="display text-2xl text-bone mb-6">Pré-inscription rapide</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block eyebrow text-[10px] text-ash mb-2" for="f-name">Prénom &amp; nom du joueur</label>
+            <input id="f-name" class="field" type="text" placeholder="Ex. Lucas Martin" required />
+          </div>
+          <div>
+            <label class="block eyebrow text-[10px] text-ash mb-2" for="f-email">Email du responsable</label>
+            <input id="f-email" class="field" type="email" placeholder="vous@exemple.fr" required />
+          </div>
+          <div>
+            <label class="block eyebrow text-[10px] text-ash mb-2" for="f-phone">Téléphone</label>
+            <input id="f-phone" class="field" type="tel" placeholder="06 00 00 00 00" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block eyebrow text-[10px] text-ash mb-2" for="f-cat">Catégorie souhaitée</label>
+            <select id="f-cat" class="field">
+              <option>École de foot (U6–U13)</option>
+              <option>Jeunes (U14–U18)</option>
+              <option>Séniors</option>
+              <option>Féminines</option>
+              <option>Vétérans / Loisir</option>
+              <option>Futsal</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-full mt-6 py-4 rounded-full text-base">
+          Envoyer ma demande
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p id="formMsg" class="hidden text-center text-sm mt-4 text-gold font-semibold"></p>
+        <p class="text-[11px] text-ash mt-4 text-center">Un membre du club vous recontacte sous 48h.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT / FOOTER ================= -->
+<footer id="contact" class="relative pt-24 pb-10 bg-coal border-t border-line overflow-hidden">
+  <div class="glow w-[24rem] h-[24rem] bg-rust/25 right-0 top-0"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 pb-16 border-b border-line">
+      <div class="reveal" data-rv>
+        <div class="flex items-center gap-3 mb-8">
+          <svg viewBox="0 0 44 48" class="w-12 h-12">
+            <path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="2"/>
+            <text x="22" y="30" text-anchor="middle" font-family="Anton" font-size="17" fill="#F3EFE7">M</text>
+          </svg>
+          <div>
+            <span class="block display text-2xl text-bone">FC MNVDB</span>
+            <span class="block text-[10px] eyebrow text-ash mt-1">Marcoussis · Nozay · Ville-du-Bois</span>
+          </div>
+        </div>
+
+        <div class="space-y-5 max-w-md">
+          <a href="https://maps.google.com/?q=78+Route+de+Nozay+91620+La+Ville-du-Bois" target="_blank" rel="noopener" class="group flex items-start gap-4">
+            <span class="mt-1 w-9 h-9 shrink-0 grid place-items-center rounded-full ring-1 ring-line text-blood group-hover:bg-blood group-hover:text-white transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </span>
+            <span class="text-sm text-ash group-hover:text-bone transition-colors"><span class="block text-bone font-semibold">Stade municipal</span>78 Route de Nozay, 91620 La Ville-du-Bois</span>
+          </a>
+          <a href="mailto:fc.mnvdb@free.fr" class="group flex items-start gap-4">
+            <span class="mt-1 w-9 h-9 shrink-0 grid place-items-center rounded-full ring-1 ring-line text-blood group-hover:bg-blood group-hover:text-white transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </span>
+            <span class="text-sm text-ash group-hover:text-bone transition-colors"><span class="block text-bone font-semibold">Email</span>fc.mnvdb@free.fr</span>
+          </a>
+          <div class="group flex items-start gap-4">
+            <span class="mt-1 w-9 h-9 shrink-0 grid place-items-center rounded-full ring-1 ring-line text-blood">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <span class="text-sm text-ash"><span class="block text-bone font-semibold">Secrétariat</span>Lun–Ven 10h–17h · Sam 10h–12h</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-8" data-rv style="transition-delay:.1s">
+        <div>
+          <p class="eyebrow text-[10px] text-ash mb-5">Navigation</p>
+          <ul class="space-y-3 text-sm font-semibold text-bone/85">
+            <li><a href="club.html" class="nav-link">Le Club</a></li>
+            <li><a href="competition.html" class="nav-link">Compétition</a></li>
+            <li><a href="loisir.html" class="nav-link">Loisir</a></li>
+            <li><a href="stages.html" class="nav-link">Stages &amp; entraînement</a></li>
+            <li><a href="#installations" class="nav-link">Nos installations</a></li>
+            <li><a href="encadrement.html" class="nav-link">Encadrement &amp; direction</a></li>
+            <li><a href="#joueurs" class="nav-link">Joueurs</a></li>
+            <li><a href="#agenda" class="nav-link">Agenda</a></li>
+            <li><a href="#actu" class="nav-link">Actualités</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow text-[10px] text-ash mb-5">Le club</p>
+          <ul class="space-y-3 text-sm font-semibold text-bone/85">
+            <li><a href="#inscription" class="nav-link">Inscription</a></li>
+            <li><a href="boutique.html" class="nav-link">Boutique</a></li>
+            <li><a href="club.html#don" class="nav-link">Dons &amp; solidarité</a></li>
+            <li><a href="club.html#partenaires" class="nav-link">Partenaires</a></li>
+            <li><a href="club.html#aide" class="nav-link">Aide &amp; contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow text-[10px] text-ash mb-5">Newsletter</p>
+          <p class="text-xs text-ash leading-relaxed mb-4">Résultats, convocations et temps forts du club, une fois par mois.</p>
+          <form id="newsletterForm" class="flex items-center gap-2">
+            <input id="newsletterEmail" type="email" required placeholder="vous@exemple.fr" class="field !py-2.5 !text-xs">
+            <button type="submit" aria-label="S'abonner" class="btn btn-primary w-10 h-10 shrink-0 rounded-full !px-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </form>
+          <p id="newsletterMsg" class="text-[11px] text-mint font-semibold mt-2" hidden>✓ Merci, c'est confirmé !</p>
+        </div>
+        <div>
+          <p class="eyebrow text-[10px] text-ash mb-5">Suivez-nous</p>
+          <div class="flex gap-3 mb-6">
+            <a href="https://www.facebook.com/FC.MNVDB/" target="_blank" rel="noopener" aria-label="Facebook" class="w-11 h-11 grid place-items-center rounded-full ring-1 ring-line text-bone hover:bg-blood hover:ring-blood hover:-translate-y-1 transition duration-300">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/fcmnvdb/" target="_blank" rel="noopener" aria-label="Instagram" class="w-11 h-11 grid place-items-center rounded-full ring-1 ring-line text-bone hover:bg-blood hover:ring-blood hover:-translate-y-1 transition duration-300">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
+          <p class="text-[11px] eyebrow text-ash leading-relaxed">Affilié FFF<br>District de l'Essonne</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ash">
+      <p>© <span id="year"></span> FC MNVDB — Football Club Marcoussis · Nozay · La Ville-du-Bois. Tous droits réservés.</p>
+      <p class="flex items-center gap-2">Fait avec <span class="text-blood">♥</span> dans l'Essonne (91)</p>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Newsletter (démo front-end — à relier à un vrai service d'envoi)
+  const nlForm = document.getElementById('newsletterForm');
+  if (nlForm) nlForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('newsletterMsg').hidden = false;
+    nlForm.reset();
+  });
+
+  // Fermer les menus mega-menu au clic sur un lien (évite qu'ils restent ouverts)
+  document.querySelectorAll('.mega-item').forEach(a => a.addEventListener('click', () => {
+    const wrap = a.closest('.mega-wrap'); if (wrap) wrap.blur();
+  }));
+
+  // Video lightbox
+  window.openVid = (t) => { document.getElementById('vidTitle').textContent = t; const m = document.getElementById('vidModal'); m.classList.remove('hidden'); m.classList.add('flex'); };
+  window.closeVid = () => { const m = document.getElementById('vidModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeVid(); closePlayerCard(); } });
+
+  // Nav: léger renfort d'ombre au scroll (le fond blanc est permanent)
+  const nav = document.getElementById('nav');
+  const onScroll = () => { nav.classList.toggle('shadow-[0_8px_30px_-20px_rgba(21,21,26,.25)]', window.scrollY > 30); };
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => menu.classList.toggle('hidden'));
+  document.querySelectorAll('.mobile-close').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+
+  // Inscription form (front-end only — wire to email/backend to receive submissions)
+  const form = document.getElementById('joinForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('formMsg');
+    msg.textContent = '✓ Merci ! Votre demande a bien été prise en compte.';
+    msg.classList.remove('hidden');
+    form.querySelectorAll('.field').forEach(f => f.value = '');
+  });
+
+  // ===== AGENDA — design du site, piloté par données =====
+  // Le calendrier / résultats / classement s'affichent dans le style du site,
+  // à partir du fichier agenda.json régénéré automatiquement par un robot GitHub
+  // Actions (aucune clé, aucun hébergement à payer). Voir README-AGENDA.md.
+  // Si le fichier est absent/injoignable, on affiche des données d'exemple.
+  const AGENDA_API_URL = 'agenda.json';
+
+  const AGENDA_SAMPLE = {
+    live: false,
+    competition: "Séniors D1 · District de l'Essonne",
+    months: [
+      { label: 'Août 2026', current: true, items: [
+        { type:'event', day:'23', wd:'Sam', title:'Reprise des entraînements — toutes catégories', time:'10:00', venue:'Stade de Nozay' },
+        { type:'match', day:'30', wd:'Sam', home:true, comp:'Match amical', team:'FC MNVDB', verb:'reçoit', opp:'US Longjumeau', time:'16:00', venue:'Stade de Nozay' },
+      ]},
+      { label: 'Septembre 2026', items: [
+        { type:'match', day:'07', wd:'Dim', home:true,  comp:'Séniors · D1',   team:'FC MNVDB',       verb:'reçoit',           opp:'US Palaiseau',      time:'15:00', venue:'Stade de Nozay' },
+        { type:'match', day:'14', wd:'Dim', home:false, comp:'Séniors · D1',   team:'FC MNVDB',       verb:'se déplace chez',  opp:'FC Orsay',          time:'15:00', venue:'Orsay' },
+        { type:'match', day:'20', wd:'Sam', home:true,  comp:'Féminines · D1', team:'Les Féminines',  verb:'reçoivent',        opp:'Boissy FC 91',      time:'15:30', venue:'La Ville-du-Bois' },
+        { type:'match', day:'28', wd:'Dim', home:false, comp:'Séniors · D1',   team:'FC MNVDB',       verb:'se déplace chez',  opp:'ES Chilly-Mazarin', time:'15:00', venue:'Chilly-Mazarin' },
+      ]},
+      { label: 'Octobre 2026', items: [
+        { type:'match', day:'05', wd:'Dim', home:true,  comp:'Séniors · D1', team:'FC MNVDB', verb:'reçoit',          opp:'AS Villebon',  time:'15:00', venue:'Stade de Nozay' },
+        { type:'match', day:'12', wd:'Dim', home:false, comp:'Séniors · D1', team:'FC MNVDB', verb:'se déplace chez', opp:'FC Villejust', time:'15:00', venue:'Villejust' },
+      ]},
+    ],
+    results: [
+      { home:'FC MNVDB',   score:'3 – 1', away:'US Longjumeau', date:'31 mai', out:'V' },
+      { home:'AS Villebon', score:'0 – 2', away:'FC MNVDB',     date:'24 mai', out:'V' },
+      { home:'FC MNVDB',   score:'2 – 2', away:'FC Villejust',  date:'17 mai', out:'N' },
+    ],
+    standings: [
+      { pos:1, team:'US Palaiseau',      j:18, g:13, n:3, p:2, pts:42 },
+      { pos:2, team:'FC Orsay',          j:18, g:11, n:4, p:3, pts:37 },
+      { pos:3, team:'FC MNVDB',          j:18, g:10, n:5, p:3, pts:35, me:true },
+      { pos:4, team:'ES Chilly-Mazarin', j:18, g:9,  n:4, p:5, pts:31 },
+      { pos:5, team:'AS Villebon',       j:18, g:8,  n:3, p:7, pts:27 },
+      { pos:6, team:'FC Villejust',      j:18, g:6,  n:5, p:7, pts:23 },
+    ],
+  };
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const shield = 'clip-path:polygon(50% 0,100% 22%,100% 72%,50% 100%,0 72%,0 22%)';
+
+  function matchCard(m) {
+    if (m.type === 'event') {
+      return '<div class="fixture flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-xl border border-line bg-panel/60 border-l-4 border-l-gold p-4 sm:px-5">'
+        + '<div class="flex sm:flex-col sm:w-20 shrink-0 items-baseline sm:items-center gap-2 sm:gap-0"><span class="display text-2xl text-bone leading-none">'+esc(m.day)+'</span><span class="text-[11px] eyebrow text-gold mt-0.5">'+esc(m.wd)+'</span></div>'
+        + '<div class="flex-1"><div class="flex items-center gap-2 mb-1.5"><span class="text-[10px] eyebrow px-2 py-0.5 rounded-full bg-gold/15 text-gold">Événement club</span></div><p class="font-bold text-bone leading-snug">'+esc(m.title)+'</p></div>'
+        + '<div class="sm:text-right shrink-0"><div class="display text-lg text-bone">'+esc(m.time)+'</div><div class="text-[11px] text-ash">'+esc(m.venue)+'</div></div></div>';
+    }
+    const badge = m.home
+      ? '<span class="text-[10px] eyebrow px-2 py-0.5 rounded-full bg-blood/15 text-bone inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blood"></span>Domicile</span>'
+      : '<span class="text-[10px] eyebrow px-2 py-0.5 rounded-full ring-1 ring-line text-ash inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ring-1 ring-ash"></span>Extérieur</span>';
+    return '<div class="fixture flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-xl border border-line bg-panel/60 border-l-4 border-l-blood p-4 sm:px-5">'
+      + '<div class="flex sm:flex-col sm:w-20 shrink-0 items-baseline sm:items-center gap-2 sm:gap-0"><span class="display text-2xl text-bone leading-none">'+esc(m.day)+'</span><span class="text-[11px] eyebrow text-blood mt-0.5">'+esc(m.wd)+'</span></div>'
+      + '<div class="flex-1"><div class="flex flex-wrap items-center gap-2 mb-1.5">'+badge+'<span class="text-[10px] eyebrow text-ash">'+esc(m.comp)+'</span></div><p class="font-bold text-bone leading-snug">'+esc(m.team)+' <span class="text-ash font-medium">'+esc(m.verb)+'</span> '+esc(m.opp)+'</p></div>'
+      + '<div class="sm:text-right shrink-0"><div class="display text-lg text-bone">'+esc(m.time)+'</div><div class="text-[11px] text-ash">'+esc(m.venue)+'</div></div></div>';
+  }
+
+  function resultCard(r) {
+    const map = { V:['bg-emerald-500/15 text-emerald-400','Victoire'], N:['bg-gold/15 text-gold','Match nul'], D:['bg-blood/15 text-blood','Défaite'] };
+    const kv = map[r.out] || map.N;
+    return '<div class="fixture flex items-center gap-3 rounded-xl border border-line bg-panel/60 p-3.5 sm:px-4"><span class="text-[10px] eyebrow px-2 py-1 rounded-md '+kv[0]+' shrink-0" title="'+kv[1]+'">'+esc(r.out)+'</span><p class="flex-1 text-sm font-semibold text-bone leading-snug">'+esc(r.home)+' <span class="text-blood">'+esc(r.score)+'</span> '+esc(r.away)+'</p><span class="text-[11px] eyebrow text-ash shrink-0">'+esc(r.date)+'</span></div>';
+  }
+
+  function standRow(s) {
+    const name = s.me
+      ? '<td class="px-4 py-3 flex items-center gap-2 text-bone font-bold"><span class="w-4 h-5 bg-blood inline-block" style="'+shield+'"></span>'+esc(s.team)+'</td>'
+      : '<td class="px-4 py-3 text-bone">'+esc(s.team)+'</td>';
+    return '<tr class="'+(s.me?'bg-blood/10 text-bone':'text-ash')+'"><td class="py-3 px-4 '+(s.me?'text-blood':'')+'">'+esc(s.pos)+'</td>'+name
+      + '<td class="px-3 py-3 text-center">'+esc(s.j)+'</td><td class="px-3 py-3 text-center">'+esc(s.g)+'</td><td class="px-3 py-3 text-center">'+esc(s.n)+'</td><td class="px-3 py-3 text-center">'+esc(s.p)+'</td>'
+      + '<td class="px-4 py-3 text-center '+(s.me?'text-blood font-bold':'text-bone')+'">'+esc(s.pts)+'</td></tr>';
+  }
+
+  function renderAgenda(data) {
+    const root = document.getElementById('agendaRoot');
+    if (!root) return;
+    const monthTabs = data.months.map((m, i) =>
+      '<button class="tab-btn whitespace-nowrap" role="tab" aria-selected="'+(i===0)+'" data-tab="m'+i+'">'
+      + ((i===0 && m.current) ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-blood mr-2 align-middle"></span>' : '')
+      + esc(m.label.split(' ')[0]) + '</button>').join('');
+    const monthPanels = data.months.map((m, i) =>
+      '<div class="tab-panel" id="panel-m'+i+'" role="tabpanel"'+(i===0?'':' hidden')+'>'
+      + '<div class="flex items-center gap-3 mb-4"><h3 class="display text-xl text-bone">'+esc(m.label)+'</h3>'
+      + (m.current ? '<span class="text-[10px] eyebrow text-blood px-2.5 py-1 rounded-full bg-blood/10 ring-1 ring-blood/30">Ce mois-ci</span>' : '')
+      + '</div><div class="space-y-2.5">'+m.items.map(matchCard).join('')+'</div></div>').join('');
+    const liveTag = data.live ? '<span class="ml-auto hidden sm:inline-flex items-center gap-1.5 text-[10px] eyebrow text-emerald-400 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Live FFF</span>' : '';
+    root.innerHTML =
+      '<div class="flex items-center gap-6 sm:gap-8 border-b border-line mb-8 overflow-x-auto no-scrollbar" role="tablist" aria-label="Agenda du club">'
+      + monthTabs
+      + '<button class="tab-btn whitespace-nowrap" role="tab" aria-selected="false" data-tab="resultats">Résultats</button>'
+      + '<button class="tab-btn whitespace-nowrap" role="tab" aria-selected="false" data-tab="classement">Classement</button>'
+      + liveTag + '</div>'
+      + monthPanels
+      + '<div class="tab-panel" id="panel-resultats" role="tabpanel" hidden><h3 class="display text-xl text-bone mb-4">Derniers résultats</h3><div class="space-y-2.5 max-w-2xl">'+data.results.map(resultCard).join('')+'</div></div>'
+      + '<div class="tab-panel" id="panel-classement" role="tabpanel" hidden><div class="flex items-center justify-between mb-4"><h3 class="display text-xl text-bone">Classement</h3><span class="text-[10px] eyebrow text-ash">'+esc(data.competition)+'</span></div>'
+      + '<div class="overflow-x-auto rounded-xl border border-line"><table class="w-full text-sm min-w-[520px]"><thead><tr class="text-left eyebrow text-[10px] text-ash bg-panel/80"><th class="py-3 px-4">#</th><th class="py-3 px-4">Équipe</th><th class="py-3 px-3 text-center">J</th><th class="py-3 px-3 text-center">G</th><th class="py-3 px-3 text-center">N</th><th class="py-3 px-3 text-center">P</th><th class="py-3 px-4 text-center">Pts</th></tr></thead><tbody class="divide-y divide-line font-semibold">'+data.standings.map(standRow).join('')+'</tbody></table></div></div>';
+
+    const tabs = root.querySelectorAll('.tab-btn');
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+      tab.setAttribute('aria-selected', 'true');
+      root.querySelectorAll('.tab-panel').forEach(p => p.hidden = true);
+      const el = root.querySelector('#panel-' + tab.dataset.tab);
+      if (el) el.hidden = false;
+    }));
+
+    const note = document.getElementById('agendaNote');
+    if (note) {
+      note.innerHTML = data.live
+        ? '<svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Données en direct depuis la <a href="https://www.fff.fr/competition/club/551438-f-c-marcoussis-nozay-la-ville-du-bois/information.html" target="_blank" rel="noopener" class="text-blood underline underline-offset-2 hover:text-ember">FFF</a>, mises à jour automatiquement.'
+        : '<svg class="w-4 h-4 text-blood shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg> Données d’exemple — la connexion en direct à la <a href="https://www.fff.fr/competition/club/551438-f-c-marcoussis-nozay-la-ville-du-bois/information.html" target="_blank" rel="noopener" class="text-blood underline underline-offset-2 hover:text-ember">FFF</a> s’active via l’API (voir README-AGENDA.md).';
+    }
+  }
+
+  async function loadAgenda() {
+    let data = AGENDA_SAMPLE;
+    if (AGENDA_API_URL) {
+      try {
+        const bust = (AGENDA_API_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
+        const r = await fetch(AGENDA_API_URL + bust, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+        if (r.ok) { data = await r.json(); }   // le fichier porte lui-même son drapeau "live"
+      } catch (e) { /* fichier indisponible → on garde les données d'exemple */ }
+    }
+    renderAgenda(data);
+  }
+  loadAgenda();
+
+
+
+  // ===== Effectif (public, simplifié — aucune statistique exposée) =====
+  // Les notes, buts, passes et vidéos complètes vivent uniquement côté Espace Club (connexion requise).
+  const ROSTER = [
+    { id:1, name:"Lucas Martin",  cat:"U15",   pos:"Attaquant",  num:9,  bio:"Licencié U15, poste attaquant." },
+    { id:2, name:"Yanis Benali",  cat:"U15",   pos:"Milieu",     num:8,  bio:"Licencié U15, poste milieu de terrain." },
+    { id:3, name:"Théo Rousseau", cat:"U15",   pos:"Défenseur",  num:4,  bio:"Licencié U15, poste défenseur." },
+    { id:4, name:"Adam Cissé",    cat:"U15",   pos:"Gardien",    num:1,  bio:"Licencié U15, poste gardien de but." },
+    { id:5, name:"Nathan Petit",  cat:"U13",   pos:"Ailier",     num:7,  bio:"Licencié U13, poste ailier." },
+    { id:6, name:"Emma Garnier",  cat:"F U15", pos:"Milieu",     num:10, bio:"Licenciée Féminines U15, poste milieu de terrain." },
+    { id:7, name:"Rayan Faure",   cat:"U13",   pos:"Défenseur",  num:5,  bio:"Licencié U13, poste défenseur." },
+    { id:8, name:"Léa Dubois",    cat:"F U15", pos:"Attaquante", num:11, bio:"Licenciée Féminines U15, poste attaquante." },
+  ];
+
+  function avatarSVG(){
+    return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" stroke-linecap="round"/></svg>';
+  }
+
+  function playerTile(p){
+    return '<button type="button" data-player-id="' + p.id + '" class="jsOpenPlayer ptile text-left rounded-2xl border border-line bg-panel p-5" aria-haspopup="dialog">'
+      + '<div class="w-14 h-14 rounded-full bg-blood/10 text-blood grid place-items-center mb-4">' + avatarSVG() + '</div>'
+      + '<p class="font-bold text-bone leading-tight mb-0.5">' + p.name + '</p>'
+      + '<p class="text-xs text-ash">' + p.cat + ' · #' + p.num + ' · ' + p.pos + '</p>'
+      + '</button>';
+  }
+
+  function renderRoster(cat){
+    const list = cat === 'tous' ? ROSTER : ROSTER.filter(p => p.cat === cat);
+    const grid = document.getElementById('rosterGrid');
+    grid.innerHTML = list.map(playerTile).join('');
+    grid.querySelectorAll('.jsOpenPlayer').forEach(btn => {
+      btn.addEventListener('click', () => openPlayerCard(Number(btn.dataset.playerId)));
+    });
+  }
+  document.querySelectorAll('.pcat-chip').forEach(chip => chip.addEventListener('click', () => {
+    document.querySelectorAll('.pcat-chip').forEach(c => c.setAttribute('aria-pressed','false'));
+    chip.setAttribute('aria-pressed','true');
+    renderRoster(chip.dataset.cat);
+  }));
+  renderRoster('tous');
+
+  function openPlayerCard(id){
+    const p = ROSTER.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('pmAvatar').innerHTML = avatarSVG();
+    document.getElementById('pmCat').textContent = p.cat + ' · #' + p.num + ' · ' + p.pos;
+    document.getElementById('pmName').textContent = p.name;
+    document.getElementById('pmBio').textContent = p.bio;
+    const m = document.getElementById('playerModal');
+    m.classList.remove('hidden'); m.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePlayerCard(){
+    const m = document.getElementById('playerModal');
+    if (!m || m.classList.contains('hidden')) return;
+    m.classList.add('hidden'); m.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+  window.openPlayerCard = openPlayerCard;
+  window.closePlayerCard = closePlayerCard;
+
+
+
+
+  // Reveal on scroll — with graceful fallback
+  const reveals = document.querySelectorAll('.reveal');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => { el.style.transitionDelay = '0ms'; el.classList.add('in'); });
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(el => io.observe(el));
+  }
+</script>
+<script>
+/* ===== Hero cinéma : montage (coupes), timecode, sous-titres, pause ===== */
+(function(){
+  const hero = document.getElementById('hero'); if (!hero) return;
+  /* Pour utiliser une vraie vidéo plus tard : déposer un fichier (ex. brand_assets/hero.mp4) et renseigner son chemin ici. */
+  const HERO_VIDEO = '';
+  const CUT = 4600; // durée d'un plan (ms)
+  const shots = [...hero.querySelectorAll('.cine-shot')];
+  const clips = [...hero.querySelectorAll('.cine-clip')];
+  const story = [...hero.querySelectorAll('.cine-story')];
+  const subs  = [...hero.querySelectorAll('.cine-sub')];
+  const caps  = ['La volée du samedi', 'Parade sur sa ligne', 'Balle au centre', 'Tout le groupe exulte'];
+  const cam = document.getElementById('cineCam'), tc = document.getElementById('cineTc');
+  const cap = document.getElementById('cineCap'), flash = document.getElementById('cineFlash');
+  const btn = document.getElementById('cineToggle'), par = document.getElementById('cinePar');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  hero.style.setProperty('--cut', CUT + 'ms');
+
+  if (HERO_VIDEO) {
+    const v = document.createElement('video');
+    Object.assign(v, { src: HERO_VIDEO, muted: true, loop: true, autoplay: true, playsInline: true });
+    v.className = 'absolute inset-0 w-full h-full object-cover';
+    hero.querySelector('.cine-rig').appendChild(v);
+  }
+
+  let i = 0, userPaused = reduce, visible = true, cutTimer = null, tcTimer = null, elapsed = 0, last = 0;
+  function show(n){
+    i = n;
+    shots.forEach((s, k) => s.classList.toggle('on', k === n));
+    clips.forEach((c, k) => c.classList.toggle('on', k === n));
+    subs.forEach((s, k) => s.classList.toggle('on', k === n));
+    story.forEach((s, k) => { s.classList.remove('cur', 'done'); if (k < n) s.classList.add('done'); });
+    void hero.offsetWidth; // relance les animations CSS du plan
+    story[n].classList.add('cur');
+    cam.textContent = 'CAM 0' + (n + 1);
+    cap.textContent = caps[n];
+    flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+  }
+  function fmt(ms){
+    const f = Math.floor(ms / 40) % 25, s = Math.floor(ms / 1000);
+    const p = x => String(x).padStart(2, '0');
+    return p(Math.floor(s / 3600)) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60) + ':' + p(f);
+  }
+  function start(){
+    if (cutTimer || userPaused || !visible || document.hidden) return;
+    last = performance.now();
+    cutTimer = setInterval(() => show((i + 1) % shots.length), CUT);
+    tcTimer  = setInterval(() => { const now = performance.now(); elapsed += now - last; last = now; tc.textContent = fmt(elapsed); }, 80);
+  }
+  function stop(){ clearInterval(cutTimer); clearInterval(tcTimer); cutTimer = tcTimer = null; }
+
+  btn.addEventListener('click', () => {
+    userPaused = !userPaused;
+    hero.classList.toggle('paused', userPaused);
+    btn.setAttribute('aria-pressed', String(userPaused));
+    btn.setAttribute('aria-label', userPaused ? "Relancer l'animation" : "Mettre l'animation en pause");
+    userPaused ? stop() : start();
+  });
+  if (reduce) { hero.classList.add('paused'); btn.setAttribute('aria-pressed', 'true'); btn.setAttribute('aria-label', "Relancer l'animation"); }
+
+  // ne tourne que lorsque le hero est à l'écran et l'onglet actif
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }, { threshold: .05 }).observe(hero);
+  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
+
+  // légère parallaxe du clip vertical (souris uniquement)
+  if (par && !reduce && window.matchMedia('(pointer:fine)').matches) {
+    let raf = 0;
+    hero.addEventListener('mousemove', (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        par.style.transform = 'translate3d(' + (-x * 22).toFixed(1) + 'px,' + (-y * 16).toFixed(1) + 'px,0)';
+      });
+    });
+    hero.addEventListener('mouseleave', () => { par.style.transform = ''; });
+  }
+})();
+</script>
+</body>
+</html>

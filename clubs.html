@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pour les clubs — FC MNVDB</title>
+<meta name="description" content="Site vitrine + Espace Club pour les clubs de football amateurs : carte joueur, convocations, planning, messagerie, inscriptions en ligne. Démo en un clic." />
+<meta name="theme-color" content="#E63946" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:title" content="Pour les clubs — FC MNVDB" />
+<meta property="og:description" content="Site vitrine + Espace Club pour les clubs de football amateurs : carte joueur, convocations, planning, messagerie, inscriptions en ligne. Démo en un clic." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#FFFFFF', coal:'#F6F3EE', panel:'#FFFFFF', panel2:'#F6F3EE', line:'#E7E3DC',
+      blood:'#E63946', ember:'#FF4D5A', rust:'#B32330', gold:'#F4A261', mint:'#34D399', bone:'#15151A', ash:'#6E6C72' },
+    fontFamily: { display:['Anton','sans-serif'], alt:['Archivo','sans-serif'], body:['Manrope','sans-serif'] },
+  } } };
+</script>
+<style>
+  html{ scroll-padding-top:9.5rem; }
+  :root{ --blood:#E63946; --ember:#FF4D5A; --gold:#F4A261; --rust:#B32330; }
+  html{ scroll-behavior:smooth; }
+  body{ background:#FFFFFF; color:#15151A; font-family:'Manrope',sans-serif; line-height:1.7; overflow-x:hidden; }
+  ::selection{ background:var(--blood); color:#fff; }
+  .display{ font-family:'Anton',sans-serif; letter-spacing:.01em; text-transform:uppercase; line-height:.95; }
+  .tighthead{ letter-spacing:-0.02em; }
+  .eyebrow{ font-family:'Archivo',sans-serif; font-weight:700; letter-spacing:.22em; text-transform:uppercase; line-height:1.4; }
+  .chip{ font-family:'Archivo',sans-serif; font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:.62rem; line-height:1.4; }
+
+  .btn{ position:relative; display:inline-flex; align-items:center; justify-content:center; gap:.55rem; font-weight:700; letter-spacing:.02em; line-height:1.2;
+        transition:transform .3s cubic-bezier(.2,.8,.2,1), opacity .2s ease; }
+  .btn:active{ transform:translateY(1px) scale(.985); }
+  .btn-primary{ background:var(--blood); color:#fff; box-shadow:0 10px 30px -8px rgba(230,57,70,.55), 0 2px 6px -2px rgba(179,35,48,.35); }
+  .btn-primary:hover{ background:var(--ember); transform:translateY(-2px); }
+  .btn-primary:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px var(--ember); }
+  .btn-ghost{ color:#15151A; box-shadow:inset 0 0 0 1px rgba(21,21,26,.18); }
+  .btn-ghost:hover{ background:rgba(21,21,26,.05); transform:translateY(-2px); }
+  .btn-ghost:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(21,21,26,.5); }
+  .btn-white{ background:#fff; color:#15151A; box-shadow:0 14px 30px -14px rgba(21,21,26,.6), 0 3px 8px -4px rgba(21,21,26,.35); }
+  .btn-white:hover{ transform:translateY(-2px); }
+  .btn-white:focus-visible{ outline:none; box-shadow:0 0 0 3px var(--blood), 0 0 0 5px #fff; }
+  .btn-outline-white{ color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.55); }
+  .btn-outline-white:hover{ background:rgba(255,255,255,.14); transform:translateY(-2px); }
+  .btn-outline-white:focus-visible{ outline:none; box-shadow:0 0 0 3px var(--blood), 0 0 0 5px #fff; }
+
+  .text-link{ display:inline-flex; align-items:center; gap:.4rem; font-weight:700; color:var(--blood); }
+  .text-link svg{ transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+  .text-link:hover svg{ transform:translateX(4px); }
+  .text-link:hover{ color:var(--rust); }
+  .text-link:active{ opacity:.7; }
+  .text-link:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(230,57,70,.6); border-radius:4px; }
+  .on-dark .text-link{ color:#fff; }
+  .on-dark .text-link:hover{ color:var(--gold); }
+  .on-dark .text-link:focus-visible{ box-shadow:0 0 0 3px #15151A, 0 0 0 5px #fff; }
+
+  .grain::after{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.07; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .glow{ position:absolute; border-radius:9999px; filter:blur(90px); opacity:.5; pointer-events:none; }
+
+  /* Bannière */
+  .banner{ background:
+      radial-gradient(60rem 30rem at 85% -10%, rgba(230,57,70,.16), transparent 60%),
+      radial-gradient(40rem 26rem at -10% 110%, rgba(244,162,97,.16), transparent 60%),
+      #F6F3EE; }
+  .banner-word{ color:transparent; -webkit-text-stroke:1.4px rgba(21,21,26,.08); }
+  .banner-frame{ clip-path:polygon(9% 0, 100% 0, 100% 100%, 0 100%, 0 12%); }
+  .rise{ opacity:0; transform:translateY(22px); animation:rise .9s cubic-bezier(.16,1,.3,1) forwards; animation-delay:var(--d,0s); }
+  @keyframes rise{ to{ opacity:1; transform:none; } }
+
+  /* Photos (emplacements + repli écusson) */
+  .img-treat{ filter:grayscale(.35) contrast(1.05); }
+  .img-red{ position:absolute; inset:0; background:var(--blood); mix-blend-mode:multiply; opacity:.16; pointer-events:none; }
+  .img-mask{ position:absolute; inset:0; background:linear-gradient(to top, rgba(9,9,11,.82), rgba(9,9,11,.12) 55%, transparent); pointer-events:none; }
+  .crest-fallback{ position:absolute; inset:0; display:grid; place-items:center; overflow:hidden; pointer-events:none; }
+  .crest-fallback svg{ width:58%; height:58%; opacity:.16; }
+
+  /* Sommaire */
+  .toc{ scrollbar-width:none; } .toc::-webkit-scrollbar{ display:none; }
+  .toc a{ font-family:'Archivo',sans-serif; font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.7rem; white-space:nowrap;
+    padding:.55rem 1rem; border-radius:999px; color:#6E6C72; box-shadow:inset 0 0 0 1px #E7E3DC; transition:transform .25s cubic-bezier(.2,.8,.2,1); }
+  .toc a:hover{ color:#15151A; background:#F6F3EE; transform:translateY(-1px); }
+  .toc a:active{ transform:translateY(1px); }
+  .toc a:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(230,57,70,.6); }
+  .toc a.on{ background:#15151A; color:#fff; box-shadow:none; }
+
+  /* Cartes (base → élevé → flottant) */
+  .lead-card{ position:relative; background:#fff; border:1px solid #E7E3DC; border-radius:1.25rem; overflow:hidden; display:flex; flex-direction:column;
+    box-shadow:0 1px 2px rgba(21,21,26,.04), 0 14px 30px -24px rgba(21,21,26,.3);
+    transition:transform .45s cubic-bezier(.2,.8,.2,1); }
+  .lead-card::after{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0;
+    box-shadow:0 34px 60px -30px rgba(179,35,48,.5), 0 14px 26px -18px rgba(21,21,26,.3); transition:opacity .45s ease; }
+  .lead-card:hover{ transform:translateY(-6px); }
+  .lead-card:hover::after{ opacity:1; }
+  .lead-card .portrait img{ transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+  .lead-card:hover .portrait img{ transform:scale(1.05); }
+  .std{ position:relative; background:#fff; border:1px solid #E7E3DC; border-radius:1rem; padding:1.5rem;
+    box-shadow:0 1px 2px rgba(21,21,26,.04), 0 12px 26px -22px rgba(21,21,26,.28); }
+  .pole{ display:grid; grid-template-columns:auto 1fr; gap:1.25rem; align-items:start; padding:1.4rem 0; border-top:1px solid #E7E3DC; }
+  .pole:last-of-type{ border-bottom:1px solid #E7E3DC; }
+  .cta{ background:
+      radial-gradient(40rem 22rem at 100% 0%, rgba(255,122,107,.55), transparent 60%),
+      radial-gradient(34rem 22rem at 0% 100%, rgba(120,18,28,.7), transparent 60%),
+      linear-gradient(120deg, #B32330, #E63946); }
+
+  /* Cartes-liens */
+  .linkcard{ position:relative; display:flex; flex-direction:column; gap:.45rem; background:#fff; border:1px solid #E7E3DC; border-radius:1rem; padding:1.4rem 1.5rem;
+    box-shadow:0 1px 2px rgba(21,21,26,.04), 0 12px 26px -22px rgba(21,21,26,.28); }
+  .linkcard.reveal{ transition:opacity .8s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+  .linkcard::before{ content:""; position:absolute; left:1.5rem; right:1.5rem; top:-1px; height:2px; background:var(--blood); transform:scaleX(0); transform-origin:left;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1); }
+  .linkcard::after{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0;
+    box-shadow:0 30px 50px -30px rgba(179,35,48,.5), 0 12px 22px -16px rgba(21,21,26,.28); transition:opacity .4s ease; }
+  .linkcard.in:hover{ transform:translateY(-4px); }
+  .linkcard:hover::before, .linkcard:focus-visible::before{ transform:scaleX(1); }
+  .linkcard:hover::after{ opacity:1; }
+  .linkcard.in:active{ transform:translateY(0) scale(.99); }
+  .linkcard:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(230,57,70,.6); }
+  .linkcard .go{ color:var(--blood); transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+  .linkcard:hover .go{ transform:translateX(4px); }
+
+  /* Encadré, tableau, questions fréquentes */
+  .callout{ position:relative; background:#FFFFFF; border:1px solid #E7E3DC; border-left:3px solid var(--blood); border-radius:.35rem 1rem 1rem .35rem; padding:1.15rem 1.35rem;
+    box-shadow:0 12px 26px -22px rgba(21,21,26,.28); }
+  .tbl{ width:100%; min-width:560px; background:#fff; font-size:.875rem; border-collapse:collapse; }
+  .tbl th{ font-family:'Archivo',sans-serif; font-weight:700; letter-spacing:.18em; text-transform:uppercase; font-size:.62rem; color:#6E6C72; text-align:left; padding:1rem 1.1rem; background:#F6F3EE; }
+  .tbl td{ padding:1rem 1.1rem; border-top:1px solid #E7E3DC; color:#6E6C72; font-weight:600; vertical-align:top; }
+  .tbl td:first-child{ color:#15151A; font-weight:800; }
+  .tbl th, .tbl td:not(:last-child){ white-space:nowrap; }
+  .tbl .amount{ text-align:right; color:#15151A; font-weight:800; white-space:nowrap; }
+  .faq details{ border-top:1px solid #E7E3DC; }
+  .faq details:last-child{ border-bottom:1px solid #E7E3DC; }
+  .faq summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.15rem .25rem; font-weight:800; color:#15151A; border-radius:.4rem; }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary svg{ color:var(--blood); transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+  .faq details[open] summary svg{ transform:rotate(45deg); }
+  .faq summary:hover{ color:var(--blood); }
+  .faq summary:active{ opacity:.7; }
+  .faq summary:focus-visible{ outline:none; box-shadow:0 0 0 2px rgba(230,57,70,.6); }
+  .faq .answer{ padding:0 .25rem 1.25rem; color:#6E6C72; font-size:.9rem; max-width:44rem; }
+  .foot-link{ transition:opacity .2s ease; }
+  .foot-link:hover{ color:var(--blood); }
+  .foot-link:active{ opacity:.7; }
+  .foot-link:focus-visible{ outline:none; box-shadow:0 0 0 2px rgba(230,57,70,.6); border-radius:3px; }
+
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal, .rise{ opacity:1; transform:none; animation:none; transition:none; }
+    .lead-card, .lead-card .portrait img, .linkcard, .btn, .text-link svg{ transition:none; }
+  }
+
+  /* ===== Navigation & méga-menu (généré depuis scripts/site/menu.mjs) ===== */
+  .nav-link{ position:relative; }
+  .nav-link::after{ content:""; position:absolute; left:0; right:0; bottom:-4px; height:2px; background:var(--blood);
+    transform:scaleX(0); transform-origin:left; transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+  .nav-link:hover::after,.nav-link:focus-visible::after,.nav-link[aria-current]::after{ transform:scaleX(1); }
+  .nav-link:focus-visible{ outline:none; }
+  .nav-link:active{ opacity:.7; }
+  .logo-link{ border-radius:.6rem; transition:opacity .2s ease; }
+  .logo-link:hover{ opacity:.85; }
+  .logo-link:active{ opacity:.7; }
+  .logo-link:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(230,57,70,.6); }
+  .burger{ transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+  .burger:hover{ background:#F6F3EE; }
+  .burger:active{ transform:scale(.94); }
+  .burger:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(230,57,70,.6); }
+  .mega-wrap{ position:relative; }
+  .mega-trigger{ display:inline-flex; align-items:center; gap:.3rem; }
+  .mega-trigger .chev{ transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+  .mega-wrap:hover .chev, .mega-wrap:focus-within .chev{ transform:rotate(180deg); }
+  .mega-panel{ position:absolute; left:50%; top:100%; transform:translate(-50%,8px); width:16rem; padding-top:.75rem;
+               opacity:0; visibility:hidden; pointer-events:none; transition:opacity .25s ease, transform .25s cubic-bezier(.2,.8,.2,1); z-index:40; }
+  .mega-panel.wide{ width:31rem; }
+  .mega-wrap:hover .mega-panel, .mega-wrap:focus-within .mega-panel{ opacity:1; visibility:visible; pointer-events:auto; transform:translate(-50%,0); }
+  .mega-wrap:last-child .mega-panel{ left:auto; right:-1rem; transform:translate(0,8px); }
+  .mega-wrap:last-child:hover .mega-panel, .mega-wrap:last-child:focus-within .mega-panel{ transform:translate(0,0); }
+  .mega-panel-inner{ background:#FFFFFF; border:1px solid #E7E3DC; border-radius:1rem; padding:.5rem;
+    box-shadow:0 30px 60px -28px rgba(179,35,48,.35), 0 18px 36px -22px rgba(21,21,26,.28); }
+  .mega-cols{ display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:column; grid-template-rows:repeat(4,auto); column-gap:.25rem; }
+  .mega-item{ display:block; padding:.65rem .9rem; border-radius:.6rem; font-size:.84rem; font-weight:600; color:#15151A; white-space:normal; line-height:1.35;
+    transition:background-color .2s ease, color .2s ease; }
+  .mega-item:hover, .mega-item[aria-current]{ background:#F6F3EE; color:var(--blood); }
+  .mega-item:focus-visible{ outline:none; background:#F6F3EE; color:var(--blood); box-shadow:inset 0 0 0 2px rgba(230,57,70,.55); }
+  .mega-item:active{ opacity:.7; }
+  .mob-accordion summary{ list-style:none; cursor:pointer; border-radius:.4rem; }
+  .mob-accordion summary::-webkit-details-marker{ display:none; }
+  .mob-accordion summary svg{ transition:transform .3s ease; }
+  .mob-accordion[open] summary svg{ transform:rotate(180deg); }
+  .mob-accordion summary:hover{ color:var(--blood); }
+  .mob-accordion summary:active{ opacity:.7; }
+  .mob-accordion summary:focus-visible, .mob-link:focus-visible{ outline:none; box-shadow:0 0 0 2px rgba(230,57,70,.6); }
+  .mob-link{ border-radius:.3rem; }
+  .mob-link:hover{ color:#15151A; }
+  .mob-link:active{ opacity:.7; }
+</style>
+</head>
+<body class="antialiased">
+<!-- Page générée par « node scripts/build-pages.mjs » : modifier scripts/site/, pas ce fichier. -->
+
+<header id="nav" class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-xl border-b border-line">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-20" aria-label="Navigation principale">
+    <a href="index.html" class="logo-link flex items-center gap-3" aria-label="FC MNVDB — accueil">
+      <svg viewBox="0 0 44 48" class="w-11 h-11" aria-hidden="true"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="2"/><text x="22" y="30" text-anchor="middle" font-family="Anton" font-size="17" fill="#F3EFE7">M</text></svg>
+      <span class="leading-none">
+        <span class="block display text-xl tracking-wide text-bone">MNVDB</span>
+        <span class="block text-[9px] eyebrow text-ash mt-1 whitespace-nowrap">Football Club</span>
+      </span>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-semibold text-bone/85 whitespace-nowrap">
+      <div class="mega-wrap">
+        <a href="competition.html" class="nav-link mega-trigger">Compétition<svg class="chev w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="mega-panel wide"><div class="mega-panel-inner mega-cols">
+          <a href="competition.html#equipes" class="mega-item">Nos équipes</a>
+          <a href="essais.html" class="mega-item">Essais &amp; détection</a>
+          <a href="garcons.html" class="mega-item">Football masculin</a>
+          <a href="feminines.html" class="mega-item">Football féminin</a>
+          <a href="encadrement.html" class="mega-item">Encadrement &amp; direction</a>
+          <a href="engagement.html" class="mega-item">Engagement &amp; cotisations</a>
+          <a href="developpement.html" class="mega-item">Développement du joueur</a>
+          <a href="gardiens.html" class="mega-item">Gardiens de but</a>
+          <a href="parcours.html" class="mega-item">Parcours &amp; orientation</a>
+        </div></div>
+      </div>
+      <div class="mega-wrap">
+        <a href="loisir.html" class="nav-link mega-trigger">Loisir<svg class="chev w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="mega-panel"><div class="mega-panel-inner">
+          <a href="loisir.html#ados" class="mega-item">Foot ados</a>
+          <a href="loisir.html#automne" class="mega-item">Phase d'automne</a>
+          <a href="loisir.html#printemps" class="mega-item">Phase de printemps</a>
+        </div></div>
+      </div>
+      <div class="mega-wrap">
+        <a href="stages.html" class="nav-link mega-trigger">Stages<span class="hidden xl:inline"> &amp; entraînement</span><svg class="chev w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="mega-panel"><div class="mega-panel-inner">
+          <a href="stages.html#perfectionnement" class="mega-item">Perfectionnement</a>
+          <a href="stages.html#ete" class="mega-item">Stages d'été</a>
+          <a href="stages.html#vacances" class="mega-item">Stages des vacances scolaires</a>
+        </div></div>
+      </div>
+      <div class="mega-wrap">
+        <a href="actus.html" class="nav-link mega-trigger">Actus<span class="hidden xl:inline"> &amp; événements</span><svg class="chev w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="mega-panel"><div class="mega-panel-inner">
+          <a href="actus.html#actu" class="mega-item">Actualités</a>
+          <a href="index.html#agenda" class="mega-item">Calendrier &amp; résultats</a>
+          <a href="actus.html#videos" class="mega-item">Vidéos du club</a>
+          <a href="actus.html#reseaux" class="mega-item">Réseaux sociaux</a>
+          <a href="mailto:fc.mnvdb@free.fr?subject=Photos%20et%20infos%20%C3%A0%20partager" class="mega-item">Envoyer photos &amp; infos</a>
+        </div></div>
+      </div>
+      <div class="mega-wrap">
+        <a href="club.html" class="nav-link mega-trigger" aria-current="true">Le Club<svg class="chev w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="mega-panel"><div class="mega-panel-inner">
+          <a href="club.html#bureau" class="mega-item">Bureau &amp; comité directeur</a>
+          <a href="encadrement.html" class="mega-item">Encadrement &amp; direction</a>
+          <a href="club.html#installations" class="mega-item">Terrains &amp; installations</a>
+          <a href="club.html#partenariat" class="mega-item">Devenir partenaire</a>
+          <a href="club.html#partenaires" class="mega-item">Nos partenaires</a>
+          <a href="club.html#don" class="mega-item">Faire un don</a>
+          <a href="club.html#aide" class="mega-item">Aide &amp; contact</a>
+          <a href="boutique.html" class="mega-item">Boutique du club</a>
+          <a href="clubs.html" class="mega-item" aria-current="page">Pour les clubs — l'offre</a>
+        </div></div>
+      </div>
+      <div class="mega-wrap">
+        <a href="espace.html" class="nav-link mega-trigger text-blood"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" stroke-linecap="round" stroke-linejoin="round"/></svg>Espace Club<svg class="chev w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="mega-panel"><div class="mega-panel-inner">
+          <a href="espace.html#joueur" class="mega-item">Espace joueur — ma carte</a>
+          <a href="espace.html" class="mega-item">Coachs, parents &amp; dirigeants</a>
+          <a href="inscription.html" class="mega-item">Inscription en ligne</a>
+          <a href="joueurs.html" class="mega-item">Effectif &amp; joueurs</a>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="espace.html" class="hidden sm:inline-flex lg:hidden nav-link items-center gap-1.5 text-sm font-semibold text-blood whitespace-nowrap"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" stroke-linecap="round" stroke-linejoin="round"/></svg>Espace Club</a>
+      <button id="burger" type="button" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false" class="burger lg:hidden w-11 h-11 grid place-items-center rounded-full ring-1 ring-line text-bone">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobileMenu" class="lg:hidden hidden border-t border-line bg-white shadow-[0_34px_60px_-34px_rgba(179,35,48,.4),0_18px_30px_-22px_rgba(21,21,26,.3)]">
+    <div class="px-6 py-6 flex flex-col gap-1 text-lg font-semibold max-h-[70vh] overflow-y-auto">
+      <details class="mob-accordion py-2 border-b border-line">
+        <summary class="flex items-center justify-between">Compétition<svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="flex flex-col gap-3 text-base font-medium text-ash pt-3 pb-1 pl-2">
+          <a href="competition.html" class="mobile-close mob-link text-bone font-bold">Vue d'ensemble →</a>
+          <a href="competition.html#equipes" class="mobile-close mob-link">Nos équipes</a>
+          <a href="essais.html" class="mobile-close mob-link">Essais &amp; détection</a>
+          <a href="garcons.html" class="mobile-close mob-link">Football masculin</a>
+          <a href="feminines.html" class="mobile-close mob-link">Football féminin</a>
+          <a href="encadrement.html" class="mobile-close mob-link">Encadrement &amp; direction</a>
+          <a href="engagement.html" class="mobile-close mob-link">Engagement &amp; cotisations</a>
+          <a href="developpement.html" class="mobile-close mob-link">Développement du joueur</a>
+          <a href="gardiens.html" class="mobile-close mob-link">Gardiens de but</a>
+          <a href="parcours.html" class="mobile-close mob-link">Parcours &amp; orientation</a>
+        </div>
+      </details>
+      <details class="mob-accordion py-2 border-b border-line">
+        <summary class="flex items-center justify-between">Loisir<svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="flex flex-col gap-3 text-base font-medium text-ash pt-3 pb-1 pl-2">
+          <a href="loisir.html" class="mobile-close mob-link text-bone font-bold">Vue d'ensemble →</a>
+          <a href="loisir.html#ados" class="mobile-close mob-link">Foot ados</a>
+          <a href="loisir.html#automne" class="mobile-close mob-link">Phase d'automne</a>
+          <a href="loisir.html#printemps" class="mobile-close mob-link">Phase de printemps</a>
+        </div>
+      </details>
+      <details class="mob-accordion py-2 border-b border-line">
+        <summary class="flex items-center justify-between">Stages &amp; entraînement<svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="flex flex-col gap-3 text-base font-medium text-ash pt-3 pb-1 pl-2">
+          <a href="stages.html" class="mobile-close mob-link text-bone font-bold">Vue d'ensemble →</a>
+          <a href="stages.html#perfectionnement" class="mobile-close mob-link">Perfectionnement</a>
+          <a href="stages.html#ete" class="mobile-close mob-link">Stages d'été</a>
+          <a href="stages.html#vacances" class="mobile-close mob-link">Stages des vacances scolaires</a>
+        </div>
+      </details>
+      <details class="mob-accordion py-2 border-b border-line">
+        <summary class="flex items-center justify-between">Actus &amp; événements<svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="flex flex-col gap-3 text-base font-medium text-ash pt-3 pb-1 pl-2">
+          <a href="actus.html" class="mobile-close mob-link text-bone font-bold">Vue d'ensemble →</a>
+          <a href="actus.html#actu" class="mobile-close mob-link">Actualités</a>
+          <a href="index.html#agenda" class="mobile-close mob-link">Calendrier &amp; résultats</a>
+          <a href="actus.html#videos" class="mobile-close mob-link">Vidéos du club</a>
+          <a href="actus.html#reseaux" class="mobile-close mob-link">Réseaux sociaux</a>
+          <a href="mailto:fc.mnvdb@free.fr?subject=Photos%20et%20infos%20%C3%A0%20partager" class="mobile-close mob-link">Envoyer photos &amp; infos</a>
+        </div>
+      </details>
+      <details class="mob-accordion py-2 border-b border-line" open>
+        <summary class="flex items-center justify-between">Le Club<svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="flex flex-col gap-3 text-base font-medium text-ash pt-3 pb-1 pl-2">
+          <a href="club.html" class="mobile-close mob-link text-bone font-bold">Vue d'ensemble →</a>
+          <a href="club.html#bureau" class="mobile-close mob-link">Bureau &amp; comité directeur</a>
+          <a href="encadrement.html" class="mobile-close mob-link">Encadrement &amp; direction</a>
+          <a href="club.html#installations" class="mobile-close mob-link">Terrains &amp; installations</a>
+          <a href="club.html#partenariat" class="mobile-close mob-link">Devenir partenaire</a>
+          <a href="club.html#partenaires" class="mobile-close mob-link">Nos partenaires</a>
+          <a href="club.html#don" class="mobile-close mob-link">Faire un don</a>
+          <a href="club.html#aide" class="mobile-close mob-link">Aide &amp; contact</a>
+          <a href="boutique.html" class="mobile-close mob-link">Boutique du club</a>
+          <a href="clubs.html" class="mobile-close mob-link">Pour les clubs — l'offre</a>
+        </div>
+      </details>
+      <details class="mob-accordion py-2 border-b border-line">
+        <summary class="flex items-center justify-between text-blood">Espace Club<svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="flex flex-col gap-3 text-base font-medium text-ash pt-3 pb-1 pl-2">
+          <a href="espace.html#joueur" class="mobile-close mob-link">Espace joueur — ma carte</a>
+          <a href="espace.html" class="mobile-close mob-link">Coachs, parents &amp; dirigeants</a>
+          <a href="inscription.html" class="mobile-close mob-link">Inscription en ligne</a>
+          <a href="joueurs.html" class="mobile-close mob-link">Effectif &amp; joueurs</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= BANNIÈRE ================= -->
+<section class="banner grain relative pt-32 sm:pt-40 pb-16 sm:pb-24 overflow-hidden">
+  <p class="banner-word display absolute -bottom-[7vw] -right-2 text-[22vw] leading-none select-none pointer-events-none" aria-hidden="true">Clubs</p>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[1.05fr_.95fr] gap-12 lg:gap-16 items-center">
+    <div>
+      <nav class="rise chip text-ash mb-6 flex flex-wrap items-center gap-2" aria-label="Fil d'Ariane">
+        <a href="index.html" class="nav-link">Accueil</a><span aria-hidden="true">/</span>
+        <span class="text-bone">Pour les clubs</span>
+      </nav>
+      <p class="rise eyebrow text-blood text-xs mb-5" style="--d:.08s"><span class="inline-block w-8 h-px bg-blood align-middle mr-3"></span>Site + Espace Club, pour les clubs amateurs</p>
+      <h1 class="rise display tighthead text-bone text-[11.5vw] sm:text-6xl lg:text-[4.3rem] xl:text-[5.2rem]" style="--d:.16s">Votre club mérite mieux<br><span class="text-blood">qu'un groupe WhatsApp.</span></h1>
+      <p class="rise mt-7 max-w-lg text-ash text-base sm:text-lg" style="--d:.28s">Un site public qui donne envie de s'inscrire, et un espace privé où joueurs, parents, éducateurs et dirigeants retrouvent tout : carte du joueur, convocations, planning, messagerie, inscriptions. Zéro papier, zéro information perdue.</p>
+      <div class="rise mt-8 flex flex-wrap items-center gap-4" style="--d:.4s">
+        <a href="espace.html?demo=joueur" class="btn btn-primary px-7 py-4 rounded-full text-sm">Essayer la démo joueur<svg class="go w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="mailto:fc.mnvdb@free.fr?subject=Pr%C3%A9sentation%20de%20la%20plateforme%20pour%20mon%20club" class="btn btn-ghost px-7 py-4 rounded-full text-sm">Demander une présentation<svg class="go w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+
+    <div class="rise relative pr-3 pb-3 sm:pr-5 sm:pb-5" style="--d:.3s">
+      <div class="absolute right-0 bottom-0 left-3 top-3 sm:left-5 sm:top-5 banner-frame bg-blood" aria-hidden="true"></div>
+      <div class="relative banner-frame aspect-[4/3] bg-gradient-to-br from-[#2A0E12] via-rust to-[#15151A] shadow-[0_40px_70px_-40px_rgba(179,35,48,.7),0_18px_30px_-20px_rgba(21,21,26,.5)]">
+        <div class="crest-fallback"><svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.4" aria-hidden="true"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg></div>
+        <img fetchpriority="high" decoding="async" src="brand_assets/huddle.jpg" alt="Regroupement d'une équipe autour de son éducateur" class="absolute inset-0 w-full h-full object-cover img-treat " onerror="this.style.opacity=0" />
+        <div class="img-red"></div><div class="img-mask"></div>
+        <div class="absolute bottom-5 left-6 right-6 flex items-end justify-between gap-4 text-white">
+          <p class="display text-2xl sm:text-3xl">Démo en ligne</p>
+          <p class="chip text-white/80 text-right">Aucune installation<br>Vos couleurs en 1 minute</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOMMAIRE ================= -->
+<div class="sticky top-20 z-30 bg-ink/90 backdrop-blur-xl border-b border-line">
+  <nav class="toc max-w-7xl mx-auto px-5 sm:px-8 flex items-center gap-2 overflow-x-auto py-3" aria-label="Sommaire de la page">
+    <a href="#pourqui">Pour qui</a>
+    <a href="#fonctions">Ce que ça fait</a>
+    <a href="#demo">Démo</a>
+    <a href="#formules">Formules</a>
+    <a href="#questions">Questions</a>
+  </nav>
+</div>
+
+<section id="pourqui" class="relative py-20 sm:py-28 overflow-hidden">
+  
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">01 — Pour qui</p>
+        <h2 class="display tighthead text-4xl sm:text-6xl text-bone">Un espace<br>pour chacun.</h2>
+      </div>
+      <p class="reveal max-w-md text-ash text-sm sm:text-base" data-rv style="transition-delay:.1s">La même plateforme, vue différemment selon qui se connecte. Chacun ne voit que ce qui le concerne.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      <article class="lead-card reveal" data-rv>
+        <div class="portrait relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-rust to-[#2A0E12]">
+        <div class="crest-fallback"><svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.4" aria-hidden="true"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg></div>
+        <img loading="lazy" decoding="async" src="brand_assets/clubhouse.jpg" alt="Club-house d'un club de football amateur" class="absolute inset-0 w-full h-full object-cover img-treat " onerror="this.style.opacity=0" />
+        <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 chip bg-white text-bone px-3 py-1.5 rounded-full">Dirigeants</span>
+        </div>
+        <div class="p-6 sm:p-7 flex flex-col grow">
+          <p class="eyebrow text-[10px] text-blood mb-2">Président · secrétaire · trésorier</p>
+          <h3 class="display text-3xl text-bone mb-3">Le bureau</h3>
+          <p class="text-sm text-ash mb-5">Inscriptions et paiements en ligne, licenciés à jour, messages reçus du site, chiffres du club en temps réel.</p>
+          
+          <p class="mt-auto"><a href="espace.html?demo=admin" class="text-link text-sm">Voir la démo admin<svg class="go w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
+      </article>
+      <article class="lead-card reveal" data-rv style="transition-delay:0.08s">
+        <div class="portrait relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-rust to-[#2A0E12]">
+        <div class="crest-fallback"><svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.4" aria-hidden="true"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg></div>
+        <img loading="lazy" decoding="async" src="brand_assets/huddle.jpg" alt="Regroupement d'une équipe autour de son éducateur" class="absolute inset-0 w-full h-full object-cover img-treat " onerror="this.style.opacity=0" />
+        <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 chip bg-white text-bone px-3 py-1.5 rounded-full">Éducateurs</span>
+        </div>
+        <div class="p-6 sm:p-7 flex flex-col grow">
+          <p class="eyebrow text-[10px] text-blood mb-2">Coachs · adjoints</p>
+          <h3 class="display text-3xl text-bone mb-3">Le staff</h3>
+          <p class="text-sm text-ash mb-5">Effectif en cartes ou en liste, notes de match, convocations en un clic, planning, vidéos et carnet de chaque joueur.</p>
+          
+          <p class="mt-auto"><a href="espace.html?demo=coach" class="text-link text-sm">Voir la démo coach<svg class="go w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
+      </article>
+      <article class="lead-card reveal" data-rv style="transition-delay:0.16s">
+        <div class="portrait relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-rust to-[#2A0E12]">
+        <div class="crest-fallback"><svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.4" aria-hidden="true"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg></div>
+        <img loading="lazy" decoding="async" src="brand_assets/parents.jpg" alt="Familles au bord d'un terrain pendant un match" class="absolute inset-0 w-full h-full object-cover img-treat " onerror="this.style.opacity=0" />
+        <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 chip bg-white text-bone px-3 py-1.5 rounded-full">Familles</span>
+        </div>
+        <div class="p-6 sm:p-7 flex flex-col grow">
+          <p class="eyebrow text-[10px] text-blood mb-2">Parents</p>
+          <h3 class="display text-3xl text-bone mb-3">Les parents</h3>
+          <p class="text-sm text-ash mb-5">Convocations à confirmer, rappels automatiques, absences et certificats, validation de ce que l'enfant partage.</p>
+          
+          <p class="mt-auto"><a href="espace.html?demo=parent" class="text-link text-sm">Voir la démo parent<svg class="go w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
+      </article>
+      <article class="lead-card reveal" data-rv style="transition-delay:0.24s">
+        <div class="portrait relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-rust to-[#2A0E12]">
+        <div class="crest-fallback"><svg viewBox="0 0 44 48" fill="none" stroke="white" stroke-width="1.4" aria-hidden="true"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z"/></svg></div>
+        <img loading="lazy" decoding="async" src="brand_assets/jeunes.jpg" alt="Jeune joueuse courant vers le ballon pendant un match" class="absolute inset-0 w-full h-full object-cover img-treat " onerror="this.style.opacity=0" />
+        <div class="img-red"></div><div class="img-mask"></div>
+          <span class="absolute top-4 left-4 chip bg-white text-bone px-3 py-1.5 rounded-full">Licenciés</span>
+        </div>
+        <div class="p-6 sm:p-7 flex flex-col grow">
+          <p class="eyebrow text-[10px] text-blood mb-2">Joueurs · joueuses</p>
+          <h3 class="display text-3xl text-bone mb-3">Les joueurs</h3>
+          <p class="text-sm text-ash mb-5">Une carte Or, Argent ou Bronze qui évolue avec la saison : niveau, trophées, forme, classements, vidéos — et une carte à partager.</p>
+          
+          <p class="mt-auto"><a href="espace.html?demo=joueur" class="text-link text-sm">Voir la démo joueur<svg class="go w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="fonctions" class="relative py-20 sm:py-28 bg-coal border-y border-line overflow-hidden">
+  <div class="glow w-[26rem] h-[26rem] bg-gold/15 -left-40 top-24"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">02 — Ce que ça fait</p>
+        <h2 class="display tighthead text-4xl sm:text-6xl text-bone">Tout le club,<br>au même endroit.</h2>
+      </div>
+      
+    </div><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="std reveal" data-rv>
+          <div class="flex items-start justify-between gap-3"><span class="display text-5xl text-blood/25">01</span><span class="chip bg-coal text-bone px-3 py-1.5 rounded-full ring-1 ring-line">Site</span></div>
+          <h3 class="font-extrabold text-bone text-lg mt-3 mb-2 leading-snug">Site public prêt à l'emploi</h3>
+          <p class="text-sm text-ash">Accueil, compétition, loisir, stages, actus, boutique, calendrier : des pages déjà écrites, à vos couleurs, que vous complétez.</p>
+        </div>
+        <div class="std reveal" data-rv style="transition-delay:0.08s">
+          <div class="flex items-start justify-between gap-3"><span class="display text-5xl text-blood/25">02</span><span class="chip bg-coal text-bone px-3 py-1.5 rounded-full ring-1 ring-line">Joueurs</span></div>
+          <h3 class="font-extrabold text-bone text-lg mt-3 mb-2 leading-snug">Carte joueur façon jeu vidéo</h3>
+          <p class="text-sm text-ash">Qualités, note générale, niveau, trophées, forme des 5 derniers matchs, classements de l'équipe.</p>
+        </div>
+        <div class="std reveal" data-rv style="transition-delay:0.16s">
+          <div class="flex items-start justify-between gap-3"><span class="display text-5xl text-blood/25">03</span><span class="chip bg-coal text-bone px-3 py-1.5 rounded-full ring-1 ring-line">Staff</span></div>
+          <h3 class="font-extrabold text-bone text-lg mt-3 mb-2 leading-snug">Convocations & planning</h3>
+          <p class="text-sm text-ash">Le coach convoque, le joueur ou le parent confirme, un rappel part deux jours avant.</p>
+        </div>
+        <div class="std reveal" data-rv style="transition-delay:0.24s">
+          <div class="flex items-start justify-between gap-3"><span class="display text-5xl text-blood/25">04</span><span class="chip bg-coal text-bone px-3 py-1.5 rounded-full ring-1 ring-line">Bureau</span></div>
+          <h3 class="font-extrabold text-bone text-lg mt-3 mb-2 leading-snug">Inscriptions en ligne</h3>
+          <p class="text-sm text-ash">Dossier en 4 étapes et paiement en ligne, avec reçu. Fini les chèques et les photocopies.</p>
+        </div>
+        <div class="std reveal" data-rv style="transition-delay:0.32s">
+          <div class="flex items-start justify-between gap-3"><span class="display text-5xl text-blood/25">05</span><span class="chip bg-coal text-bone px-3 py-1.5 rounded-full ring-1 ring-line">Tous</span></div>
+          <h3 class="font-extrabold text-bone text-lg mt-3 mb-2 leading-snug">Messagerie & boîte du site</h3>
+          <p class="text-sm text-ash">Les visiteurs écrivent au club depuis le site, photos et vidéos comprises ; le staff répond depuis l'Espace Club.</p>
+        </div>
+        <div class="std reveal" data-rv style="transition-delay:0.40s">
+          <div class="flex items-start justify-between gap-3"><span class="display text-5xl text-blood/25">06</span><span class="chip bg-coal text-bone px-3 py-1.5 rounded-full ring-1 ring-line">Familles</span></div>
+          <h3 class="font-extrabold text-bone text-lg mt-3 mb-2 leading-snug">Partage encadré</h3>
+          <p class="text-sm text-ash">Réseaux sociaux et profil public du joueur uniquement après validation d'un parent et du coach.</p>
+        </div>
+        <div class="std reveal" data-rv style="transition-delay:0.48s">
+          <div class="flex items-start justify-between gap-3"><span class="display text-5xl text-blood/25">07</span><span class="chip bg-coal text-bone px-3 py-1.5 rounded-full ring-1 ring-line">Suivi</span></div>
+          <h3 class="font-extrabold text-bone text-lg mt-3 mb-2 leading-snug">Santé & carnet</h3>
+          <p class="text-sm text-ash">Absences, blessures et certificats déclarés par les parents ; objectifs de saison et bilans tenus par le coach.</p>
+        </div>
+        <div class="std reveal" data-rv style="transition-delay:0.56s">
+          <div class="flex items-start justify-between gap-3"><span class="display text-5xl text-blood/25">08</span><span class="chip bg-coal text-bone px-3 py-1.5 rounded-full ring-1 ring-line">Technique</span></div>
+          <h3 class="font-extrabold text-bone text-lg mt-3 mb-2 leading-snug">Vos couleurs en 1 minute</h3>
+          <p class="text-sm text-ash">Un seul fichier (nom, villes, couleurs, logo) et tout le site se met à vos couleurs.</p>
+        </div>
+      </div>
+  </div>
+</section>
+
+<section id="demo" class="relative py-20 sm:py-28 overflow-hidden">
+  
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">03 — Démo en un clic</p>
+        <h2 class="display tighthead text-4xl sm:text-6xl text-bone">Essayez,<br>sans rien installer.</h2>
+      </div>
+      <p class="reveal max-w-md text-ash text-sm sm:text-base" data-rv style="transition-delay:.1s">Trois accès de démonstration, avec des données fictives. Rien à créer, rien à saisir.</p>
+    </div>    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <a href="espace.html?demo=joueur" class="linkcard reveal" data-rv>
+        <span class="flex items-center justify-between gap-3"><span class="font-extrabold text-bone text-lg leading-snug">Démo joueur</span><svg class="go w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="text-sm text-ash">La carte, les trophées, les classements, le partage de profil.</span>
+      </a>
+      <a href="espace.html?demo=coach" class="linkcard reveal" data-rv style="transition-delay:0.08s">
+        <span class="flex items-center justify-between gap-3"><span class="font-extrabold text-bone text-lg leading-snug">Démo coach</span><svg class="go w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="text-sm text-ash">L'effectif en cartes ou en liste, la fiche joueur et les réglages.</span>
+      </a>
+      <a href="espace.html?demo=parent" class="linkcard reveal" data-rv style="transition-delay:0.16s">
+        <span class="flex items-center justify-between gap-3"><span class="font-extrabold text-bone text-lg leading-snug">Démo parent</span><svg class="go w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="text-sm text-ash">La convocation à confirmer, la santé, les validations.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="formules" class="relative py-20 sm:py-28 bg-coal border-y border-line overflow-hidden">
+  
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">04 — Formules</p>
+        <h2 class="display tighthead text-4xl sm:text-6xl text-bone">Simple,<br>sans surprise.</h2>
+      </div>
+      <p class="reveal max-w-md text-ash text-sm sm:text-base" data-rv style="transition-delay:.1s">Les tarifs dépendent de la taille du club et de l'accompagnement souhaité : parlons-en.</p>
+    </div><div class="grid md:grid-cols-3 gap-4 sm:gap-5">
+        <div class="std reveal" data-rv>
+          <div class="flex items-start justify-between gap-3"><span class="display text-5xl text-blood/25">01</span><span class="chip bg-coal text-bone px-3 py-1.5 rounded-full ring-1 ring-line">Sur devis</span></div>
+          <h3 class="font-extrabold text-bone text-lg mt-3 mb-2 leading-snug">Site vitrine</h3>
+          <p class="text-sm text-ash">Le site public à vos couleurs, hébergé, avec le calendrier et les actus. Vous gardez la main sur les contenus.</p>
+        </div>
+        <div class="std reveal" data-rv style="transition-delay:0.08s">
+          <div class="flex items-start justify-between gap-3"><span class="display text-5xl text-blood/25">02</span><span class="chip bg-coal text-bone px-3 py-1.5 rounded-full ring-1 ring-line">Sur devis</span></div>
+          <h3 class="font-extrabold text-bone text-lg mt-3 mb-2 leading-snug">Site + Espace Club</h3>
+          <p class="text-sm text-ash">Le site et la plateforme complète : joueurs, parents, staff, inscriptions et paiements en ligne.</p>
+        </div>
+        <div class="std reveal" data-rv style="transition-delay:0.16s">
+          <div class="flex items-start justify-between gap-3"><span class="display text-5xl text-blood/25">03</span><span class="chip bg-coal text-bone px-3 py-1.5 rounded-full ring-1 ring-line">Option</span></div>
+          <h3 class="font-extrabold text-bone text-lg mt-3 mb-2 leading-snug">Accompagnement</h3>
+          <p class="text-sm text-ash">Mise en place avec votre bureau, import des licenciés, formation des éducateurs, assistance pendant la saison.</p>
+        </div>
+      </div>
+    <p class="reveal text-sm text-ash mt-8 max-w-2xl" data-rv>Le club reste propriétaire de ses données. <a href="mailto:fc.mnvdb@free.fr?subject=Pr%C3%A9sentation%20de%20la%20plateforme%20pour%20mon%20club" class="text-link text-sm">Demander un devis<svg class="go w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+</section>
+
+<section id="questions" class="relative py-20 sm:py-28 overflow-hidden">
+  
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
+      <div class="reveal" data-rv>
+        <p class="eyebrow text-blood text-xs mb-4">05 — Questions</p>
+        <h2 class="display tighthead text-4xl sm:text-6xl text-bone">Ce que les clubs<br>nous demandent.</h2>
+      </div>
+      
+    </div><div class="faq reveal" data-rv>
+        <details>
+          <summary>Et nos données ?<svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></summary>
+          <p class="answer">Elles appartiennent au club. Export complet à tout moment, suppression sur demande. Les mineurs ne partagent rien sans l'accord d'un parent et d'un éducateur.</p>
+        </details>
+        <details>
+          <summary>Faut-il un informaticien dans le club ?<svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></summary>
+          <p class="answer">Non. Le bureau et les éducateurs utilisent l'Espace Club depuis un téléphone. La mise en place est accompagnée.</p>
+        </details>
+        <details>
+          <summary>Peut-on garder notre site actuel ?<svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></summary>
+          <p class="answer">Oui : l'Espace Club peut vivre seul, relié par un simple lien depuis votre site.</p>
+        </details>
+        <details>
+          <summary>Comment démarre-t-on la saison ?<svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></summary>
+          <p class="answer">Import des licenciés depuis un fichier (Footclubs, tableur), création des catégories, puis chaque famille reçoit son accès.</p>
+        </details>
+        <details>
+          <summary>Et si on arrête ?<svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></summary>
+          <p class="answer">Vous récupérez vos données et vos contenus. Aucun engagement au-delà de la saison.</p>
+        </details>
+      </div>
+  </div>
+</section>
+
+<!-- ================= APPEL À L'ACTION ================= -->
+<section id="contact" class="relative py-20 sm:py-28">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="cta grain reveal on-dark relative rounded-3xl overflow-hidden px-7 py-12 sm:px-14 sm:py-16 text-white shadow-[0_50px_90px_-50px_rgba(179,35,48,.9),0_22px_40px_-26px_rgba(21,21,26,.45)]" data-rv>
+      <div class="relative grid lg:grid-cols-[1.2fr_.8fr] gap-10 items-end">
+        <div>
+          <p class="eyebrow text-xs text-white/80 mb-4">On en parle ?</p>
+          <h2 class="display tighthead text-4xl sm:text-6xl mb-5">Une présentation<br>de 30 minutes.</h2>
+          <p class="text-white/85 text-sm sm:text-base max-w-lg">Montrez-nous comment votre club fonctionne aujourd'hui ; on vous montre ce que ça donne à vos couleurs.</p>
+          
+        </div>
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-3">
+          <a href="mailto:fc.mnvdb@free.fr?subject=Pr%C3%A9sentation%20de%20la%20plateforme%20pour%20mon%20club" class="btn btn-white px-6 py-4 rounded-full text-sm">Demander une présentation</a>
+          <a href="espace.html?demo=joueur" class="btn btn-outline-white px-6 py-4 rounded-full text-sm">Essayer la démo joueur</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact" class="relative pt-20 pb-10 bg-coal border-t border-line overflow-hidden">
+  <div class="glow w-[24rem] h-[24rem] bg-rust/20 right-0 top-0"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-[.8fr_1.2fr] gap-12 lg:gap-16 pb-14 border-b border-line">
+      <div>
+        <a href="index.html" class="logo-link inline-flex items-center gap-3 mb-7" aria-label="FC MNVDB — accueil">
+          <svg viewBox="0 0 44 48" class="w-12 h-12" aria-hidden="true"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.5 43.5 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="2"/><text x="22" y="30" text-anchor="middle" font-family="Anton" font-size="17" fill="#F3EFE7">M</text></svg>
+          <span><span class="block display text-2xl text-bone">FC MNVDB</span><span class="block text-[10px] eyebrow text-ash mt-1">Marcoussis · Nozay · Ville-du-Bois</span></span>
+        </a>
+        <ul class="space-y-3 text-sm text-ash max-w-sm">
+          <li><span class="block text-bone font-semibold">Stade municipal</span><a href="https://maps.google.com/?q=78+Route+de+Nozay+91620+La+Ville-du-Bois" target="_blank" rel="noopener" class="foot-link">78 Route de Nozay, 91620 La Ville-du-Bois</a></li>
+          <li><span class="block text-bone font-semibold">Email</span><a href="mailto:fc.mnvdb@free.fr" class="foot-link">fc.mnvdb@free.fr</a></li>
+          <li><span class="block text-bone font-semibold">Secrétariat</span>Lun–Ven 10h–17h · Sam 10h–12h</li>
+        </ul>
+        <div class="flex flex-wrap gap-3 mt-7">
+          <a href="inscription.html" class="btn btn-primary px-5 py-3 rounded-full text-sm">S'inscrire<svg class="go w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="espace.html" class="btn btn-ghost px-5 py-3 rounded-full text-sm">Espace Club</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <p class="eyebrow text-[10px] text-ash mb-5">Compétition</p>
+          <ul class="space-y-3 text-sm font-semibold text-bone/85">
+            <li><a href="competition.html#equipes" class="foot-link">Nos équipes</a></li>
+            <li><a href="essais.html" class="foot-link">Essais &amp; détection</a></li>
+            <li><a href="garcons.html" class="foot-link">Football masculin</a></li>
+            <li><a href="feminines.html" class="foot-link">Football féminin</a></li>
+            <li><a href="encadrement.html" class="foot-link">Encadrement &amp; direction</a></li>
+            <li><a href="engagement.html" class="foot-link">Engagement &amp; cotisations</a></li>
+            <li><a href="developpement.html" class="foot-link">Développement du joueur</a></li>
+            <li><a href="gardiens.html" class="foot-link">Gardiens de but</a></li>
+            <li><a href="parcours.html" class="foot-link">Parcours &amp; orientation</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow text-[10px] text-ash mb-5">Loisir &amp; stages</p>
+          <ul class="space-y-3 text-sm font-semibold text-bone/85">
+            <li><a href="loisir.html#ados" class="foot-link">Foot ados</a></li>
+            <li><a href="loisir.html#automne" class="foot-link">Phase d'automne</a></li>
+            <li><a href="loisir.html#printemps" class="foot-link">Phase de printemps</a></li>
+            <li><a href="stages.html#perfectionnement" class="foot-link">Perfectionnement</a></li>
+            <li><a href="stages.html#ete" class="foot-link">Stages d'été</a></li>
+            <li><a href="stages.html#vacances" class="foot-link">Stages des vacances scolaires</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow text-[10px] text-ash mb-5">Espace Club &amp; actus</p>
+          <ul class="space-y-3 text-sm font-semibold text-bone/85">
+            <li><a href="espace.html#joueur" class="foot-link">Espace joueur — ma carte</a></li>
+            <li><a href="espace.html" class="foot-link">Coachs, parents &amp; dirigeants</a></li>
+            <li><a href="inscription.html" class="foot-link">Inscription en ligne</a></li>
+            <li><a href="joueurs.html" class="foot-link">Effectif &amp; joueurs</a></li>
+            <li><a href="actus.html#actu" class="foot-link">Actualités</a></li>
+            <li><a href="index.html#agenda" class="foot-link">Calendrier &amp; résultats</a></li>
+            <li><a href="actus.html#videos" class="foot-link">Vidéos du club</a></li>
+            <li><a href="actus.html#reseaux" class="foot-link">Réseaux sociaux</a></li>
+            <li><a href="mailto:fc.mnvdb@free.fr?subject=Photos%20et%20infos%20%C3%A0%20partager" class="foot-link">Envoyer photos &amp; infos</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow text-[10px] text-ash mb-5">Le Club</p>
+          <ul class="space-y-3 text-sm font-semibold text-bone/85">
+            <li><a href="club.html#bureau" class="foot-link">Bureau &amp; comité directeur</a></li>
+            <li><a href="encadrement.html" class="foot-link">Encadrement &amp; direction</a></li>
+            <li><a href="club.html#installations" class="foot-link">Terrains &amp; installations</a></li>
+            <li><a href="club.html#partenariat" class="foot-link">Devenir partenaire</a></li>
+            <li><a href="club.html#partenaires" class="foot-link">Nos partenaires</a></li>
+            <li><a href="club.html#don" class="foot-link">Faire un don</a></li>
+            <li><a href="club.html#aide" class="foot-link">Aide &amp; contact</a></li>
+            <li><a href="boutique.html" class="foot-link">Boutique du club</a></li>
+            <li><a href="clubs.html" class="foot-link">Pour les clubs — l'offre</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ash text-center sm:text-left">
+      <p>© <span id="year"></span> FC MNVDB — Football Club Marcoussis · Nozay · La Ville-du-Bois. Affilié FFF · District de l'Essonne.</p>
+      <p>Visuels d'illustration libres de droits (Wikimedia Commons). <a href="clubs.html" class="foot-link font-semibold text-bone">Vous dirigez un club ? Découvrir l'offre →</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Menu mobile */
+(function(){
+  const burger = document.getElementById('burger'), menu = document.getElementById('mobileMenu');
+  const set = open => { menu.classList.toggle('hidden', !open); burger.setAttribute('aria-expanded', open); };
+  burger.addEventListener('click', () => set(menu.classList.contains('hidden')));
+  document.querySelectorAll('.mobile-close').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
+
+/* Compteurs animés ([data-count]) */
+(function(){
+  const els = [...document.querySelectorAll('[data-count]')]; if (!els.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run = n => { const end = +n.dataset.count, dec = +(n.dataset.dec || 0); if (reduce || !('requestAnimationFrame' in window)) { n.textContent = end.toFixed(dec); return; }
+    const t0 = performance.now(), dur = 1200; (function tick(now){ const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); n.textContent = (end * e).toFixed(dec); if (k < 1) requestAnimationFrame(tick); })(t0); };
+  if (!('IntersectionObserver' in window)) { els.forEach(run); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: .3 });
+  els.forEach(e => io.observe(e));
+})();
+
+/* Apparition au défilement */
+(function(){
+  const els = document.querySelectorAll('[data-rv]');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  els.forEach(e => io.observe(e));
+})();
+
+/* Sommaire : met en avant la section à l'écran */
+(function(){
+  const links = [...document.querySelectorAll('.toc a')];
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.classList.remove('on'));
+    const a = map.get(e.target.id); a.classList.add('on');
+    const bar = a.parentElement;
+    bar.scrollTo({ left: a.offsetLeft - bar.offsetLeft - 20, behavior: 'smooth' });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+})();
+
+</script>
+<script src="contact.js"></script>
+</body>
+</html>

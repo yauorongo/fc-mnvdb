@@ -1,6 +1,6 @@
 // Menus « Loisir », « Stages & entraînement » et « Le Club ».
 // Calendriers, formules et organisation : contenus d'attente à valider par le club (aucun nom ni tarif inventé).
-import { banner, toc, section, head, side, split, stds, poles, photo, band, links, steps, callout, faq, cta, textLink, ARROW } from './shell.mjs';
+import { banner, toc, section, head, side, split, stds, poles, photo, band, links, steps, callout, faq, cta, textLink, ARROW, pic } from './shell.mjs';
 
 const MAIL = 'mailto:fc.mnvdb@free.fr';
 
@@ -107,11 +107,11 @@ const stages = {
       ])), { glow: 'bg-gold/15 -left-40 top-24' }),
 
     section('ete', split(
-      photo('ecole-de-foot.jpg', 'Petite figurine de footballeur posée sur un terrain', { ratio: 'aspect-[4/3.4]', chip: 'Juillet', note: 'Le foot,<br>toute la journée.' }),
+      photo('ecole-de-foot.jpg', 'Jeunes joueurs à l\'entraînement sur un terrain synthétique', { ratio: 'aspect-[4/3.4]', chip: 'Juillet', note: 'Le foot,<br>toute la journée.' }),
       side('02 — Stages d\'été', 'Les vacances,<br>ballon au pied.', [
         "Dès la fin de l'année scolaire, le club ouvre ses terrains pour des semaines de stage : du football le matin, des jeux et des tournois l'après-midi.",
         "Les groupes sont constitués par âge, pour que chacun joue avec des enfants de son gabarit et de son niveau. Les stages sont ouverts aux licenciés comme aux non-licenciés.",
-      ], callout(`<strong class="text-bone">Dates et inscriptions</strong> — annoncées au printemps dans les actualités du club. ${textLink('Voir les actualités', 'index.html#actu')}`, 'mt-6 max-w-md')),
+      ], callout(`<strong class="text-bone">Dates et inscriptions</strong> — annoncées au printemps dans les actualités du club. ${textLink('Voir les actualités', 'actus.html')}`, 'mt-6 max-w-md')),
       'lg:grid-cols-[1fr_1fr]', 'items-center'), { alt: true }),
 
     section('vacances', split(
@@ -142,7 +142,7 @@ ${poles([
     cta({
       eyebrow: 'S\'inscrire', title: 'Réserver<br>une place',
       text: "Les places sont limitées pour garder de petits groupes. Écrivez-nous pour être prévenu de l'ouverture des inscriptions du prochain stage.",
-      buttons: [['Être prévenu par mail', MAIL + '?subject=Stages%20du%20club'], ['Voir les actualités', 'index.html#actu']],
+      buttons: [['Être prévenu par mail', MAIL + '?subject=Stages%20du%20club'], ['Voir les actualités', 'actus.html']],
     }),
   ].join('\n'),
 };
@@ -168,7 +168,29 @@ const club = {
       image: 'club-tribune.jpg', alt: 'Rangées de sièges rouges dans une tribune de stade',
       caption: ['FC MNVDB', '650 licenciés<br>36 équipes'],
     }),
-    toc([['Bureau', 'bureau'], ['Devenir partenaire', 'partenariat'], ['Nos partenaires', 'partenaires'], ['Faire un don', 'don'], ['Aide &amp; contact', 'aide']]),
+    toc([['Bureau', 'bureau'], ['Installations', 'installations'], ['Devenir partenaire', 'partenariat'], ['Nos partenaires', 'partenaires'], ['Faire un don', 'don'], ['Aide &amp; contact', 'aide']]),
+`
+<!-- ================= EN CHIFFRES ================= -->
+<section id="chiffres" class="relative bg-coal border-b border-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 divide-line">
+    <div class="reveal py-10 lg:py-14 lg:px-8 border-line lg:border-r flex flex-col gap-2" data-rv>
+      <span class="display text-5xl sm:text-6xl text-bone">2011</span>
+      <span class="text-sm text-ash font-semibold">Année de fondation<br>Fusion de 2 clubs historiques</span>
+    </div>
+    <div class="reveal py-10 lg:py-14 lg:px-8 border-line lg:border-r flex flex-col gap-2" data-rv style="transition-delay:.08s">
+      <span class="display text-5xl sm:text-6xl text-blood"><span data-count="650">0</span></span>
+      <span class="text-sm text-ash font-semibold">Licenciés<br>Toutes catégories confondues</span>
+    </div>
+    <div class="reveal py-10 lg:py-14 lg:px-8 border-line lg:border-r flex flex-col gap-2" data-rv style="transition-delay:.16s">
+      <span class="display text-5xl sm:text-6xl text-bone"><span data-count="36">0</span></span>
+      <span class="text-sm text-ash font-semibold">Équipes engagées<br>Compétition &amp; loisir</span>
+    </div>
+    <div class="reveal py-10 lg:py-14 lg:px-8 flex flex-col gap-2" data-rv style="transition-delay:.24s">
+      <span class="display text-5xl sm:text-6xl text-bone">U6<span class="text-blood">→</span>V</span>
+      <span class="text-sm text-ash font-semibold">Des enfants aux vétérans<br>Filles &amp; garçons</span>
+    </div>
+  </div>
+</section>`,
 
     section('bureau', split(
       side('01 — Bureau &amp; comité directeur', 'Des bénévoles<br>aux commandes.', [
@@ -188,12 +210,40 @@ ${poles([
     <div class="mt-16">
 ${links([
         ['Encadrement &amp; direction', 'La direction du club, nos standards et les responsables de catégorie.', 'encadrement.html'],
-        ['Terrains &amp; installations', 'Le stade municipal, ses deux surfaces de jeu, les vestiaires et le club-house.', 'index.html#installations'],
+        ['Terrains &amp; installations', 'Le stade municipal, ses deux surfaces de jeu, les vestiaires et le club-house.', '#installations'],
         ['Notre histoire', 'Trois villes, un club : d\'où vient le FC MNVDB et ce qui le rassemble.', 'index.html#club'],
       ])}
     </div>`, { glow: 'bg-gold/15 -left-40 top-24' }),
 
-    section('partenariat', head('02 — Devenir partenaire', 'Associez votre nom<br>à nos couleurs.',
+    section('installations', head('02 — Terrains &amp; installations', 'Un vrai terrain,<br>une vraie maison.',
+      "Le stade municipal de la Ville-du-Bois accueille entraînements et matchs toute la saison, à deux pas de Marcoussis et Nozay.") + `
+    <div class="grid lg:grid-cols-[1.1fr_1fr] gap-6">
+      ${photo('installations.jpg', 'Coin de terrain synthétique avec ses lignes blanches', { ratio: 'aspect-[16/10]', chip: 'Terrain principal', note: 'Stade municipal<br>La Ville-du-Bois' })}
+      <div class="grid sm:grid-cols-2 gap-4 content-start">
+        <div class="std reveal" data-rv style="transition-delay:.06s">
+          <div class="relative aspect-[16/9] rounded-xl overflow-hidden mb-4 bg-gradient-to-br from-rust to-[#2A0E12]">${pic('terrain-aerien.jpg', 'Terrain de football vu du ciel')}</div>
+          <p class="font-bold text-bone text-sm mb-1">Terrain gazon &amp; synthétique</p>
+          <p class="text-xs text-ash leading-relaxed">Deux surfaces de jeu homologuées, éclairées pour les entraînements du soir.</p>
+        </div>
+        <div class="std reveal" data-rv style="transition-delay:.10s">
+          <div class="relative aspect-[16/9] rounded-xl overflow-hidden mb-4 bg-gradient-to-br from-rust to-[#2A0E12]">${pic('clubhouse.jpg', 'Club-house d\'un club de football amateur')}</div>
+          <p class="font-bold text-bone text-sm mb-1">Vestiaires &amp; club-house</p>
+          <p class="text-xs text-ash leading-relaxed">Vestiaires joueurs et arbitres, buvette associative les jours de match.</p>
+        </div>
+        <div class="std reveal" data-rv style="transition-delay:.14s">
+          <div class="relative aspect-[16/9] rounded-xl overflow-hidden mb-4 bg-gradient-to-br from-rust to-[#2A0E12]">${pic('stages.jpg', 'Abords d\'un terrain de football')}</div>
+          <p class="font-bold text-bone text-sm mb-1">Parking &amp; accès</p>
+          <p class="text-xs text-ash leading-relaxed">Parking gratuit sur place, accès de plain-pied pour les personnes à mobilité réduite.</p>
+        </div>
+        <div class="std reveal" data-rv style="transition-delay:.18s">
+          <div class="relative aspect-[16/9] rounded-xl overflow-hidden mb-4 bg-gradient-to-br from-rust to-[#2A0E12]">${pic('loisir-printemps.jpg', 'Terrain de football ensoleillé')}</div>
+          <p class="font-bold text-bone text-sm mb-1">78 Route de Nozay</p>
+          <p class="text-xs text-ash leading-relaxed">91620 La Ville-du-Bois — à 5 min de Marcoussis et de Nozay.</p>
+        </div>
+      </div>
+    </div>`, { alt: true, glow: 'bg-rust/20 -left-40 top-10' }),
+
+    section('partenariat', head('03 — Devenir partenaire', 'Associez votre nom<br>à nos couleurs.',
       "650 licenciés, leurs familles et trois communes : soutenir le club, c'est être vu chaque semaine par tout un territoire.") +
       stds([
         ['Supporter', "Votre logo sur le site et les réseaux du club, et une présence lors de nos événements.", 'Visibilité'],
@@ -205,7 +255,7 @@ ${links([
       <p class="text-sm text-ash max-w-md">Les formules s'adaptent à la taille de votre entreprise : artisans, commerçants et grandes enseignes sont les bienvenus.</p>
     </div>`, { alt: true }),
 
-    section('partenaires', head('03 — Nos partenaires', 'Ils font vivre<br>le club.',
+    section('partenaires', head('04 — Nos partenaires', 'Ils font vivre<br>le club.',
       "Le club existe grâce au soutien de ses communes et à son affiliation aux instances du football.") + `
     <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
 ${[['Marcoussis', 'Commune'], ['Nozay', 'Commune'], ['La Ville-du-Bois', 'Commune'], ['District de l\'Essonne', 'Instance'], ['Ligue Paris Île-de-France', 'Instance'], ['FFF', 'Fédération']].map(([n, k], i) => tile(n, k, i)).join('\n')}
@@ -218,7 +268,7 @@ ${[['Marcoussis', 'Commune'], ['Nozay', 'Commune'], ['La Ville-du-Bois', 'Commun
     </ul>`),
 
     section('don', split(
-      side('04 — Faire un don', 'Un coup de pouce<br>qui compte.', [
+      side('05 — Faire un don', 'Un coup de pouce<br>qui compte.', [
         "Vos dons financent l'équipement, les déplacements des équipes jeunes et l'entretien de nos installations. Ils alimentent aussi le fonds de solidarité du club.",
         "Chaque don, quel que soit son montant, est affecté aux jeunes du club.",
       ], `<div class="flex flex-wrap gap-3 mt-7">
@@ -232,7 +282,7 @@ ${[['Marcoussis', 'Commune'], ['Nozay', 'Commune'], ['La Ville-du-Bois', 'Commun
       </div>`, 'lg:grid-cols-[1fr_1fr]'), { alt: true }),
 
     section('aide', split(
-      side('05 — Aide &amp; contact', 'Une question ?', [
+      side('06 — Aide &amp; contact', 'Une question ?', [
         "Les réponses aux questions que l'on nous pose le plus souvent. Si la vôtre n'y figure pas, écrivez-nous : le secrétariat répond du lundi au samedi.",
       ], `<address class="not-italic mt-7 space-y-4 text-sm text-ash max-w-md">
           <p><span class="block chip text-blood mb-1">Stade municipal</span><a class="text-link" href="https://maps.google.com/?q=78+Route+de+Nozay+91620+La+Ville-du-Bois" target="_blank" rel="noopener">78 Route de Nozay, 91620 La Ville-du-Bois</a></p>
@@ -244,7 +294,7 @@ ${[['Marcoussis', 'Commune'], ['Nozay', 'Commune'], ['La Ville-du-Bois', 'Commun
         ['Peut-on essayer avant de s\'inscrire ?', `Oui : deux à trois séances d'essai gratuites, sans engagement. ${textLink('Essais &amp; détection', 'essais.html')}`],
         ['Combien coûte une saison ?', `De 140 € à 190 € selon la catégorie, licence, assurance et équipement compris. ${textLink('Voir les cotisations', 'engagement.html#cotisations')}`],
         ['Où trouver les convocations et le planning ?', `Dans l'Espace Club, après connexion : chaque licencié y retrouve ses entraînements, ses convocations et les messages de son éducateur. ${textLink('Ouvrir l\'Espace Club', 'espace.html')}`],
-        ['Où ont lieu les entraînements ?', `Au stade municipal, 78 Route de Nozay à La Ville-du-Bois, à cinq minutes de Marcoussis et de Nozay. ${textLink('Terrains &amp; installations', 'index.html#installations')}`],
+        ['Où ont lieu les entraînements ?', `Au stade municipal, 78 Route de Nozay à La Ville-du-Bois, à cinq minutes de Marcoussis et de Nozay. ${textLink('Terrains &amp; installations', '#installations')}`],
         ['Comment devenir bénévole ou éducateur ?', `Écrivez-nous : le club forme ses éducateurs bénévoles et accueille toutes les bonnes volontés. <a class="text-link" href="${MAIL}?subject=Devenir%20b%C3%A9n%C3%A9vole">Écrire au club${ARROW}</a>`],
       ]), 'lg:grid-cols-[.8fr_1.2fr]')),
 

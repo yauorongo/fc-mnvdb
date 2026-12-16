@@ -3,6 +3,7 @@
 const MAIL = 'mailto:fc.mnvdb@free.fr';
 export const MENU = [
   { label: 'Compétition', href: 'competition.html', wide: true, items: [
+    ['Nos équipes', 'competition.html#equipes'],
     ['Essais & détection', 'essais.html'],
     ['Football masculin', 'garcons.html'],
     ['Football féminin', 'feminines.html'],
@@ -22,26 +23,29 @@ export const MENU = [
     ["Stages d'été", 'stages.html#ete'],
     ['Stages des vacances scolaires', 'stages.html#vacances'],
   ] },
-  { label: 'Actus', more: ' & événements', href: 'index.html#actu', items: [
-    ['Actualités', 'index.html#actu'],
+  { label: 'Actus', more: ' & événements', href: 'actus.html', items: [
+    ['Actualités', 'actus.html#actu'],
     ['Calendrier & résultats', 'index.html#agenda'],
+    ['Vidéos du club', 'actus.html#videos'],
+    ['Réseaux sociaux', 'actus.html#reseaux'],
     ['Envoyer photos & infos', MAIL + '?subject=Photos%20et%20infos%20%C3%A0%20partager'],
   ] },
   { label: 'Le Club', href: 'club.html', items: [
     ['Bureau & comité directeur', 'club.html#bureau'],
     ['Encadrement & direction', 'encadrement.html'],
-    ['Terrains & installations', 'index.html#installations'],
+    ['Terrains & installations', 'club.html#installations'],
     ['Devenir partenaire', 'club.html#partenariat'],
     ['Nos partenaires', 'club.html#partenaires'],
     ['Faire un don', 'club.html#don'],
     ['Aide & contact', 'club.html#aide'],
     ['Boutique du club', 'boutique.html'],
+    ['Pour les clubs — l\'offre', 'clubs.html'],
   ] },
   { label: 'Espace Club', href: 'espace.html', accent: true, items: [
     ['Espace joueur — ma carte', 'espace.html#joueur'],
     ['Coachs, parents & dirigeants', 'espace.html'],
     ['Inscription en ligne', 'inscription.html'],
-    ['Effectif & joueurs', 'index.html#joueurs'],
+    ['Effectif & joueurs', 'joueurs.html'],
   ] },
 ];
 

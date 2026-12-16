@@ -150,6 +150,17 @@ const PAGE_JS = `document.getElementById('year').textContent = new Date().getFul
 
 ${NAV_JS}
 
+/* Compteurs animés ([data-count]) */
+(function(){
+  const els = [...document.querySelectorAll('[data-count]')]; if (!els.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run = n => { const end = +n.dataset.count, dec = +(n.dataset.dec || 0); if (reduce || !('requestAnimationFrame' in window)) { n.textContent = end.toFixed(dec); return; }
+    const t0 = performance.now(), dur = 1200; (function tick(now){ const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); n.textContent = (end * e).toFixed(dec); if (k < 1) requestAnimationFrame(tick); })(t0); };
+  if (!('IntersectionObserver' in window)) { els.forEach(run); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: .3 });
+  els.forEach(e => io.observe(e));
+})();
+
 /* Apparition au défilement */
 (function(){
   const els = document.querySelectorAll('[data-rv]');
@@ -425,14 +436,14 @@ export function footer(current) {
     </div>
     <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ash text-center sm:text-left">
       <p>© <span id="year"></span> FC MNVDB — Football Club Marcoussis · Nozay · La Ville-du-Bois. Affilié FFF · District de l'Essonne.</p>
-      <p>Visuels d'illustration libres de droits (Wikimedia Commons, CC0 / domaine public).</p>
+      <p>Visuels d'illustration libres de droits (Wikimedia Commons). <a href="clubs.html" class="foot-link font-semibold text-bone">Vous dirigez un club ? Découvrir l'offre →</a></p>
     </div>
   </div>
 </footer>`;
 }
 
 /* ---------- Page complète ---------- */
-export function page({ file, title, description, body, hasToc = false }) {
+export function page({ file, title, description, body, hasToc = false, css = '', script = '' }) {
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -459,7 +470,7 @@ export function page({ file, title, description, body, hasToc = false }) {
 <style>
   html{ scroll-padding-top:${hasToc ? '9.5rem' : '6rem'}; }
 ${BASE_CSS}
-${NAV_CSS}</style>
+${NAV_CSS}${css}</style>
 </head>
 <body class="antialiased">
 <!-- Page générée par « node scripts/build-pages.mjs » : modifier scripts/site/, pas ce fichier. -->
@@ -476,7 +487,9 @@ ${footer(file)}
 
 <script>
 ${PAGE_JS}
+${script}
 </script>
+<script src="contact.js"></script>
 </body>
 </html>
 `;

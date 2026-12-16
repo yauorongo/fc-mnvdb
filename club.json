@@ -1,0 +1,23 @@
+{
+  "name": "FC MNVDB",
+  "longName": "Football Club Marcoussis · Nozay · La Ville-du-Bois",
+  "initial": "M",
+  "cities": ["Marcoussis", "Nozay", "La Ville-du-Bois"],
+  "email": "fc.mnvdb@free.fr",
+  "address": "78 Route de Nozay, 91620 La Ville-du-Bois",
+  "season": "2026/27",
+  "fffClubId": "551438",
+  "colors": {
+    "primary": "#E63946",
+    "primaryLight": "#FF4D5A",
+    "primaryDark": "#B32330",
+    "accent": "#F4A261"
+  },
+  "stats": {
+    "founded": 2011,
+    "licensees": 650,
+    "teams": 36,
+    "seasons": 15,
+    "coaches": 42
+  }
+}

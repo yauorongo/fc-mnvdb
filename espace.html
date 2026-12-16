@@ -101,6 +101,54 @@
     .gxp > span, .gbar > span, .gform > span{ transform:none; }
     .gcard{ transition:none; }
   }
+  /* Photo manquante : silhouette sans visage + rappel « ajouter une photo » */
+  .ph-wrap{ display:block; position:relative; }
+  .avatar-ph{ display:grid; place-items:center; overflow:hidden; background:#E9E5DE; flex:none; }
+  .avatar-ph svg{ width:100%; height:100%; display:block; }
+  .ph-hint{ position:absolute; right:2%; bottom:2%; width:28%; height:28%; min-width:22px; min-height:22px; border-radius:50%; background:var(--blood); color:#fff;
+    display:grid; place-items:center; box-shadow:0 0 0 2px #fff, 0 6px 14px -6px rgba(230,57,70,.8); pointer-events:none; }
+  .ph-hint svg{ width:58%; height:58%; }
+  /* Mini carte (liste des joueurs côté staff) */
+  .gcard-mini{ width:150px; animation-delay:var(--d,0s); filter:drop-shadow(0 14px 16px rgba(21,21,26,.22)) drop-shadow(0 4px 8px rgba(179,35,48,.18)); }
+  .gcard-mini .gcard-ovr{ font-size:1.9rem; } .gcard-mini .gcard-pos{ font-size:.46rem; letter-spacing:.1em; } .gcard-mini .gcrest{ width:.85rem; height:.85rem; }
+  .gcard-mini .gcard-name{ font-size:.9rem; margin-top:.4rem; } .gcard-mini .gcard-stat{ font-size:.4rem; gap:.2rem; letter-spacing:.08em; } .gcard-mini .gcard-stat b{ font-size:.72rem; min-width:.9rem; }
+  .gcard-mini .chip{ font-size:.38rem; } .gcard-mini .gcard-rule{ margin-top:.3rem; } .gcard-mini .gcard-sheen{ animation-delay:calc(1.2s + var(--d,0s)); }
+  .ptile{ transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .25s ease; }
+  .ptile:hover{ transform:translateY(-4px); border-color:rgba(230,57,70,.5); box-shadow:0 24px 44px -26px rgba(179,35,48,.45), 0 10px 20px -14px rgba(21,21,26,.25); }
+  .ptile:active{ transform:translateY(-1px); }
+  .ptile:focus-visible{ outline:none; box-shadow:0 0 0 3px #FFFFFF, 0 0 0 5px rgba(230,57,70,.6); }
+  .soc{ transition:transform .25s cubic-bezier(.2,.8,.2,1), color .2s ease; } .soc:hover{ transform:translateY(-2px); color:var(--blood); } .soc:focus-visible{ outline:none; box-shadow:0 0 0 3px rgba(230,57,70,.5); }
+  /* Liste des joueurs : bascule cartes / listing, lignes, en-têtes triables */
+  .seg{ display:inline-flex; border:1px solid #E7E3DC; border-radius:999px; padding:2px; background:#fff; }
+  .seg button{ width:32px; height:28px; border-radius:999px; display:grid; place-items:center; color:#6E6C72; transition:background-color .2s, color .2s; }
+  .seg button.on{ background:#15151A; color:#fff; } .seg button:hover:not(.on){ background:#F6F3EE; color:#15151A; }
+  .seg button:focus-visible{ outline:none; box-shadow:0 0 0 2px rgba(230,57,70,.6); }
+  .prow{ transition:background-color .2s; } .prow:hover{ background:#FBFAF7; } .prow:focus-visible{ outline:none; box-shadow:inset 0 0 0 2px rgba(230,57,70,.6); }
+  .sorth{ text-align:left; transition:color .2s; } .sorth:hover, .sorth.on{ color:#15151A; } .sorth:focus-visible{ outline:none; box-shadow:0 0 0 2px rgba(230,57,70,.6); border-radius:3px; }
+  /* Liens vers la carte d'un joueur */
+  .plink{ display:inline-flex; align-items:center; gap:.5rem; text-align:left; border-radius:.4rem; transition:color .2s ease; }
+  .plink:hover{ color:var(--blood); } .plink:hover img, .plink:hover .avatar-ph{ box-shadow:0 0 0 2px var(--blood); }
+  .plink:active{ opacity:.7; } .plink:focus-visible{ outline:none; box-shadow:0 0 0 2px rgba(230,57,70,.6); }
+  .pnav{ display:inline-flex; align-items:center; gap:.4rem; font-size:.8rem; font-weight:700; color:#6E6C72; border-radius:999px; padding:.35rem .8rem; box-shadow:inset 0 0 0 1px #E7E3DC; background:#fff; transition:transform .25s cubic-bezier(.2,.8,.2,1), color .2s; }
+  .pnav:hover{ color:#15151A; transform:translateY(-1px); } .pnav:active{ transform:none; } .pnav:focus-visible{ outline:none; box-shadow:0 0 0 2px rgba(230,57,70,.6); }
+  /* Planning : créneaux, info-bulle au survol / au focus */
+  .evchip{ transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
+  .evchip:hover{ transform:translateY(-2px); box-shadow:0 10px 20px -14px rgba(21,21,26,.45); }
+  .evchip:active{ transform:none; } .evchip:focus-visible{ outline:none; box-shadow:0 0 0 2px rgba(230,57,70,.6); }
+  .evtip{ position:absolute; top:calc(100% - .25rem); z-index:40; width:17rem; background:#fff; border:1px solid #E7E3DC; border-radius:.9rem; padding:.9rem 1rem;
+    box-shadow:0 24px 50px -22px rgba(21,21,26,.45), 0 8px 18px -12px rgba(179,35,48,.25); opacity:0; transform:translateY(6px); pointer-events:none; transition:opacity .2s ease, transform .2s cubic-bezier(.2,.8,.2,1); }
+  .evwrap:hover .evtip, .evwrap:focus-within .evtip{ opacity:1; transform:none; }
+  @media (hover:none), (max-width:639px){ .evtip{ display:none; } }
+  .calcell .evtip{ top:100%; }
+  /* Glisser-déposer */
+  .dnd{ cursor:grab; } .dnd:active{ cursor:grabbing; } .dragging{ opacity:.35; }
+  .is-dragging .evtip{ display:none; }
+  [data-drop]{ transition:background-color .15s ease, box-shadow .15s ease; }
+  [data-drop].dropok{ background:#FFF5F5; box-shadow:inset 0 0 0 2px rgba(230,57,70,.55); }
+  .gbarx{ touch-action:none; cursor:grab; } .gdrag{ z-index:35; opacity:.92; } .gdrag .gbarx{ cursor:grabbing; box-shadow:0 14px 26px -12px rgba(21,21,26,.55); } .gdrag .evtip{ display:none; }
+  .droprow{ background:#FFF5F5; }
+  .glbl{ position:absolute; bottom:calc(100% + 4px); left:0; font-size:10px; font-weight:800; background:#15151A; color:#fff; padding:2px 7px; border-radius:6px; white-space:nowrap; pointer-events:none; }
+  .gbarx{ transition:transform .25s cubic-bezier(.2,.8,.2,1); } .gbarx:hover{ transform:scaleY(1.12); }
   /* Logo → accueil */
   .home-link{ border-radius:.6rem; transition:opacity .2s ease; }
   .home-link:hover{ opacity:.85; }
@@ -211,18 +259,23 @@ const PLAYERS = [
   { id:8, name:'Léa Dubois',      cat:'F U15',pos:'Attaquante', num:11, rating:7.9, matches:12, goals:10, assists:3, presence:92, injured:false, attrs:{Tir:86,Vitesse:82,Passe:68,Défense:42,Physique:64,Technique:80} },
 ];
 const MATCHES = [
-  { id:1, date:'2026-09-07', opp:'US Palaiseau',      home:true,  comp:'U15 · D1', status:'à venir', time:'15:00', venue:'Stade de Nozay' },
-  { id:2, date:'2026-09-14', opp:'FC Orsay',          home:false, comp:'U15 · D1', status:'à venir', time:'15:00', venue:'Orsay' },
+  { id:1, ev:'m1', date:'2026-09-13', opp:'US Palaiseau',      home:true,  comp:'U15 · D1', status:'à venir', time:'15:00', venue:'Stade de Nozay' },
+  { id:2, ev:'m4', date:'2026-09-20', opp:'FC Orsay',          home:false, comp:'U15 · D1', status:'à venir', time:'15:00', venue:'Orsay' },
   { id:3, date:'2026-05-31', opp:'US Longjumeau',     home:true,  comp:'U15 · D1', status:'joué', score:'3 – 1', result:'V' },
   { id:4, date:'2026-05-24', opp:'AS Villebon',       home:false, comp:'U15 · D1', status:'joué', score:'0 – 2', result:'V' },
   { id:5, date:'2026-05-17', opp:'FC Villejust',      home:true,  comp:'U15 · D1', status:'joué', score:'2 – 2', result:'N' },
 ];
 const REGISTRATIONS = [
-  { name:'Lucas Martin', cat:'U15', parent:'S. Martin', amount:180, status:'Payé',      date:'12 août' },
-  { name:'Inès Lopez',   cat:'U11', parent:'M. Lopez',  amount:170, status:'Payé',      date:'12 août' },
-  { name:'Noah Bernard', cat:'U13', parent:'A. Bernard',amount:175, status:'En attente',date:'11 août' },
-  { name:'Sofia Khelif', cat:'F U15',parent:'K. Khelif',amount:180, status:'Payé',      date:'10 août' },
-  { name:'Tom Girard',   cat:'U9',  parent:'P. Girard', amount:160, status:'Remboursé', date:'09 août' },
+  { playerId:1, name:'Lucas Martin',  cat:'U15',   parent:'S. Martin',   amount:180, status:'Payé',       date:'12 août' },
+  { playerId:6, name:'Emma Garnier',  cat:'F U15', parent:'C. Garnier',  amount:170, status:'Payé',       date:'12 août' },
+  { playerId:5, name:'Nathan Petit',  cat:'U13',   parent:'L. Petit',    amount:175, status:'En attente', date:'11 août' },
+  { playerId:2, name:'Yanis Benali',  cat:'U15',   parent:'N. Benali',   amount:180, status:'Payé',       date:'11 août' },
+  { playerId:8, name:'Léa Dubois',    cat:'F U15', parent:'M. Dubois',   amount:170, status:'Payé',       date:'10 août' },
+  { playerId:3, name:'Théo Rousseau', cat:'U15',   parent:'A. Rousseau', amount:180, status:'Payé',       date:'10 août' },
+  { playerId:4, name:'Adam Cissé',    cat:'U15',   parent:'F. Cissé',    amount:180, status:'En attente', date:'09 août' },
+  { playerId:7, name:'Rayan Faure',   cat:'U13',   parent:'D. Faure',    amount:175, status:'Payé',       date:'09 août' },
+  { playerId:null, name:'Inès Lopez', cat:'U11',   parent:'M. Lopez',    amount:170, status:'En attente', date:'08 août' },
+  { playerId:null, name:'Tom Girard', cat:'U9',    parent:'P. Girard',   amount:160, status:'Remboursé',  date:'07 août' },
 ];
 let MESSAGES = JSON.parse(localStorage.getItem('mnvdb_msgs') || 'null') || [
   { from:'Karim (Coach U15)', me:false, text:'Salut le staff 👋 Compo prête pour dimanche ?', time:'09:12' },
@@ -230,7 +283,6 @@ let MESSAGES = JSON.parse(localStorage.getItem('mnvdb_msgs') || 'null') || [
   { from:'Moi',               me:true,  text:'Parfait. Je gère les convocations U15 ce soir.', time:'09:18' },
   { from:'David (Adjoint)',   me:false, text:'Terrain B réservé pour l\'échauffement 14h.', time:'09:24' },
 ];
-const CONVOC = {}; // matchId -> {playerId: 'oui'|'non'|null}
 
 /* ============================ ÉTAT ============================ */
 let ME = { role:'Coach', name:'Karim Traoré', initials:'KT' };
@@ -240,17 +292,8 @@ const save = () => localStorage.setItem('mnvdb_msgs', JSON.stringify(MESSAGES));
 /* Photos de profil joueurs (démo : stockées dans le navigateur) */
 let PHOTOS = JSON.parse(localStorage.getItem('mnvdb_photos') || '{}');
 const savePhotos = () => localStorage.setItem('mnvdb_photos', JSON.stringify(PHOTOS));
-function photoImg(p, size, i, extra=''){
-  const dim = 'width:'+size+'px;height:'+size+'px';
-  return PHOTOS[p.id]
-    ? '<img src="'+PHOTOS[p.id]+'" alt="'+p.name+'" class="object-cover '+extra+'" style="'+dim+'">'
-    : '<div class="avatar '+extra+'" style="'+dim+';background:'+AV[i%AV.length]+';font-size:'+Math.round(size*0.36)+'px">'+initials(p.name)+'</div>';
-}
 let _pid = null;
-function pickPhoto(id){ if(ME.role==='Joueur' && id!==ME.playerId) return; _pid = id; document.getElementById('photoInput').click(); }
-function onPhoto(e){ const f = e.target.files[0]; if(!f) return; const r = new FileReader();
-  r.onload = () => { PHOTOS[_pid] = r.result; savePhotos(); ME.role==='Joueur' ? go('macarte') : openPlayer(_pid); toast('Photo de profil mise à jour ✓'); };
-  r.readAsDataURL(f); e.target.value=''; }
+function pickPhoto(id){ if((ME.role==='Joueur' || ME.role==='Parent') && id!==ME.playerId) return; _pid = id; document.getElementById('photoInput').click(); }
 
 /* Vidéos joueurs — fichiers réellement importés (lecture directe, en mémoire pour la session) */
 let VIDEOS = {}; // { [playerId]: [{title, url}] }
@@ -284,6 +327,7 @@ const NAV = [
   { id:'macarte',      label:'Ma carte',        icon:'M12 2l8 3v8c0 4.5-3.2 7.4-8 9-4.8-1.6-8-4.5-8-9V5zM9.500 12l2 2 3.500-4', player:true },
   { id:'dashboard',    label:'Tableau de bord', icon:'M3 12l9-9 9 9M5 10v10h14V10' },
   { id:'joueurs',      label:'Joueurs',         icon:'M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M9 7a4 4 0 108 0 4 4 0 00-8 0' },
+  { id:'classements',  label:'Classements',     icon:'M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4a2 2 0 002 4M17 6h3a2 2 0 01-2 4' },
   { id:'matchs',       label:'Matchs & notes',  icon:'M12 2a10 10 0 100 20 10 10 0 000-20M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20' },
   { id:'planning',     label:'Planning',        icon:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z' },
   { id:'convocations', label:'Convocations',    icon:'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z' },
@@ -297,15 +341,28 @@ function avatar(name, size=40, i=0){ return `<div class="avatar rounded-full" st
 function ratingColor(r){ return r>=8?'#34D399':r>=7?'#F4A261':'#E63946'; }
 function kpi(label,val,sub,accent){ return `<div class="card p-5"><p class="eyebrow text-[10px] text-ash mb-2">${label}</p><p class="display text-4xl" style="color:${accent||'#15151A'}">${val}</p><p class="text-xs text-ash mt-1">${sub}</p></div>`; }
 
+/* ---------- Liens vers la carte d'un joueur (toutes les vues) ---------- */
+let BACK = null;              // { label, fn } : vue d'où l'on a ouvert la carte
+let BACK_AT_OPEN = null;      // figé à l'ouverture d'une carte
+const canSee = p => p && (ME.role !== 'Joueur' || p.id === ME.playerId);
+const pById = id => PLAYERS.find(x => x.id === id);
+const pByName = n => PLAYERS.find(x => x.name === n);
+/** Nom (et éventuellement photo) cliquable : ouvre la carte si l'utilisateur a le droit de la voir. */
+function pLink(p, inner, cls = ''){
+  if (!canSee(p)) return `<span class="${cls}">${inner}</span>`;
+  return `<button type="button" onclick="event.stopPropagation();openPlayerFrom(${p.id})" class="plink ${cls}" title="Voir la carte de ${p.name}">${inner}</button>`;
+}
+function openPlayerFrom(id){ ME.role === 'Joueur' ? go('macarte') : openPlayer(id, true); }
+
 /* ============================ VIEWS ============================ */
 function viewDashboard(){
   const next = MATCHES.find(m=>m.status==='à venir');
   const wins = MATCHES.filter(m=>m.result==='V').length;
   return `<div class="view space-y-6">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      ${kpi('Licenciés actifs','127','+8 cette saison','#15151A')}
+      ${kpi('Licenciés actifs','650','36 équipes · U6 → Vétérans','#15151A')}
       ${kpi('Présence moy.','92%','30 derniers jours','#34D399')}
-      ${kpi('Paiements en attente','3','sur 130 inscrits','#F4A261')}
+      ${kpi('Paiements en attente','3','sur 650 licenciés','#F4A261')}
       ${kpi('Bilan U15','5V 2N 1D','Séniors D1 · 3e','#E63946')}
     </div>
     <div class="grid lg:grid-cols-3 gap-6">
@@ -327,92 +384,16 @@ function viewDashboard(){
       <p class="eyebrow text-[11px] text-blood mb-4">Activité récente</p>
       <div class="space-y-3">
         ${[['Karim a noté 4 joueurs','Match vs Longjumeau','il y a 2h','#F4A261'],
-           ['Nouveau paiement reçu — Inès Lopez','Inscription U11','il y a 5h','#34D399'],
+           ['Nouveau paiement reçu — Lucas Martin','Inscription U15','il y a 5h','#34D399',1],
            ['Convocation envoyée à 14 joueurs','U15 vs Palaiseau','hier','#E63946'],
-           ['Sophie a ajouté une vidéo','But d\'Emma','hier','#5EB0EF']].map(a=>`
-          <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full" style="background:${a[3]}"></span><p class="text-sm text-bone flex-1">${a[0]} <span class="text-ash">· ${a[1]}</span></p><span class="text-xs text-ash">${a[2]}</span></div>`).join('')}
+           ['Sophie a ajouté une vidéo — Emma Garnier','But de la semaine','hier','#5EB0EF',6]].map(a=>`
+          <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full" style="background:${a[3]}"></span><p class="text-sm text-bone flex-1">${a[4] ? a[0].replace(pById(a[4]).name, pLink(pById(a[4]), pById(a[4]).name, 'font-semibold underline decoration-line underline-offset-2')) : a[0]} <span class="text-ash">· ${a[1]}</span></p><span class="text-xs text-ash">${a[2]}</span></div>`).join('')}
       </div>
     </div>
   </div>`;
 }
 
-function viewJoueurs(filter=''){
-  const list = PLAYERS.filter(p=>p.name.toLowerCase().includes(filter.toLowerCase()));
-  return `<div class="view">
-    <div class="flex flex-wrap gap-2 mb-5" id="catFilter">
-      ${['Tous','U13','U15','F U15'].map((c,i)=>`<button onclick="filterCat('${c}',event)" class="btn ${i===0?'btn-red':'btn-ghost'} px-4 py-2 rounded-full text-sm cat-btn">${c}</button>`).join('')}
-      <button class="btn btn-ghost px-4 py-2 rounded-full text-sm ml-auto"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Ajouter un joueur</button>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="playerGrid">
-      ${list.map((p,i)=>`
-        <button onclick="openPlayer(${p.id})" class="card p-5 text-left hover:border-blood/60 transition-colors group">
-          <div class="flex items-start justify-between mb-4">
-            ${photoImg(p,52,i,'rounded-full')}
-            <div class="text-right"><p class="display text-2xl" style="color:${ratingColor(p.rating)}">${p.rating}</p><p class="chip text-ash">Note moy.</p></div>
-          </div>
-          <p class="font-bold text-bone group-hover:text-blood transition-colors">${p.name} ${p.injured?'<span title="Blessé">🩹</span>':''}</p>
-          <p class="text-xs text-ash mb-3">#${p.num} · ${p.pos} · ${p.cat}</p>
-          <div class="grid grid-cols-3 gap-2 text-center pt-3 border-t border-line">
-            <div><p class="font-bold text-bone text-sm">${p.goals}</p><p class="chip text-ash">Buts</p></div>
-            <div><p class="font-bold text-bone text-sm">${p.assists}</p><p class="chip text-ash">Passes</p></div>
-            <div><p class="font-bold text-bone text-sm">${p.presence}%</p><p class="chip text-ash">Prés.</p></div>
-          </div>
-        </button>`).join('')}
-    </div></div>`;
-}
 
-function openPlayer(id){ if(ME.role==='Joueur') return; // la fiche coach reste réservée au staff
-  const p = PLAYERS.find(x=>x.id===id); const i = PLAYERS.indexOf(p);
-  setTitle('Fiche joueur');
-  document.getElementById('content').innerHTML = `<div class="view space-y-6">
-    <button onclick="go('joueurs')" class="text-sm text-ash hover:text-bone flex items-center gap-2 mb-1"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>Retour aux joueurs</button>
-    <div class="card overflow-hidden">
-      <div class="h-28 sm:h-32" style="background:linear-gradient(120deg,#B32330,#09090B)"></div>
-      <div class="px-6 pb-6 -mt-12">
-        <div class="flex flex-col sm:flex-row sm:items-end gap-4">
-          <div class="relative shrink-0">
-            ${photoImg(p,96,i,'rounded-2xl ring-4 ring-panel')}
-            <button onclick="pickPhoto(${p.id})" title="Changer la photo" class="absolute -bottom-1.5 -right-1.5 w-9 h-9 rounded-full bg-blood grid place-items-center ring-2 ring-panel hover:bg-ember transition-colors"><svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
-          </div>
-          <div class="flex-1">
-            <p class="display text-3xl text-bone">${p.name}</p>
-            <p class="text-sm text-ash">#${p.num} · ${p.pos} · ${p.cat} ${p.injured?'· <span class="text-blood font-semibold">Blessé</span>':'· <span class="text-mint font-semibold">Apte</span>'}</p>
-          </div>
-          <div class="text-center card px-5 py-3"><p class="display text-3xl" style="color:${ratingColor(p.rating)}">${p.rating}</p><p class="chip text-ash">Note saison</p></div>
-        </div>
-      </div>
-    </div>
-    <div class="grid lg:grid-cols-3 gap-6">
-      <div class="card p-6"><p class="eyebrow text-[11px] text-blood mb-4">Statistiques · saison</p>
-        ${[['Matchs joués',p.matches],['Buts',p.goals],['Passes décisives',p.assists],['Présence',p.presence+'%'],['Cartons','2 🟨']].map(s=>`<div class="flex justify-between py-2.5 border-b border-line last:border-0"><span class="text-sm text-ash">${s[0]}</span><span class="font-bold text-bone">${s[1]}</span></div>`).join('')}
-      </div>
-      <div class="card p-6 lg:col-span-2"><p class="eyebrow text-[11px] text-blood mb-4">Profil technique</p>
-        <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3">
-        ${Object.entries(p.attrs).map(([k,v])=>`<div><div class="flex justify-between text-xs mb-1"><span class="text-ash">${k}</span><span class="text-bone font-bold">${v}</span></div><div class="bar"><span style="width:${v}%;background:${v>=80?'#34D399':v>=60?'#F4A261':'#E63946'}"></span></div></div>`).join('')}
-        </div>
-      </div>
-    </div>
-    <div class="card p-6"><div class="flex items-center justify-between mb-4"><p class="eyebrow text-[11px] text-blood">Vidéos</p><button onclick="pickVideo(${p.id})" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Ajouter une vidéo</button></div>
-      <div class="grid sm:grid-cols-3 gap-4">
-      ${['But décisif vs Longjumeau','Enchaînement technique','Séance de tirs'].map((t,k)=>`
-        <button onclick="toast('Exemple de démonstration — importez une vraie vidéo ci-dessus')" class="group relative rounded-xl overflow-hidden aspect-video" style="background:linear-gradient(135deg,#1C1C21,#09090B)">
-          <div class="absolute inset-0 grid place-items-center"><span class="w-12 h-12 rounded-full bg-blood/90 grid place-items-center group-hover:scale-110 transition-transform"><svg class="w-5 h-5 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-          <span class="absolute top-2 right-2 chip bg-ink/70 text-ash px-2 py-1 rounded-full">Exemple</span>
-          <p class="absolute bottom-2 left-3 right-3 text-xs font-semibold text-bone text-left">${t}</p>
-        </button>`).join('')}
-      ${(VIDEOS[p.id]||[]).map(v=>`
-        <button onclick="openVideoModal('${v.url}', '${v.title.replace(/'/g,"\\'")}')" class="group relative rounded-xl overflow-hidden aspect-video bg-panel2 ring-1 ring-mint/40">
-          <video src="${v.url}" class="w-full h-full object-cover" muted preload="metadata"></video>
-          <div class="absolute inset-0 grid place-items-center"><span class="w-12 h-12 rounded-full bg-blood/90 grid place-items-center group-hover:scale-110 transition-transform"><svg class="w-5 h-5 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-          <span class="absolute top-2 right-2 chip bg-mint text-black px-2 py-1 rounded-full">Importée</span>
-          <p class="absolute bottom-2 left-3 right-3 text-xs font-semibold text-bone text-left truncate">${v.title}</p>
-        </button>`).join('')}
-      </div>
-    </div>
-  </div>`;
-}
 
 function viewMatchs(){
   return `<div class="view space-y-6">
@@ -423,7 +404,7 @@ function viewMatchs(){
         <div class="flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl bg-panel2 border border-line p-4">
           <div class="text-center sm:w-16"><p class="display text-2xl text-bone">${new Date(m.date).getDate()}</p><p class="chip text-blood">${new Date(m.date).toLocaleDateString('fr-FR',{month:'short'})}</p></div>
           <div class="flex-1"><p class="font-bold text-bone">FC MNVDB <span class="text-ash font-medium">${m.home?'reçoit':'chez'}</span> ${m.opp}</p><p class="text-xs text-ash">${m.comp} · ${m.time} · ${m.venue}</p></div>
-          <button onclick="go('convocations')" class="btn btn-ghost px-4 py-2 rounded-lg text-sm">Convoquer</button>
+          <button onclick="goConvoc('${m.ev}')" class="btn btn-ghost px-4 py-2 rounded-lg text-sm">Convoquer</button>
         </div>`).join('')}
       </div>
     </div>
@@ -441,7 +422,7 @@ function viewMatchs(){
 }
 
 function openMatch(id){
-  const m = MATCHES.find(x=>x.id===id);
+  const m = MATCHES.find(x=>x.id===id); BACK = { label: 'Feuille de match', fn: () => openMatch(id) };
   setTitle('Feuille de match');
   document.getElementById('content').innerHTML = `<div class="view space-y-6">
     <button onclick="go('matchs')" class="text-sm text-ash hover:text-bone flex items-center gap-2"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>Retour aux matchs</button>
@@ -455,7 +436,7 @@ function openMatch(id){
       <div class="space-y-4" id="rateList">
       ${PLAYERS.filter(p=>p.cat==='U15').map((p,i)=>`
         <div class="flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl bg-panel2 border border-line p-4">
-          <div class="flex items-center gap-3 sm:w-56">${photoImg(p,40,i,'rounded-full')}<div><p class="font-bold text-bone text-sm">${p.name}</p><p class="text-[11px] text-ash">${p.pos}</p></div></div>
+          <div class="flex items-center gap-3 sm:w-56">${pLink(p, photoImg(p,40,i,'rounded-full'))}<div><p class="font-bold text-bone text-sm">${pLink(p, p.name)}</p><p class="text-[11px] text-ash">${p.pos}</p></div></div>
           <div class="flex-1 flex items-center gap-3">
             <input type="range" min="1" max="10" step="0.5" value="${p.rating.toFixed(1)}" class="flex-1 accent-[#E63946]" oninput="document.getElementById('rv${p.id}').textContent=(+this.value).toFixed(1);document.getElementById('rv${p.id}').style.color=this.value>=8?'#34D399':this.value>=7?'#F4A261':'#E63946'">
             <span id="rv${p.id}" class="display text-2xl w-12 text-center" style="color:${ratingColor(p.rating)}">${p.rating.toFixed(1)}</span>
@@ -467,44 +448,7 @@ function openMatch(id){
     </div></div>`;
 }
 
-function viewPlanning(){
-  const days=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
-  const ev={ Lundi:[['18h','Entraînement U15','#E63946']], Mercredi:[['14h','École de foot','#F4A261'],['18h','Entraînement U15','#E63946']], Vendredi:[['18h30','Entraînement F','#5EB0EF']], Samedi:[['10h','Plateau U13','#34D399']], Dimanche:[['15h','Match U15 vs Palaiseau','#E63946']] };
-  return `<div class="view">
-    <div class="flex items-center justify-between mb-5"><p class="eyebrow text-[11px] text-blood">Semaine du 7 au 13 septembre</p><div class="flex gap-2"><button class="btn btn-ghost w-9 h-9 rounded-lg">‹</button><button class="btn btn-ghost w-9 h-9 rounded-lg">›</button></div></div>
-    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
-    ${days.map(d=>`<div class="card p-3 min-h-[130px]"><p class="chip text-ash mb-2">${d}</p>${(ev[d]||[]).map(e=>`<div class="rounded-lg p-2 mb-2" style="background:${e[2]}1a;border-left:3px solid ${e[2]}"><p class="text-[11px] font-bold text-bone">${e[0]}</p><p class="text-[11px] text-ash leading-tight">${e[1]}</p></div>`).join('')||'<p class="text-[11px] text-ash/50">—</p>'}</div>`).join('')}
-    </div>
-    ${ME.role==='Joueur' ? '' : `<button class="btn btn-red px-4 py-2.5 rounded-lg text-sm mt-5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Ajouter un événement</button>`}
-  </div>`;
-}
 
-function viewConvocations(){
-  const m = MATCHES.find(x=>x.status==='à venir');
-  if(!CONVOC[m.id]) CONVOC[m.id]={};
-  const c = CONVOC[m.id];
-  const count = Object.values(c).filter(v=>v==='oui').length;
-  return `<div class="view space-y-6">
-    <div class="card p-6 flex flex-col sm:flex-row sm:items-center gap-4">
-      <div class="flex-1"><p class="eyebrow text-[11px] text-blood mb-1">Convocation</p><p class="font-bold text-bone">FC MNVDB ${m.home?'reçoit':'chez'} ${m.opp} · ${new Date(m.date).toLocaleDateString('fr-FR',{weekday:'long',day:'2-digit',month:'long'})} · ${m.time}</p><p class="text-xs text-ash">RDV 1h avant au ${m.venue}</p></div>
-      <div class="text-center"><p class="display text-3xl text-bone">${count}<span class="text-ash text-xl">/16</span></p><p class="chip text-ash">Convoqués</p></div>
-      <button class="btn btn-red px-5 py-2.5 rounded-lg text-sm" onclick="toast('Convocation envoyée à ${count} joueurs ✓')"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Envoyer</button>
-    </div>
-    <div class="card p-6"><p class="eyebrow text-[11px] text-blood mb-4">Sélectionnez les joueurs</p>
-      <div class="space-y-2" id="convocList">
-      ${PLAYERS.map((p,i)=>{const st=c[p.id];return `
-        <div class="flex items-center gap-3 rounded-xl bg-panel2 border border-line p-3">
-          ${photoImg(p,38,i,'rounded-full')}
-          <div class="flex-1 min-w-0"><p class="font-bold text-bone text-sm truncate">${p.name} ${p.injured?'🩹':''}</p><p class="text-[11px] text-ash">${p.pos} · ${p.cat}</p></div>
-          <div class="flex gap-1.5">
-            <button onclick="setConvoc(${m.id},${p.id},'oui')" class="w-9 h-9 rounded-lg grid place-items-center ${st==='oui'?'bg-mint text-black':'btn-ghost'}" title="Convoqué">✓</button>
-            <button onclick="setConvoc(${m.id},${p.id},'non')" class="w-9 h-9 rounded-lg grid place-items-center ${st==='non'?'bg-blood text-white':'btn-ghost'}" title="Non retenu">✕</button>
-          </div>
-        </div>`;}).join('')}
-      </div>
-    </div></div>`;
-}
-function setConvoc(mid,pid,v){ if(!CONVOC[mid])CONVOC[mid]={}; CONVOC[mid][pid]=CONVOC[mid][pid]===v?null:v; render('convocations'); }
 
 function viewMessagerie(){
   return `<div class="view">
@@ -546,7 +490,7 @@ function viewInscriptions(){
       <div class="overflow-x-auto"><table class="w-full text-sm min-w-[600px]">
         <thead><tr class="text-left eyebrow text-[10px] text-ash border-t border-line"><th class="py-3 px-5">Joueur</th><th class="px-3">Catégorie</th><th class="px-3">Responsable</th><th class="px-3">Montant</th><th class="px-3">Statut</th><th class="px-5">Date</th></tr></thead>
         <tbody class="divide-y divide-line">
-        ${REGISTRATIONS.map((r,i)=>`<tr class="hover:bg-panel2/50"><td class="py-3 px-5 flex items-center gap-2 font-semibold text-bone">${avatar(r.name,28,i)}${r.name}</td><td class="px-3 text-ash">${r.cat}</td><td class="px-3 text-ash">${r.parent}</td><td class="px-3 font-bold text-bone">${r.amount} €</td><td class="px-3 font-semibold ${st(r.status)}">${r.status}</td><td class="px-5 text-ash">${r.date}</td></tr>`).join('')}
+        ${REGISTRATIONS.map((r,i)=>`<tr class="hover:bg-panel2/50"><td class="py-3 px-5 font-semibold text-bone">${r.playerId ? pLink(pById(r.playerId), photoImg(pById(r.playerId),28,i,'rounded-full') + r.name) : `<span class="inline-flex items-center gap-2">${avatar(r.name,28,i)}${r.name}<span class="chip px-2 py-0.5 rounded-full bg-panel2 text-ash border border-line" title="La carte est créée à la validation du dossier">Carte à créer</span></span>`}</td><td class="px-3 text-ash">${r.cat}</td><td class="px-3 text-ash">${r.parent}</td><td class="px-3 font-bold text-bone">${r.amount} €</td><td class="px-3 font-semibold ${st(r.status)}">${r.status}</td><td class="px-5 text-ash">${r.date}</td></tr>`).join('')}
         </tbody></table></div>
     </div></div>`;
 }
@@ -571,30 +515,6 @@ const TROPHIES = [
   { name:'Joueur clé',     desc:'Note de saison à 8',      cur:p=>p.rating,           goal:8,  icon:'<path d="M3 18h18M4 15L3 6l5.500 4L12 4l3.500 6L21 6l-1 9z"/>' },
 ];
 
-function gameCard(p, i){
-  const o = ovr(p), t = tierOf(o), last = p.name.split(' ').slice(1).join(' ') || p.name;
-  return `<div class="gcard-wrap" id="gcardWrap">
-    <div class="gcard tier-${t.k}" id="gcard">
-      <div class="gcard-sheen"></div>
-      <div class="relative w-full flex items-start justify-between">
-        <div class="flex flex-col items-center gap-1 pt-1">
-          <span class="gcard-ovr">${o}</span>
-          <span class="gcard-pos">${POS_ABBR[p.pos] || p.pos.slice(0,3).toUpperCase()}</span>
-          <span class="block w-7 h-px bg-current opacity-30 my-0.5"></span>
-          <svg viewBox="0 0 44 48" class="w-6 h-6"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.500 43.500 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="3"/><text x="22" y="31" text-anchor="middle" font-family="Anton" font-size="18" fill="#F3EFE7">M</text></svg>
-        </div>
-        <div class="rounded-full p-1 bg-white/55 shadow-[0_10px_22px_-10px_rgba(21,21,26,.6)]">${photoImg(p, 124, i, 'rounded-full')}</div>
-      </div>
-      <p class="gcard-name relative mt-3">${last}</p>
-      <span class="gcard-rule relative mt-2"></span>
-      <div class="relative grid grid-cols-2 gap-x-5 gap-y-0.5 mt-2">
-        ${Object.entries(p.attrs).map(([k,v]) => `<span class="gcard-stat"><b>${v}</b>${ABBR[k]}</span>`).join('')}
-      </div>
-      <span class="gcard-rule relative mt-2 !w-10"></span>
-      <p class="relative chip mt-1.5 opacity-70">${p.cat} · N° ${p.num}</p>
-    </div>
-  </div>`;
-}
 
 function radarSVG(p, avg){
   const keys = Object.keys(p.attrs), C = 130, R = 86;
@@ -613,36 +533,267 @@ function radarSVG(p, avg){
   </svg>`;
 }
 
-function viewMaCarte(){
-  const p = PLAYERS.find(x => x.id === ME.playerId) || PLAYERS[0], i = PLAYERS.indexOf(p);
-  const o = ovr(p), t = tierOf(o), first = p.name.split(' ')[0];
+
+/* ===================== PHOTO DE PROFIL ===================== */
+/* Sans photo : silhouette générique sans visage (plus d'initiales), avec un rappel « appareil photo » pour inciter à en ajouter une. */
+const CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+function silhouette(size){
+  return '<svg viewBox="0 0 64 64" width="'+size+'" height="'+size+'" aria-label="Photo manquante"><rect width="64" height="64" fill="#E9E5DE"/><circle cx="32" cy="24" r="11" fill="#B9B4AC"/><path d="M10 62c0-13 10-21 22-21s22 8 22 21z" fill="#B9B4AC"/></svg>';
+}
+function photoImg(p, size, i, extra=''){
+  const dim = 'width:'+size+'px;height:'+size+'px';
+  if (PHOTOS[p.id]) return '<img src="'+PHOTOS[p.id]+'" alt="'+p.name+'" class="object-cover '+extra+'" style="'+dim+'">';
+  const hint = size >= 80 ? '<span class="ph-hint" title="Ajouter une photo">'+CAMERA+'</span>' : '';
+  return '<span class="ph-wrap" style="'+dim+'"><span class="avatar-ph '+extra+'" style="'+dim+'">'+silhouette(size)+'</span>'+hint+'</span>';
+}
+/* Import : l'image est réduite (512 px) avant stockage, et une vignette (128 px) sert au profil partagé. */
+let THUMBS = JSON.parse(localStorage.getItem('mnvdb_thumbs') || '{}');
+function shrink(img, max, q){
+  const s = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', q);
+}
+function onPhoto(e){
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    PHOTOS[_pid] = shrink(img, 512, .82); THUMBS[_pid] = shrink(img, 128, .7);
+    savePhotos(); localStorage.setItem('mnvdb_thumbs', JSON.stringify(THUMBS)); URL.revokeObjectURL(url);
+    ME.role === 'Joueur' ? go('macarte') : openPlayer(_pid);
+    toast('Photo de profil mise à jour ✓');
+  };
+  img.src = url; e.target.value = '';
+}
+
+/* ===================== RÉGLAGES COACH (stats modifiables, mémorisées dans le navigateur) ===================== */
+const BASE_PLAYERS = JSON.parse(JSON.stringify(PLAYERS));
+const OVERRIDES = JSON.parse(localStorage.getItem('mnvdb_players') || '{}');
+PLAYERS.forEach(p => { const o = OVERRIDES[p.id]; if (o) { Object.assign(p, o); p.attrs = { ...p.attrs, ...(o.attrs || {}) }; } });
+const saveOverrides = () => localStorage.setItem('mnvdb_players', JSON.stringify(OVERRIDES));
+function applyCoach(id){
+  const p = PLAYERS.find(x => x.id === id), n = k => +document.getElementById('cf-' + k).value;
+  Object.keys(p.attrs).forEach(k => p.attrs[k] = Math.max(1, Math.min(99, Math.round(n('a-' + k)))));
+  p.matches = Math.max(0, Math.round(n('matches'))); p.goals = Math.max(0, Math.round(n('goals'))); p.assists = Math.max(0, Math.round(n('assists')));
+  p.presence = Math.max(0, Math.min(100, Math.round(n('presence')))); p.rating = Math.max(1, Math.min(10, +n('rating').toFixed(1)));
+  p.injured = document.getElementById('cf-injured').checked;
+  OVERRIDES[id] = { attrs: { ...p.attrs }, matches: p.matches, goals: p.goals, assists: p.assists, presence: p.presence, rating: p.rating, injured: p.injured };
+  saveOverrides(); openPlayer(id); toast('Statistiques enregistrées ✓');
+}
+function resetCoach(id){
+  const p = PLAYERS.find(x => x.id === id), b = BASE_PLAYERS.find(x => x.id === id);
+  Object.assign(p, b); p.attrs = { ...b.attrs }; delete OVERRIDES[id]; saveOverrides(); openPlayer(id); toast('Valeurs de départ rétablies');
+}
+
+/* ===================== PROFIL PUBLIC & RÉSEAUX (validation parent + coach) ===================== */
+let PROFILE = JSON.parse(localStorage.getItem('mnvdb_profile') || '{}');
+const saveProfile = () => localStorage.setItem('mnvdb_profile', JSON.stringify(PROFILE));
+function prof(id){ return PROFILE[id] || (PROFILE[id] = { insta:'', tiktok:'', share:false, ok:{ socials:{ parent:false, coach:false }, share:{ parent:false, coach:false } } }); }
+const approved = (pr, k) => pr.ok[k].parent && pr.ok[k].coach;
+const handle = v => String(v || '').trim().replace(/^@+/, '').replace(/^https?:\/\/(www\.)?(instagram|tiktok)\.com\/@?/, '').replace(/[\/?#].*$/, '').slice(0, 40);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+function rerender(id){ ME.role === 'Joueur' ? go('macarte') : openPlayer(id); }
+function saveSocials(id){
+  const pr = prof(id), ig = handle(document.getElementById('pfInsta').value), tt = handle(document.getElementById('pfTiktok').value);
+  if (ig !== pr.insta || tt !== pr.tiktok) { pr.insta = ig; pr.tiktok = tt; pr.ok.socials = { parent:false, coach:false }; }
+  saveProfile(); rerender(id);
+  toast(ig || tt ? 'Réseaux enregistrés — en attente de validation (parent + coach)' : 'Réseaux retirés');
+}
+function askShare(id, on){
+  const pr = prof(id); pr.share = on; pr.ok.share = { parent:false, coach:false }; saveProfile(); rerender(id);
+  toast(on ? 'Demande de partage envoyée au parent et au coach' : 'Partage désactivé');
+}
+function approve(id, k, v){
+  const pr = prof(id), who = ME.role === 'Parent' ? 'parent' : 'coach';
+  pr.ok[k][who] = v; saveProfile(); rerender(id); toast(v ? 'Validé ✓' : 'Refusé');
+}
+const b64url = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function shareLink(p){
+  const pr = prof(p.id), soc = approved(pr, 'socials');
+  const d = { v:1, n:p.name, c:p.cat, pos:p.pos, num:p.num, a:p.attrs, s:{ m:p.matches, g:p.goals, as:p.assists, pr:p.presence, r:p.rating }, ig: soc ? pr.insta : '', tt: soc ? pr.tiktok : '', ph: THUMBS[p.id] || '' };
+  return new URL('profil.html#' + b64url(JSON.stringify(d)), location.href).href;
+}
+function copyShare(id){
+  const i = document.getElementById('shareUrl'); i.select();
+  (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(() => toast('Lien copié ✓'), () => { document.execCommand('copy'); toast('Lien copié ✓'); });
+}
+const socialChips = (pr, cls='') => (approved(pr, 'socials') && (pr.insta || pr.tiktok)) ? `<span class="flex flex-wrap items-center justify-center gap-2 ${cls}">
+  ${pr.insta ? `<a href="https://www.instagram.com/${encodeURIComponent(pr.insta)}/" target="_blank" rel="noopener" class="soc chip px-3 py-1.5 rounded-full bg-white border border-line text-bone"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@${escH(pr.insta)}</a>` : ''}
+  ${pr.tiktok ? `<a href="https://www.tiktok.com/@${encodeURIComponent(pr.tiktok)}" target="_blank" rel="noopener" class="soc chip px-3 py-1.5 rounded-full bg-white border border-line text-bone"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3c.3 2.4 1.9 4 4 4.2v3.1c-1.5 0-2.9-.5-4-1.3V15a5.5 5.5 0 11-5.5-5.5c.3 0 .7 0 1 .1v3.2a2.4 2.4 0 102.5 2.4V3z"/></svg>@${escH(pr.tiktok)}</a>` : ''}
+</span>` : '';
+
+/* Statut d'une validation (parent + coach) */
+function okRow(pr, k, label, id, mine){
+  const st = pr.ok[k], who = ME.role === 'Parent' ? 'parent' : 'coach';
+  const pill = (on, txt) => `<span class="chip px-2.5 py-1 rounded-full ${on ? 'bg-mint/20 text-[#17805A]' : 'bg-gold/20 text-[#9A5B1C]'}">${txt} ${on ? '✓' : '⏳'}</span>`;
+  const act = mine ? (st[who]
+    ? `<span class="text-xs text-ash">Vous avez validé · <button onclick="approve(${id},'${k}',false)" class="text-blood font-bold hover:underline">retirer</button></span>`
+    : `<span class="flex gap-2"><button onclick="approve(${id},'${k}',true)" class="btn btn-red px-3 py-1.5 rounded-full text-xs">Valider</button><button onclick="approve(${id},'${k}',false)" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs">Refuser</button></span>`) : '';
+  return `<div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-panel2 p-3">
+    <div class="min-w-0"><p class="text-sm font-semibold text-bone">${label}</p><div class="flex gap-1.5 mt-1.5">${pill(st.parent, 'Parent')}${pill(st.coach, 'Coach')}</div></div>${act}</div>`;
+}
+
+/* Panneau « Profil public & réseaux » : le joueur demande, le parent ET le coach valident. */
+function profilePanel(p, mode){
+  const pr = prof(p.id), me = mode === 'self', own = mode === 'parent' && ME.playerId === p.id, staff = mode === 'staff';
+  const canValidate = own || staff, hasSoc = !!(pr.insta || pr.tiktok), live = pr.share && approved(pr, 'share');
+  const link = live ? shareLink(p) : '';
+  const form = me ? `
+    <div class="grid sm:grid-cols-2 gap-3 mb-3">
+      <label class="block"><span class="chip text-ash">Instagram</span><div class="flex items-center mt-1"><span class="text-ash text-sm pl-3 pr-1 border border-r-0 border-line rounded-l-lg py-2 bg-panel2">@</span><input id="pfInsta" class="field !rounded-l-none" placeholder="mon.compte" value="${escH(pr.insta)}" maxlength="40"></div></label>
+      <label class="block"><span class="chip text-ash">TikTok</span><div class="flex items-center mt-1"><span class="text-ash text-sm pl-3 pr-1 border border-r-0 border-line rounded-l-lg py-2 bg-panel2">@</span><input id="pfTiktok" class="field !rounded-l-none" placeholder="mon.compte" value="${escH(pr.tiktok)}" maxlength="40"></div></label>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 mb-5">
+      <button onclick="saveSocials(${p.id})" class="btn btn-red px-4 py-2 rounded-full text-xs">Enregistrer mes réseaux</button>
+      <span class="text-[11px] text-ash">Facultatif. Visibles sur ta carte et ton profil partagé une fois validés par un parent et ton coach.</span>
+    </div>` : `
+    <div class="flex flex-wrap items-center gap-2 mb-5 text-sm">
+      <span class="text-ash">Réseaux déclarés :</span>
+      ${hasSoc ? (pr.insta ? `<span class="chip px-2.5 py-1 rounded-full bg-panel2 border border-line text-bone">Instagram @${escH(pr.insta)}</span>` : '') + (pr.tiktok ? `<span class="chip px-2.5 py-1 rounded-full bg-panel2 border border-line text-bone">TikTok @${escH(pr.tiktok)}</span>` : '') : '<span class="text-ash">aucun</span>'}
+    </div>`;
+  const shareCtl = me ? `<button onclick="askShare(${p.id}, ${!pr.share})" class="btn ${pr.share ? 'btn-ghost' : 'btn-red'} px-4 py-2 rounded-full text-xs">${pr.share ? 'Désactiver le partage' : 'Demander à partager mon profil'}</button>` : '';
+  return `<div class="card p-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-1"><p class="eyebrow text-[11px] text-blood">${me ? 'Mon profil public & mes réseaux' : 'Profil public & réseaux'}</p>
+      <span class="chip px-2.5 py-1 rounded-full ${live ? 'bg-mint/20 text-[#17805A]' : 'bg-panel2 text-ash border border-line'}">${live ? 'Profil partagé' : 'Profil privé'}</span></div>
+    <p class="text-xs text-ash mb-5">${me ? 'Partage ta carte avec ta famille ou tes amis, sans qu\'ils aient besoin de se connecter. Chaque demande doit être validée par un parent <b>et</b> par ton coach.' : 'Le joueur peut déclarer ses réseaux et demander un lien public vers sa carte. Rien n\'est visible hors du club tant qu\'un parent <b>et</b> le coach n\'ont pas validé.'}</p>
+    ${form}
+    <div class="space-y-2">
+      ${hasSoc ? okRow(pr, 'socials', 'Afficher Instagram / TikTok', p.id, canValidate) : '<p class="text-xs text-ash">Aucun réseau déclaré pour le moment.</p>'}
+      ${pr.share ? okRow(pr, 'share', 'Partager le profil hors du club (lien public)', p.id, canValidate) : `<p class="text-xs text-ash">${me ? 'Partage non demandé.' : 'Aucune demande de partage.'}</p>`}
+    </div>
+    <div class="flex flex-wrap items-center gap-3 mt-4">${shareCtl}
+      ${mode === 'parent' && !own ? '<span class="text-[11px] text-ash">Seuls les parents de ce joueur peuvent valider.</span>' : ''}</div>
+    ${live ? `<div class="mt-5 pt-5 border-t border-line">
+      <p class="chip text-ash mb-2">Lien public (sans connexion)</p>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="shareUrl" class="field text-xs sm:flex-1" readonly value="${escH(link)}">
+        <button onclick="copyShare(${p.id})" class="btn btn-ghost px-4 py-2 rounded-lg text-xs">Copier</button>
+        <a href="${escH(link)}" target="_blank" rel="noopener" class="btn btn-red px-4 py-2 rounded-lg text-xs">Ouvrir</a>
+      </div>
+      <p class="text-[11px] text-ash mt-2">Le lien contient la carte, les stats de saison${approved(pr, 'socials') && hasSoc ? ', les réseaux validés' : ''} et la photo en petit format. Désactiver le partage invalide les prochains liens (démo : un lien déjà envoyé reste lisible).</p>
+    </div>` : ''}
+  </div>`;
+}
+
+/* Panneau coach : ajuste les qualités et les stats de saison du joueur. */
+function coachPanel(p){
+  const sl = (k, v) => `<label class="block"><span class="flex justify-between text-xs mb-1"><span class="text-ash">${k}</span><b id="cv-${k}" class="text-bone">${v}</b></span>
+    <input type="range" min="1" max="99" value="${v}" id="cf-a-${k}" class="w-full accent-[#E63946]" oninput="document.getElementById('cv-${k}').textContent=this.value"></label>`;
+  const nb = (k, label, v, step=1, max=99) => `<label class="block"><span class="chip text-ash">${label}</span><input type="number" id="cf-${k}" class="field mt-1" value="${v}" min="0" max="${max}" step="${step}"></label>`;
+  return `<div class="card p-6 border-blood/30">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-1"><p class="eyebrow text-[11px] text-blood">Réglages coach</p><span class="chip text-ash">Réservé au staff</span></div>
+    <p class="text-xs text-ash mb-5">Ces valeurs alimentent la carte (note générale, niveau Or / Argent / Bronze), le radar et les trophées du joueur. Elles sont mémorisées dans ce navigateur (démo).</p>
+    <div class="grid md:grid-cols-2 gap-x-8 gap-y-3 mb-6">${Object.entries(p.attrs).map(([k, v]) => sl(k, v)).join('')}</div>
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
+      ${nb('matches', 'Matchs', p.matches)}${nb('goals', 'Buts', p.goals)}${nb('assists', 'Passes D.', p.assists)}${nb('presence', 'Présence %', p.presence, 1, 100)}${nb('rating', 'Note /10', p.rating, 0.1, 10)}
+    </div>
+    <div class="flex flex-wrap items-center gap-4">
+      <label class="flex items-center gap-2 text-sm text-bone"><input type="checkbox" id="cf-injured" class="accent-[#E63946] w-4 h-4" ${p.injured ? 'checked' : ''}>Blessé</label>
+      <span class="ml-auto flex gap-2"><button onclick="resetCoach(${p.id})" class="btn btn-ghost px-4 py-2 rounded-full text-xs">Valeurs de départ</button><button onclick="applyCoach(${p.id})" class="btn btn-red px-5 py-2 rounded-full text-xs">Enregistrer</button></span>
+    </div>
+  </div>`;
+}
+
+/* ===================== CARTE « JEU VIDÉO » ===================== */
+function gameCard(p, i, { mini = false } = {}){
+  const o = ovr(p), t = tierOf(o), last = p.name.split(' ').slice(1).join(' ') || p.name;
+  return `<div class="gcard-wrap${mini ? ' gcard-mini' : ''}"${mini ? ` style="--d:${(i * .06).toFixed(2)}s"` : ' id="gcardWrap"'}>
+    <div class="gcard tier-${t.k}"${mini ? '' : ' id="gcard"'}>
+      <div class="gcard-sheen"></div>
+      <div class="relative w-full flex items-start justify-between">
+        <div class="flex flex-col items-center gap-1 pt-1">
+          <span class="gcard-ovr">${o}</span>
+          <span class="gcard-pos">${POS_ABBR[p.pos] || p.pos.slice(0,3).toUpperCase()}</span>
+          <span class="block w-7 h-px bg-current opacity-30 my-0.5"></span>
+          <svg viewBox="0 0 44 48" class="gcrest w-6 h-6"><path d="M22 1L42 9v16c0 12-8.5 18.5-20 22C10.500 43.500 2 37 2 25V9L22 1z" fill="#101013" stroke="#E63946" stroke-width="3"/><text x="22" y="31" text-anchor="middle" font-family="Anton" font-size="18" fill="#F3EFE7">M</text></svg>
+        </div>
+        <div class="rounded-full p-1 bg-white/55 shadow-[0_10px_22px_-10px_rgba(21,21,26,.6)]">${photoImg(p, mini ? 60 : 124, i, 'rounded-full')}</div>
+      </div>
+      <p class="gcard-name relative mt-3">${last}</p>
+      <span class="gcard-rule relative mt-2"></span>
+      <div class="relative grid grid-cols-2 gap-x-5 gap-y-0.5 mt-2">
+        ${Object.entries(p.attrs).map(([k,v]) => `<span class="gcard-stat"><b>${v}</b>${ABBR[k]}</span>`).join('')}
+      </div>
+      <span class="gcard-rule relative mt-2 !w-10"></span>
+      <p class="relative chip mt-1.5 opacity-70">${p.cat} · N° ${p.num}</p>
+    </div>
+  </div>`;
+}
+
+/* ===================== LISTE DES JOUEURS (staff / parent) ===================== */
+function playerCard(p, i){
+  const o = ovr(p), t = tierOf(o);
+  return `<button onclick="openPlayer(${p.id})" class="ptile card p-4 text-left group">
+    <div class="flex justify-center mb-3">${gameCard(p, i, { mini:true })}</div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="min-w-0"><p class="font-bold text-bone truncate group-hover:text-blood transition-colors">${p.name} ${(p.injured || activeHealth(p)) ? '<span title="Indisponible">🩹</span>' : ''}</p><p class="text-[11px] text-ash">#${p.num} · ${p.pos} · ${p.cat}</p></div>
+      <span class="chip px-2.5 py-1 rounded-full tierchip-${t.k} shrink-0">${t.label}</span>
+    </div>
+    <div class="grid grid-cols-4 gap-1 text-center pt-3 mt-3 border-t border-line">
+      <div><p class="font-bold text-bone text-sm">${p.goals}</p><p class="chip text-ash">Buts</p></div>
+      <div><p class="font-bold text-bone text-sm">${p.assists}</p><p class="chip text-ash">Passes</p></div>
+      <div><p class="font-bold text-bone text-sm">${p.presence}%</p><p class="chip text-ash">Prés.</p></div>
+      <div><p class="font-bold text-sm" style="color:${ratingColor(p.rating)}">${p.rating}</p><p class="chip text-ash">Note</p></div>
+    </div>
+  </button>`;
+}
+
+/* ===================== VUE JOUEUR UNIFORME ===================== */
+/* mode : 'self' (le joueur lui-même), 'staff' (coach / admin : peut régler les stats), 'parent' (lecture + validations pour son enfant). */
+function openPlayer(id, fresh){
+  if (ME.role === 'Joueur') { go('macarte'); return; }
+  if (fresh || !BACK_AT_OPEN) BACK_AT_OPEN = BACK && BACK.label !== 'Fiche joueur' ? BACK : { label: 'Joueurs', fn: () => go('joueurs') };
+  const p = PLAYERS.find(x => x.id === id); if (!p) return;
+  setTitle('Fiche joueur');
+  document.getElementById('content').innerHTML = playerView(p, ME.role === 'Parent' ? 'parent' : 'staff');
+  window.scrollTo(0, 0); initGame();
+}
+function viewMaCarte(){ return playerView(PLAYERS.find(x => x.id === ME.playerId) || PLAYERS[0], 'self'); }
+
+function playerView(p, mode){
+  const i = PLAYERS.indexOf(p), me = mode === 'self', staff = mode === 'staff', own = mode === 'parent' && ME.playerId === p.id;
+  const my = (a, b) => me ? a : b;
+  const o = ovr(p), t = tierOf(o), first = p.name.split(' ')[0], pr = prof(p.id);
   const xp = playerXP(p), level = Math.floor(xp / XP_PER_LEVEL) + 1, into = xp % XP_PER_LEVEL;
   const mates = PLAYERS.filter(x => x.cat === p.cat);
   const rank = key => mates.slice().sort((a,b) => b[key] - a[key]).findIndex(x => x.id === p.id) + 1;
   const avg = {}; Object.keys(p.attrs).forEach(k => avg[k] = Math.round(mates.reduce((s,x) => s + x.attrs[k], 0) / mates.length));
   const form = formOf(p);
-  const next = p.cat === 'U15' ? MATCHES.find(m => m.status === 'à venir') : null;
+  const next = nextEventFor(p);
   const conv = next ? (CONVOC[next.id] || {})[p.id] : null;
   const unlocked = TROPHIES.filter(tr => tr.cur(p) >= tr.goal).length;
   const tile = (label, val, dec, suf, color, extra='') => `<div class="card gtile p-4 ${extra}"><p class="chip text-ash mb-1.5">${label}</p><p class="display text-4xl" style="color:${color}"><span data-count="${val}" data-dec="${dec}">0</span>${suf}</p></div>`;
   const rk = (n, txt) => `<span class="chip px-3 py-1.5 rounded-full ${n===1?'bg-blood text-white':'bg-panel2 text-bone border border-line'}">N° ${n} ${txt}</span>`;
+  const canPhoto = me || staff || own;
+  const nav = PLAYERS.filter(canSee), k = nav.indexOf(p), prevP = nav[(k - 1 + nav.length) % nav.length], nextP = nav[(k + 1) % nav.length];
+  const reg = REGISTRATIONS.find(r => r.playerId === p.id);
+  const back = me ? '' : `<div class="flex flex-wrap items-center justify-between gap-3">
+      <button onclick="BACK_AT_OPEN.fn()" class="text-sm text-ash hover:text-bone flex items-center gap-2"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>Retour : ${(BACK_AT_OPEN || { label:'Joueurs' }).label}</button>
+      <span class="flex flex-wrap items-center gap-2">
+        ${staff && reg ? `<span class="chip px-2.5 py-1.5 rounded-full ${reg.status === 'Payé' ? 'bg-mint/20 text-[#17805A]' : 'bg-gold/20 text-[#9A5B1C]'}">Inscription · ${reg.status}</span>` : ''}
+        ${ME.role === 'Admin' && reg ? `<button onclick="go('inscriptions')" class="pnav">Voir l'inscription</button>` : ''}
+        ${nav.length > 1 ? `<button onclick="openPlayer(${prevP.id})" class="pnav" title="${prevP.name}">‹ ${prevP.name.split(' ')[0]}</button><button onclick="openPlayer(${nextP.id})" class="pnav" title="${nextP.name}">${nextP.name.split(' ')[0]} ›</button>` : ''}
+      </span></div>`;
 
-  return `<div class="view space-y-6">
+  return `<div class="view space-y-6">${back}
     <div class="grid lg:grid-cols-[340px_minmax(0,1fr)] gap-6">
       <div class="gstage p-6 sm:p-8 flex flex-col items-center justify-center">
-        <p class="eyebrow text-[10px] text-blood mb-5">Ma carte · Saison 2026/27</p>
+        <p class="eyebrow text-[10px] text-blood mb-5">${my('Ma carte', 'Carte de ' + first)} · Saison 2026/27</p>
         ${gameCard(p, i)}
         <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
           <span class="chip px-3 py-1.5 rounded-full tierchip-${t.k}">Carte ${t.label} · ${o}</span>
-          <button onclick="pickPhoto(${p.id})" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs bg-white"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>Ma photo</button>
+          ${canPhoto ? `<button onclick="pickPhoto(${p.id})" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs bg-white"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>${PHOTOS[p.id] ? my('Ma photo', 'Photo') : my('Ajouter ma photo', 'Ajouter une photo')}</button>` : ''}
         </div>
+        ${canPhoto ? `<button onclick="downloadCard(${p.id})" class="btn btn-ghost mt-3 px-4 py-2 rounded-full text-xs bg-white"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>${my('Télécharger ma carte', 'Télécharger la carte')} · story</button>` : ''}
+        ${socialChips(pr, 'mt-3')}
+        ${!PHOTOS[p.id] && canPhoto ? `<p class="text-[11px] text-ash text-center mt-3 max-w-[240px]">${my('Ta carte sera plus belle avec ta photo : ajoute-la en un clic.', 'Aucune photo : la silhouette s\'affiche en attendant.')}</p>` : ''}
       </div>
 
       <div class="space-y-6 min-w-0">
         <div class="card p-6">
           <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
             <div>
-              <p class="eyebrow text-[10px] text-ash mb-1.5">Salut ${first} — ${p.pos} · ${p.cat}</p>
+              <p class="eyebrow text-[10px] text-ash mb-1.5">${my('Salut ' + first, p.name)} — ${p.pos} · ${p.cat}${healthChip(p)}</p>
               <p class="display text-4xl sm:text-5xl text-bone">Niveau <span class="text-blood" data-count="${level}" data-dec="0">0</span></p>
             </div>
             <div class="flex flex-wrap gap-2">${rk(rank('goals'), 'aux buts')}${rk(rank('assists'), 'aux passes')}${rk(rank('rating'), 'à la note')}</div>
@@ -664,8 +815,8 @@ function viewMaCarte(){
 
         <div class="card p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
-            <p class="eyebrow text-[11px] text-blood">Mes qualités</p>
-            <p class="flex items-center gap-4 text-[11px] text-ash"><span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blood/25 border-2 border-blood"></span>Moi</span><span class="flex items-center gap-1.5"><span class="w-4 border-t-2 border-dashed border-ash"></span>Moyenne ${p.cat}</span></p>
+            <p class="eyebrow text-[11px] text-blood">${my('Mes qualités', 'Qualités')}</p>
+            <p class="flex items-center gap-4 text-[11px] text-ash"><span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blood/25 border-2 border-blood"></span>${my('Moi', first)}</span><span class="flex items-center gap-1.5"><span class="w-4 border-t-2 border-dashed border-ash"></span>Moyenne ${p.cat}</span></p>
           </div>
           <div class="grid md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] gap-6 items-center">
             ${radarSVG(p, avg)}
@@ -680,9 +831,13 @@ function viewMaCarte(){
       </div>
     </div>
 
+    ${staff ? coachPanel(p) : ''}
+    ${healthPanel(p, mode)}
+    ${carnetPanel(p, mode)}
+
     <div class="grid lg:grid-cols-3 gap-6">
       <div class="card p-6 lg:col-span-2">
-        <div class="flex items-center justify-between mb-5"><p class="eyebrow text-[11px] text-blood">Mes trophées</p><p class="chip text-ash"><b class="text-bone">${unlocked}</b> / ${TROPHIES.length} débloqués</p></div>
+        <div class="flex items-center justify-between mb-5"><p class="eyebrow text-[11px] text-blood">${my('Mes trophées', 'Trophées')}</p><p class="chip text-ash"><b class="text-bone">${unlocked}</b> / ${TROPHIES.length} débloqués</p></div>
         <div class="grid sm:grid-cols-2 gap-3">
           ${TROPHIES.map((tr, n) => { const cur = tr.cur(p), ok = cur >= tr.goal, pct = Math.min(100, Math.round(cur / tr.goal * 100)); return `
           <div class="gtrophy ${ok?'on':''} flex items-center gap-3 rounded-xl border p-3 ${ok?'border-[#EBCB7A] bg-[#FFFBF0]':'border-line bg-panel2'}" style="--d:${.15 + n*.06}s">
@@ -699,7 +854,7 @@ function viewMaCarte(){
 
       <div class="space-y-6">
         <div class="card p-6">
-          <p class="eyebrow text-[11px] text-blood mb-4">Ma forme · 5 derniers matchs</p>
+          <p class="eyebrow text-[11px] text-blood mb-4">${my('Ma forme', 'Forme')} · 5 derniers matchs</p>
           <div class="flex items-end gap-2.5 h-28">
             ${form.map((r, n) => `<div class="gform flex-1 h-full flex flex-col justify-end items-center gap-1.5"><b class="text-xs text-bone">${r.toFixed(1)}</b><span style="height:${Math.round((r - 4) / 6 * 100)}%;background:${ratingColor(r)};--d:${.2 + n*.08}s"></span></div>`).join('')}
           </div>
@@ -708,11 +863,12 @@ function viewMaCarte(){
         <div class="card p-6">
           <p class="eyebrow text-[11px] text-blood mb-3">Prochain match</p>
           ${next ? `<p class="font-bold text-bone">FC MNVDB <span class="text-ash font-medium">${next.home?'reçoit':'chez'}</span> ${next.opp}</p>
-          <p class="text-xs text-ash mb-4">${new Date(next.date).toLocaleDateString('fr-FR',{weekday:'long',day:'2-digit',month:'long'})} · ${next.time} · ${next.venue}</p>
+          <p class="text-xs text-ash mb-4">${dayFr(next.date,{weekday:'long',day:'2-digit',month:'long'})} · ${next.time} · ${next.venue}</p>
+          <p class="text-xs text-bone mb-4 -mt-3"><b>RDV ${next.rdv}</b> · ${next.terrain} · <button onclick="openEvent('${next.id}')" class="text-link text-xs">Détails</button></p>
           <div class="flex flex-wrap items-center gap-2">
             <span class="chip px-3 py-1.5 rounded-full ${conv==='oui'?'bg-mint/20 text-[#17805A]':conv==='non'?'bg-blood/10 text-blood':'bg-gold/20 text-[#9A5B1C]'}">${conv==='oui'?'Convocation reçue':conv==='non'?'Non retenu cette fois':'Convocation en attente'}</span>
-            <button onclick="toast('Présence confirmée ✓')" class="btn btn-red px-4 py-2 rounded-full text-xs">Je serai là</button>
-          </div>` : `<p class="text-sm text-ash">Le calendrier de ta catégorie arrive bientôt. Surveille le planning.</p>`}
+            ${replyCtl(p, next, mode)}
+          </div>` : `<p class="text-sm text-ash">${my('Le calendrier de ta catégorie arrive bientôt. Surveille le planning.', 'Le calendrier de cette catégorie arrive bientôt.')}</p>`}
         </div>
       </div>
     </div>
@@ -721,7 +877,7 @@ function viewMaCarte(){
       <div class="card p-6">
         <div class="flex items-center justify-between mb-4"><p class="eyebrow text-[11px] text-blood">Défis de la semaine</p><span class="chip text-ash">Exemples</span></div>
         <div class="space-y-3">
-          ${[['Participer aux 2 entraînements', 1, 2, 80], ['Répondre à ta convocation', 1, 1, 20], ['Revoir ta dernière vidéo de match', 0, 1, 30]].map(([q, c, g, x], n) => `
+          ${[[my('Participer aux 2 entraînements', 'Participe aux 2 entraînements'), 1, 2, 80], [my('Répondre à ta convocation', 'Répond à sa convocation'), 1, 1, 20], [my('Revoir ta dernière vidéo de match', 'Revoit sa dernière vidéo de match'), 0, 1, 30]].map(([q, c, g, x], n) => `
           <div class="rounded-xl border border-line ${c>=g?'bg-[#F1FBF6]':'bg-panel2'} p-3">
             <div class="flex items-start justify-between gap-3 mb-2"><p class="text-sm font-semibold text-bone leading-snug">${c>=g?'<span class="text-[#1E9E6E]">✓</span> ':''}${q}</p><span class="chip text-blood whitespace-nowrap">+${x} XP</span></div>
             <div class="flex items-center gap-2"><div class="gbar flex-1 !h-1.5 !bg-white"><span style="width:${Math.round(c/g*100)}%;--d:${.3 + n*.1}s;background:${c>=g?'#34D399':'#E63946'}"></span></div><span class="text-[10px] font-bold text-ash">${c} / ${g}</span></div>
@@ -729,17 +885,19 @@ function viewMaCarte(){
         </div>
       </div>
       <div class="card p-6 lg:col-span-2">
-        <div class="flex items-center justify-between mb-4"><p class="eyebrow text-[11px] text-blood">Mes vidéos</p><span class="text-[11px] text-ash">Ajoutées par ton coach</span></div>
+        <div class="flex items-center justify-between mb-4"><p class="eyebrow text-[11px] text-blood">${my('Mes vidéos', 'Vidéos')}</p>
+          ${staff ? `<button onclick="pickVideo(${p.id})" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Ajouter une vidéo</button>` : `<span class="text-[11px] text-ash">${my('Ajoutées par ton coach', 'Ajoutées par le coach')}</span>`}</div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
           ${(VIDEOS[p.id] || []).map(v => `
           <button onclick="openVideoModal('${v.url}', '${v.title.replace(/'/g,"\\'")}')" class="group relative rounded-xl overflow-hidden aspect-video bg-panel2 ring-1 ring-mint/40">
             <video src="${v.url}" class="w-full h-full object-cover" muted preload="metadata"></video>
             <div class="absolute inset-0 grid place-items-center"><span class="w-11 h-11 rounded-full bg-blood/90 grid place-items-center group-hover:scale-110 transition-transform"><svg class="w-5 h-5 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+            <span class="absolute top-2 right-2 chip bg-mint text-black px-2 py-1 rounded-full">Importée</span>
             <p class="absolute bottom-2 left-3 right-3 text-xs font-semibold text-white text-left truncate">${v.title}</p>
           </button>`).join('')}
           ${['But décisif vs Longjumeau', 'Enchaînement technique', 'Séance de tirs'].map(tl => `
-          <button onclick="toast('Exemple de démonstration — tes vraies vidéos apparaîtront ici')" class="group relative rounded-xl overflow-hidden aspect-video" style="background:linear-gradient(135deg,#B32330,#15151A)">
+          <button onclick="toast('Exemple de démonstration — ${staff ? 'importez une vraie vidéo ci-dessus' : 'les vraies vidéos apparaîtront ici'}')" class="group relative rounded-xl overflow-hidden aspect-video" style="background:linear-gradient(135deg,#B32330,#15151A)">
             <div class="absolute inset-0 grid place-items-center"><span class="w-11 h-11 rounded-full bg-white/90 grid place-items-center group-hover:scale-110 transition-transform"><svg class="w-5 h-5 text-blood ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
             <span class="absolute top-2 right-2 chip bg-white/85 text-ash px-2 py-1 rounded-full">Exemple</span>
@@ -747,6 +905,627 @@ function viewMaCarte(){
           </button>`).join('')}
         </div>
       </div>
+    </div>
+
+    ${profilePanel(p, mode)}
+  </div>`;
+}
+
+/* ===================== LISTE DES JOUEURS (staff / parent) : cartes ou listing, filtres catégorie + poste, tri par KPI ===================== */
+const LIST = Object.assign({ mode:'cards', cat:'Tous', pos:'Tous', sort:'ovr', dir:-1 }, JSON.parse(localStorage.getItem('mnvdb_list') || '{}'), { q:'' });
+const saveList = () => localStorage.setItem('mnvdb_list', JSON.stringify({ mode:LIST.mode, cat:LIST.cat, pos:LIST.pos, sort:LIST.sort, dir:LIST.dir }));
+const KPIS = { ovr:p => ovr(p), goals:p => p.goals, assists:p => p.assists, presence:p => p.presence, rating:p => p.rating };
+const SORT_LABELS = [['ovr','Note générale'], ['goals','Buts'], ['assists','Passes D.'], ['presence','Présence'], ['rating','Note saison'], ['name','Nom']];
+const POSITIONS = ['Tous', 'Gardien', 'Défenseur', 'Milieu', 'Ailier', 'Attaquant'];
+const posOf = p => p.pos.startsWith('Attaquant') ? 'Attaquant' : p.pos;
+function listPlayers(){
+  const l = PLAYERS.filter(p => (LIST.cat === 'Tous' || p.cat === LIST.cat) && (LIST.pos === 'Tous' || posOf(p) === LIST.pos) && p.name.toLowerCase().includes(LIST.q.toLowerCase()));
+  const k = KPIS[LIST.sort];
+  return l.sort((a, b) => (k ? k(a) - k(b) : a.name.localeCompare(b.name)) * LIST.dir);
+}
+function setList(k, v){
+  if (k === 'sort' && LIST.sort === v) LIST.dir = -LIST.dir; else { LIST[k] = v; if (k === 'sort') LIST.dir = v === 'name' ? 1 : -1; }
+  saveList(); render('joueurs');
+}
+function flipDir(){ LIST.dir = -LIST.dir; saveList(); render('joueurs'); }
+function quickSearch(v){
+  if (ME.role === 'Joueur') return; LIST.q = v;
+  if (current !== 'joueurs') { go('joueurs'); return; }
+  const g = document.getElementById('playerGrid'); if (g) g.outerHTML = playersGrid();
+}
+
+function playersGrid(){
+  const list = listPlayers();
+  if (!list.length) return `<div id="playerGrid" class="card p-10 text-center text-sm text-ash">Aucun joueur ne correspond à ces filtres.</div>`;
+  if (LIST.mode === 'cards') return `<div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="playerGrid">${list.map((p, i) => playerCard(p, i)).join('')}</div>`;
+  const maxG = Math.max(1, ...PLAYERS.map(p => p.goals)), maxA = Math.max(1, ...PLAYERS.map(p => p.assists));
+  const bar = (v, max, color, suf = '', i = 0) => `<div class="flex items-center gap-2"><div class="gbar flex-1"><span style="width:${Math.round(v / max * 100)}%;--d:${(i * .04).toFixed(2)}s;background:${color}"></span></div><b class="text-sm text-bone w-10 text-right">${v}${suf}</b></div>`;
+  const th = (k, label) => `<button onclick="setList('sort','${k}')" class="sorth chip text-ash ${LIST.sort === k ? 'on' : ''}">${label}${LIST.sort === k ? (LIST.dir < 0 ? ' ▼' : ' ▲') : ''}</button>`;
+  const COLS = 'lg:grid-cols-[minmax(0,2.2fr)_1fr_1fr_1fr_1.3fr]';
+  return `<div id="playerGrid" class="card overflow-hidden">
+    <div class="hidden lg:grid ${COLS} gap-4 px-5 py-3 border-b border-line bg-panel2">${th('name', 'Joueur')}${th('goals', 'Buts')}${th('assists', 'Passes D.')}${th('presence', 'Présence')}${th('ovr', 'Note générale')}</div>
+    ${list.map((p, i) => { const o = ovr(p), t = tierOf(o); return `<button onclick="openPlayer(${p.id})" class="prow w-full text-left grid ${COLS} gap-3 lg:gap-4 items-center px-5 py-3.5 border-b border-line last:border-0">
+      <div class="flex items-center gap-3 min-w-0">${photoImg(p, 44, i, 'rounded-full')}<div class="min-w-0"><p class="font-bold text-bone truncate">${p.name} ${(p.injured || activeHealth(p)) ? '<span title="Indisponible">🩹</span>' : ''}</p><p class="text-[11px] text-ash">#${p.num} · ${p.pos} · ${p.cat} · note ${p.rating}</p></div><span class="chip px-2 py-0.5 rounded-full tierchip-${t.k} ml-auto lg:hidden">${t.label} ${o}</span></div>
+      <div><span class="chip text-ash lg:hidden">Buts</span>${bar(p.goals, maxG, '#E63946', '', i)}</div>
+      <div><span class="chip text-ash lg:hidden">Passes D.</span>${bar(p.assists, maxA, '#F4A261', '', i)}</div>
+      <div><span class="chip text-ash lg:hidden">Présence</span>${bar(p.presence, 100, '#34D399', '%', i)}</div>
+      <div><span class="chip text-ash lg:hidden">Note générale</span><div class="flex items-center gap-2"><div class="gbar flex-1"><span style="width:${o}%;--d:${(i * .04).toFixed(2)}s;background:linear-gradient(90deg,#B32330,#E63946)"></span></div><span class="chip px-2 py-0.5 rounded-full tierchip-${t.k} w-[5.6rem] text-center shrink-0 whitespace-nowrap">${t.label} ${o}</span></div></div>
+    </button>`; }).join('')}
+  </div>`;
+}
+
+function viewJoueurs(){
+  const chip = (k, v) => `<button onclick="setList('${k}','${v}')" class="btn ${LIST[k] === v ? 'btn-red' : 'btn-ghost'} px-3.5 py-1.5 rounded-full text-xs">${v}</button>`;
+  const GRID = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+  const ROWS = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+  return `<div class="view space-y-4">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="chip text-ash mr-1">Catégorie</span>${['Tous', 'U13', 'U15', 'F U15'].map(c => chip('cat', c)).join('')}
+      <span class="ml-auto flex flex-wrap items-center gap-2">
+        <label class="chip text-ash" for="sortSel">Trier</label>
+        <select id="sortSel" class="field !w-auto !py-1.5 !pr-8 text-xs" onchange="setList('sort', this.value)">${SORT_LABELS.map(([k, l]) => `<option value="${k}"${LIST.sort === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
+        <button onclick="flipDir()" title="Inverser l'ordre" aria-label="Inverser l'ordre" class="btn btn-ghost w-8 h-8 rounded-full text-xs">${LIST.dir < 0 ? '▼' : '▲'}</button>
+        <span class="seg" role="group" aria-label="Affichage"><button onclick="setList('mode','cards')" class="${LIST.mode === 'cards' ? 'on' : ''}" title="Cartes" aria-pressed="${LIST.mode === 'cards'}">${GRID}</button><button onclick="setList('mode','list')" class="${LIST.mode === 'list' ? 'on' : ''}" title="Listing" aria-pressed="${LIST.mode === 'list'}">${ROWS}</button></span>
+        <button class="btn btn-ghost px-3.5 py-1.5 rounded-full text-xs"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Ajouter un joueur</button>
+      </span>
+    </div>
+    <div class="flex flex-wrap items-center gap-2"><span class="chip text-ash mr-1">Poste</span>${POSITIONS.map(x => chip('pos', x)).join('')}</div>
+    ${playersGrid()}
+  </div>`;
+}
+
+/* ===================== v14 : convocations, rappels, carte PNG, classements, santé, carnet, boîte du site ===================== */
+const store = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+const put = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const today = () => new Date().toISOString().slice(0, 10);
+const frDate = d => new Date(d).toLocaleDateString('fr-FR');
+
+/* --- Réponse aux convocations (joueur ou parent) + rappel J-2 --- */
+let REPLIES = store('mnvdb_replies', {});
+function reply(mid, pid, v, by){
+  if (!REPLIES[mid]) REPLIES[mid] = {};
+  REPLIES[mid][pid] = { v, by, at: Date.now() }; put('mnvdb_replies', REPLIES);
+  if (document.getElementById('evModal')) { render(current); openEvent(mid); } else rerender(pid);
+  toast(v === 'oui' ? 'Présence confirmée ✓' : 'Absence signalée au coach');
+}
+function replyCtl(p, next, mode){
+  if (!next) return '';
+  const r = (REPLIES[next.id] || {})[p.id], who = mode === 'self' ? 'joueur' : 'parent';
+  const chip = r ? `<span class="chip px-3 py-1.5 rounded-full ${r.v === 'oui' ? 'bg-mint/20 text-[#17805A]' : 'bg-blood/10 text-blood'}">${r.v === 'oui' ? 'Présent' : 'Absent'} · réponse ${r.by} · ${frDate(r.at)}</span>` : '';
+  if (mode === 'staff') return (chip || '<span class="chip px-3 py-1.5 rounded-full bg-gold/20 text-[#9A5B1C]">Sans réponse</span>') + `<button onclick="goConvoc('${next.id}')" class="btn btn-ghost px-4 py-2 rounded-full text-xs">Convocation</button>`;
+  if (mode === 'parent' && ME.playerId !== p.id) return chip;
+  return `<span class="flex flex-wrap items-center gap-2">
+    <button onclick="reply('${next.id}',${p.id},'oui','${who}')" class="btn ${r && r.v === 'oui' ? 'btn-red' : 'btn-ghost'} px-4 py-2 rounded-full text-xs">${mode === 'self' ? 'Je serai là' : 'Présent·e'}</button>
+    <button onclick="reply('${next.id}',${p.id},'non','${who}')" class="btn ${r && r.v === 'non' ? 'btn-red' : 'btn-ghost'} px-4 py-2 rounded-full text-xs">Absent·e</button>
+    ${r ? `<span class="text-[11px] text-ash">Réponse ${who} · ${frDate(r.at)}</span>` : '<span class="text-[11px] text-ash">Rappel automatique 2 jours avant le match</span>'}</span>`;
+}
+function reminders(){
+  const pid = ME.playerId; if (!pid) return;
+  const p = PLAYERS.find(x => x.id === pid), next = nextEventFor(p);
+  if (!next || (REPLIES[next.id] || {})[pid]) return;
+  setTimeout(() => toast('⏰ Rappel J-2 : ' + next.title + ' — RDV ' + next.rdv + ', réponse attendue'), 900);
+}
+
+/* --- Carte joueur en image (format story 1080 × 1920) --- */
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+function roundRect(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+async function downloadCard(id){
+  const p = PLAYERS.find(x => x.id === id); if (!p) return;
+  try { await document.fonts.ready; } catch (e) {}
+  const o = ovr(p), t = tierOf(o), W = 1080, H = 1920;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#15151A'); bg.addColorStop(1, '#2A0E12'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 1; for (let y = 0; y < H; y += 48) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  const glow = g.createRadialGradient(W / 2, 620, 40, W / 2, 620, 720); glow.addColorStop(0, 'rgba(230,57,70,.45)'); glow.addColorStop(1, 'rgba(230,57,70,0)'); g.fillStyle = glow; g.fillRect(0, 0, W, H);
+  g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '700 30px Archivo, Arial'; g.letterSpacing = '8px'; g.fillText('FC MNVDB · SAISON 2026/27', W / 2, 150);
+  const cw = 680, ch = 952, cx = (W - cw) / 2, cy = 300;
+  const tiers = { or: ['#FFF1C9', '#F2CB6E', '#C99632', '#F6DC96', '#2B1D06'], argent: ['#FFFFFF', '#D9DDE4', '#9EA5B1', '#E8EBF0', '#1D2128'], bronze: ['#FBD9BD', '#DB9A6B', '#9C5B33', '#EFC09C', '#2C1608'] }[t.k];
+  const hex = () => { g.beginPath(); g.moveTo(cx + cw / 2, cy); g.lineTo(cx + cw, cy + ch * .065); g.lineTo(cx + cw, cy + ch * .85); g.lineTo(cx + cw / 2, cy + ch); g.lineTo(cx, cy + ch * .85); g.lineTo(cx, cy + ch * .065); g.closePath(); };
+  g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 60; g.shadowOffsetY = 30; hex();
+  const cg = g.createLinearGradient(cx, cy, cx + cw, cy + ch); cg.addColorStop(0, tiers[0]); cg.addColorStop(.28, tiers[1]); cg.addColorStop(.64, tiers[2]); cg.addColorStop(1, tiers[3]); g.fillStyle = cg; g.fill(); g.restore();
+  g.save(); hex(); g.clip();
+  g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 3; for (let i = -ch; i < cw + ch; i += 22) { g.beginPath(); g.moveTo(cx + i, cy); g.lineTo(cx + i + ch * .5, cy + ch); g.stroke(); }
+  g.fillStyle = tiers[4]; g.textAlign = 'left'; g.letterSpacing = '0px';
+  g.font = '400 150px Anton, Impact, sans-serif'; g.fillText(String(o), cx + 68, cy + 280);
+  g.font = '800 30px Archivo, Arial'; g.letterSpacing = '5px'; g.fillText(POS_ABBR[p.pos] || p.pos.slice(0, 3).toUpperCase(), cx + 78, cy + 330);
+  g.fillStyle = '#101013'; g.beginPath(); g.moveTo(cx + 110, cy + 370); g.lineTo(cx + 150, cy + 386); g.lineTo(cx + 150, cy + 418); g.lineTo(cx + 110, cy + 450); g.lineTo(cx + 70, cy + 418); g.lineTo(cx + 70, cy + 386); g.closePath(); g.fill();
+  g.strokeStyle = '#E63946'; g.lineWidth = 5; g.stroke();
+  g.fillStyle = '#F3EFE7'; g.font = '400 34px Anton, Impact'; g.letterSpacing = '0px'; g.textAlign = 'center'; g.fillText('M', cx + 110, cy + 424);
+  const px = cx + cw - 230, py = cy + 220, pr = 150;
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(px, py, pr + 10, 0, Math.PI * 2); g.fill();
+  g.save(); g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.clip();
+  g.fillStyle = '#E9E5DE'; g.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+  if (PHOTOS[p.id]) { try { const im = await loadImg(PHOTOS[p.id]); const s = Math.max(pr * 2 / im.width, pr * 2 / im.height); g.drawImage(im, px - im.width * s / 2, py - im.height * s / 2, im.width * s, im.height * s); } catch (e) {} }
+  else { g.fillStyle = '#B9B4AC'; g.beginPath(); g.arc(px, py - 40, 52, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(px, py + 120, 105, 95, 0, Math.PI, 0); g.fill(); }
+  g.restore();
+  const last = p.name.split(' ').slice(1).join(' ') || p.name;
+  g.fillStyle = tiers[4]; g.textAlign = 'center'; g.font = '400 88px Anton, Impact'; g.letterSpacing = '2px'; g.fillText(last.toUpperCase(), cx + cw / 2, cy + 560);
+  g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(cx + 90, cy + 590, cw - 180, 3);
+  Object.entries(p.attrs).forEach(([k, v], i) => { const col = i % 2, row = Math.floor(i / 2), x = cx + 120 + col * 300, y = cy + 690 + row * 74;
+    g.fillStyle = tiers[4]; g.font = '400 62px Anton, Impact'; g.letterSpacing = '0px'; g.textAlign = 'right'; g.fillText(String(v), x + 90, y);
+    g.font = '700 26px Archivo, Arial'; g.letterSpacing = '4px'; g.textAlign = 'left'; g.fillText(ABBR[k], x + 108, y - 4); });
+  g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(cx + cw / 2 - 40, cy + 905, 80, 3);
+  g.restore();
+  g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '400 54px Anton, Impact'; g.letterSpacing = '1px'; g.fillText(p.name.toUpperCase(), W / 2, 1400);
+  g.fillStyle = 'rgba(255,255,255,.7)'; g.font = '700 26px Archivo, Arial'; g.letterSpacing = '6px'; g.fillText(`CARTE ${t.label.toUpperCase()} · ${o} · ${p.cat} · N° ${p.num}`, W / 2, 1450);
+  const level = Math.floor(playerXP(p) / XP_PER_LEVEL) + 1;
+  g.fillStyle = '#E63946'; roundRect(g, W / 2 - 170, 1500, 340, 64, 32); g.fill(); g.fillStyle = '#fff'; g.font = '800 26px Archivo, Arial'; g.letterSpacing = '4px'; g.fillText('NIVEAU ' + level, W / 2, 1543);
+  g.fillStyle = 'rgba(255,255,255,.45)'; g.font = '700 22px Archivo, Arial'; g.letterSpacing = '5px'; g.fillText('@FCMNVDB · ESPACE CLUB', W / 2, 1800);
+  const a = document.createElement('a'); a.download = 'carte-' + p.name.toLowerCase().replace(/\s+/g, '-') + '.png'; a.href = c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
+  window._lastCard = a.href;
+  toast('Carte téléchargée ✓ (format story 1080 × 1920)');
+}
+
+/* --- Classements d'équipe gamifiés --- */
+function viewClassements(){
+  const cats = ['U13', 'U15', 'F U15'];
+  const mine = ME.playerId ? PLAYERS.find(x => x.id === ME.playerId) : null;
+  const cat = mine ? mine.cat : (window._rankCat || 'U15');
+  const list = PLAYERS.filter(p => p.cat === cat);
+  const KP = [['Buteur', p => p.goals, ''], ['Passeur', p => p.assists, ''], ['Assiduité', p => p.presence, '%'], ['Note', p => p.rating, '']];
+  const medals = ['#E9B44C', '#B9BEC7', '#C8865A'];
+  const podium = ([label, f, suf]) => { const s = list.slice().sort((a, b) => f(b) - f(a)); return `<div class="card p-5">
+    <p class="eyebrow text-[11px] text-blood mb-4">${label} du mois</p>
+    <div class="space-y-2">${s.slice(0, 3).map((p, i) => `<div class="flex items-center gap-3 rounded-xl p-2.5 ${mine && p.id === mine.id ? 'bg-blood/10 ring-1 ring-blood/30' : 'bg-panel2'}">
+      <span class="gmedal on" style="width:38px;height:38px;background:linear-gradient(150deg,#fff,${medals[i]} 60%,${medals[i]})"><b class="text-sm">${i + 1}</b></span>${pLink(p, photoImg(p, 36, PLAYERS.indexOf(p), 'rounded-full'))}
+      <div class="min-w-0 flex-1"><p class="font-bold text-bone text-sm truncate">${pLink(p, p.name, 'truncate max-w-full')}</p><p class="text-[11px] text-ash">${p.pos}</p></div><span class="display text-2xl text-bone">${f(p)}${suf}</span></div>`).join('')}
+    ${s.slice(3).map((p, i) => `<div class="flex items-center justify-between px-2.5 py-1 text-xs ${mine && p.id === mine.id ? 'text-blood font-bold' : 'text-ash'}"><span>${i + 4}. ${pLink(p, p.name)}</span><b>${f(p)}${suf}</b></div>`).join('')}</div></div>`; };
+  const avgP = Math.round(list.reduce((s, p) => s + p.presence, 0) / Math.max(1, list.length)), goals = list.reduce((s, p) => s + p.goals, 0);
+  const badges = [['Équipe assidue', avgP + ' % de présence moyenne (objectif 90 %)', avgP >= 90, 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM9 15l2 2 4-4'],
+    ['Attaque de feu', goals + ' buts cette saison (objectif 30)', goals >= 30, 'M13 2L4 14h7l-1 8 9-12h-7z'],
+    ['Fair-play', 'Aucun carton rouge', true, 'M12 2l8 3v8c0 4.5-3.2 7.4-8 9-4.8-1.6-8-4.5-8-9V5z'],
+    ['Série en cours', '3 matchs sans défaite', MATCHES.filter(m => m.result && m.result !== 'D').length >= 3, 'M3 3v18h18M7 14l4-4 3 3 5-6']];
+  return `<div class="view space-y-6">
+    <div class="flex flex-wrap items-center gap-2">${mine ? `<span class="chip text-ash">Ma catégorie · ${cat}</span>` : cats.map(c => `<button onclick="window._rankCat='${c}';render('classements')" class="btn ${c === cat ? 'btn-red' : 'btn-ghost'} px-3.5 py-1.5 rounded-full text-xs">${c}</button>`).join('')}<span class="chip text-ash ml-auto">Saison 2026/27 · mois en cours</span></div>
+    <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">${KP.map(podium).join('')}</div>
+    <div class="card p-6"><div class="flex items-center justify-between mb-4"><p class="eyebrow text-[11px] text-blood">Badges d'équipe · ${cat}</p><p class="chip text-ash"><b class="text-bone">${badges.filter(b => b[2]).length}</b> / ${badges.length} débloqués</p></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">${badges.map(([t, d, ok, ic], n) => `<div class="gtrophy ${ok ? 'on' : ''} flex items-center gap-3 rounded-xl border p-3 ${ok ? 'border-[#EBCB7A] bg-[#FFFBF0]' : 'border-line bg-panel2'}" style="--d:${.1 + n * .06}s"><span class="gmedal ${ok ? 'on' : 'off'}"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ic}"/></svg></span><div><p class="text-sm font-bold ${ok ? 'text-bone' : 'text-ash'}">${t}</p><p class="text-[11px] text-ash">${d}</p></div></div>`).join('')}</div></div>
+  </div>`;
+}
+
+/* --- Santé & absences (déclarées par le joueur ou ses parents, closes par le coach) --- */
+let HEALTH = store('mnvdb_health', {});
+function activeHealth(p){ return (HEALTH[p.id] || []).find(h => !h.closed && (!h.to || h.to >= today())); }
+function healthChip(p){ const h = activeHealth(p); return h ? ` · <span class="text-blood">${h.kind}${h.to ? ' jusqu\'au ' + frDate(h.to) : ''}</span>` : (p.injured ? ' · <span class="text-blood">Blessé</span>' : ''); }
+function addHealth(id){
+  const kind = document.getElementById('hKind').value, from = document.getElementById('hFrom').value, to = document.getElementById('hTo').value, note = document.getElementById('hNote').value.trim(), f = document.getElementById('hFile').files[0];
+  if (!from) { toast('Indiquez la date de début'); return; }
+  const save = file => { if (!HEALTH[id]) HEALTH[id] = []; HEALTH[id].unshift({ kind, from, to, note, file, by: ME.role, at: Date.now() }); put('mnvdb_health', HEALTH); rerender(id); toast('Déclaration envoyée au coach ✓'); };
+  if (f && f.type.startsWith('image/') && f.size < 6e6) { const im = new Image(), u = URL.createObjectURL(f); im.onload = () => { save({ name: f.name, size: f.size, data: shrink(im, 900, .8) }); URL.revokeObjectURL(u); }; im.src = u; }
+  else save(f ? { name: f.name, size: f.size } : null);
+}
+function closeHealth(id, i){ HEALTH[id][i].closed = true; put('mnvdb_health', HEALTH); rerender(id); toast('Déclaration close — joueur disponible'); }
+function healthPanel(p, mode){
+  const own = mode === 'self' || (mode === 'parent' && ME.playerId === p.id), staff = mode === 'staff';
+  if (!own && !staff) return '';
+  const list = HEALTH[p.id] || [], act = activeHealth(p);
+  const row = (h, i) => `<div class="flex flex-wrap items-start gap-3 rounded-xl border border-line ${h.closed ? 'bg-white opacity-70' : 'bg-panel2'} p-3">
+    <span class="chip px-2.5 py-1 rounded-full ${h.closed ? 'bg-panel2 text-ash' : h.kind === 'Blessure' ? 'bg-blood/10 text-blood' : 'bg-gold/20 text-[#9A5B1C]'}">${h.kind}${h.closed ? ' · clos' : ''}</span>
+    <div class="min-w-0 flex-1 text-sm"><p class="font-semibold text-bone">Du ${frDate(h.from)}${h.to ? ' au ' + frDate(h.to) : ''}</p>${h.note ? `<p class="text-xs text-ash">${escH(h.note)}</p>` : ''}
+      ${h.file ? (h.file.data ? `<a href="${h.file.data}" target="_blank" rel="noopener" class="text-link text-xs mt-1">Justificatif : ${escH(h.file.name)}</a>` : `<p class="text-xs text-ash mt-1">Pièce jointe : ${escH(h.file.name)}</p>`) : ''}
+      <p class="text-[10px] text-ash mt-1">Déclaré par ${h.by.toLowerCase()} · ${frDate(h.at)}</p></div>
+    ${staff && !h.closed ? `<button onclick="closeHealth(${p.id},${i})" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs">Clore</button>` : ''}</div>`;
+  const form = own ? `<div class="grid sm:grid-cols-4 gap-3 mb-3">
+      <label class="block"><span class="chip text-ash">Motif</span><select id="hKind" class="field mt-1"><option>Blessure</option><option>Maladie</option><option>Absence</option></select></label>
+      <label class="block"><span class="chip text-ash">Du</span><input id="hFrom" type="date" class="field mt-1" value="${today()}"></label>
+      <label class="block"><span class="chip text-ash">Retour prévu</span><input id="hTo" type="date" class="field mt-1"></label>
+      <label class="block"><span class="chip text-ash">Certificat / justificatif</span><input id="hFile" type="file" accept="image/*,.pdf" class="field mt-1 !py-1.5 text-xs"></label>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-3"><input id="hNote" class="field sm:flex-1" placeholder="Précisions pour le coach (facultatif)"><button onclick="addHealth(${p.id})" class="btn btn-red px-5 py-2.5 rounded-full text-xs">Déclarer</button></div>` : '';
+  return `<div class="card p-6"><div class="flex flex-wrap items-center justify-between gap-3 mb-1"><p class="eyebrow text-[11px] text-blood">Santé &amp; absences</p>${act ? `<span class="chip px-2.5 py-1 rounded-full bg-blood/10 text-blood">Indisponible${act.to ? ' jusqu\'au ' + frDate(act.to) : ''}</span>` : '<span class="chip px-2.5 py-1 rounded-full bg-mint/20 text-[#17805A]">Disponible</span>'}</div>
+    <p class="text-xs text-ash mb-5">${own ? 'Blessure, maladie ou absence prévue : prévenez le coach ici, avec le certificat médical si besoin. Le retour prévu met à jour la disponibilité.' : 'Déclarations faites par le joueur ou ses parents. Clore une déclaration remet le joueur disponible.'}</p>
+    ${form}
+    <div class="space-y-2 ${form ? 'mt-5' : ''}">${list.length ? list.map(row).join('') : '<p class="text-xs text-ash">Aucune déclaration.</p>'}</div></div>`;
+}
+
+/* --- Carnet du joueur : objectifs de saison + bilans (tenus par le coach) --- */
+let CARNET = store('mnvdb_carnet', {});
+const carnet = id => CARNET[id] || (CARNET[id] = { objectifs: [], bilans: [] });
+function addObj(id){ const i = document.getElementById('cObj'), t = i.value.trim(); if (!t) return; carnet(id).objectifs.push({ t, done: false, at: Date.now() }); put('mnvdb_carnet', CARNET); rerender(id); }
+function toggleObj(id, i){ const o = carnet(id).objectifs[i]; o.done = !o.done; put('mnvdb_carnet', CARNET); rerender(id); if (o.done) toast('Objectif atteint 🎯'); }
+function delObj(id, i){ carnet(id).objectifs.splice(i, 1); put('mnvdb_carnet', CARNET); rerender(id); }
+function addBilan(id){ const q = document.getElementById('cQ').value, t = document.getElementById('cBilan').value.trim(); if (!t) return; carnet(id).bilans.unshift({ q, t, at: Date.now(), by: ME.name }); put('mnvdb_carnet', CARNET); rerender(id); toast('Bilan enregistré ✓'); }
+function carnetPanel(p, mode){
+  const staff = mode === 'staff', c = carnet(p.id), done = c.objectifs.filter(o => o.done).length;
+  const tick = (on, extra = '') => `<span class="w-6 h-6 rounded-full grid place-items-center shrink-0 ${on ? 'bg-mint text-white' : 'ring-1 ring-line text-transparent'} ${extra}"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>`;
+  return `<div class="card p-6"><div class="flex flex-wrap items-center justify-between gap-3 mb-1"><p class="eyebrow text-[11px] text-blood">${mode === 'self' ? 'Mon carnet' : 'Carnet du joueur'}</p><span class="chip text-ash"><b class="text-bone">${done}</b> / ${c.objectifs.length} objectifs atteints</span></div>
+    <p class="text-xs text-ash mb-5">${staff ? 'Objectifs de la saison fixés avec le joueur, puis bilans trimestriels. Visible par le joueur et ses parents.' : 'Les objectifs fixés avec le coach et ses bilans de trimestre.'}</p>
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div><p class="chip text-ash mb-3">Objectifs de la saison</p>
+        <div class="space-y-2">${c.objectifs.length ? c.objectifs.map((o, i) => `<div class="flex items-center gap-3 rounded-xl border border-line ${o.done ? 'bg-[#F1FBF6]' : 'bg-panel2'} p-3">
+          ${staff ? `<button onclick="toggleObj(${p.id},${i})" aria-label="Basculer l'objectif" class="rounded-full hover:ring-2 hover:ring-blood/40">${tick(o.done)}</button>` : tick(o.done)}
+          <p class="text-sm flex-1 ${o.done ? 'text-ash line-through' : 'text-bone font-semibold'}">${escH(o.t)}</p>
+          ${staff ? `<button onclick="delObj(${p.id},${i})" class="text-ash hover:text-blood text-xs" aria-label="Supprimer">✕</button>` : ''}</div>`).join('') : '<p class="text-xs text-ash">Aucun objectif pour le moment.</p>'}</div>
+        ${staff ? `<div class="flex gap-2 mt-3"><input id="cObj" class="field" placeholder="Nouvel objectif (ex. : jouer des deux pieds)" onkeydown="if(event.key==='Enter')addObj(${p.id})"><button onclick="addObj(${p.id})" class="btn btn-red px-4 py-2 rounded-lg text-xs shrink-0">Ajouter</button></div>` : ''}</div>
+      <div><p class="chip text-ash mb-3">Bilans</p>
+        <div class="space-y-2">${c.bilans.length ? c.bilans.map(b => `<div class="rounded-xl border border-line bg-panel2 p-3"><div class="flex items-center justify-between gap-2 mb-1"><span class="chip text-blood">${escH(b.q)}</span><span class="text-[10px] text-ash">${escH(b.by)} · ${frDate(b.at)}</span></div><p class="text-sm text-bone">${escH(b.t)}</p></div>`).join('') : '<p class="text-xs text-ash">Aucun bilan pour le moment.</p>'}</div>
+        ${staff ? `<div class="mt-3 space-y-2"><select id="cQ" class="field"><option>1er trimestre</option><option>2e trimestre</option><option>3e trimestre</option><option>Bilan de saison</option></select><textarea id="cBilan" class="field" rows="3" placeholder="Points forts, axes de travail, attitude…"></textarea><button onclick="addBilan(${p.id})" class="btn btn-red px-4 py-2 rounded-lg text-xs">Enregistrer le bilan</button></div>` : ''}</div>
+    </div></div>`;
+}
+
+/* --- Boîte du site : messages envoyés depuis le formulaire « Écrire au club » (contact.js / IndexedDB) --- */
+function inboxPanel(){ return `<div class="card p-6 mt-6"><div class="flex flex-wrap items-center justify-between gap-3 mb-1"><p class="eyebrow text-[11px] text-blood">Boîte du site — messages reçus</p><span class="chip text-ash" id="inboxCount"></span></div>
+  <p class="text-xs text-ash mb-5">Messages, photos et vidéos envoyés depuis le formulaire « Écrire au club » du site public.</p><div id="inboxBox" class="space-y-3"><p class="text-xs text-ash">Chargement…</p></div></div>`; }
+const inboxURLs = [];
+async function loadInbox(){
+  const box = document.getElementById('inboxBox'); if (!box || !window.clubInbox) return;
+  inboxURLs.splice(0).forEach(u => URL.revokeObjectURL(u));
+  const list = await clubInbox.list(), unread = list.filter(m => !m.read).length;
+  const cnt = document.getElementById('inboxCount'); if (cnt) cnt.innerHTML = `<b class="text-bone">${list.length}</b> message(s) · ${unread} non lu(s)`;
+  navBadge(unread);
+  if (!list.length) { box.innerHTML = '<p class="text-xs text-ash">Aucun message pour le moment. Les visiteurs peuvent écrire au club depuis n\'importe quelle page du site.</p>'; return; }
+  box.innerHTML = list.map(m => {
+    const files = (m.files || []).map(f => { const u = URL.createObjectURL(f.blob); inboxURLs.push(u); return f.type.startsWith('video/')
+      ? `<button type="button" onclick="openVideoModal('${u}','${escH(f.name).replace(/'/g, '&#39;')}')" class="relative aspect-video rounded-lg overflow-hidden bg-black"><video src="${u}" class="w-full h-full object-cover" muted preload="metadata"></video><span class="absolute inset-0 grid place-items-center"><span class="w-9 h-9 rounded-full bg-blood/90 grid place-items-center"><svg class="w-4 h-4 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span></button>`
+      : `<a href="${u}" target="_blank" rel="noopener" class="block aspect-video rounded-lg overflow-hidden bg-panel2"><img src="${u}" alt="${escH(f.name)}" class="w-full h-full object-cover"></a>`; }).join('');
+    return `<div class="rounded-xl border ${m.read ? 'border-line bg-white' : 'border-blood/40 bg-[#FFF8F8]'} p-4">
+      <div class="flex flex-wrap items-start justify-between gap-2 mb-2"><div><p class="font-bold text-bone">${escH(m.subject || '(sans sujet)')} ${m.read ? '' : '<span class="chip px-2 py-0.5 rounded-full bg-blood text-white ml-1">Nouveau</span>'}</p><p class="text-xs text-ash">${escH(m.name)} · ${escH(m.email)} · ${new Date(m.date).toLocaleString('fr-FR')} · depuis ${escH(m.page)}</p></div>
+        <span class="flex flex-wrap gap-2">${m.read ? '' : `<button onclick="inboxRead(${m.id})" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs">Marquer lu</button>`}<button onclick="inboxReply(${m.id})" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs">Répondre</button><button onclick="inboxDel(${m.id})" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs text-blood">Supprimer</button></span></div>
+      <p class="text-sm text-bone whitespace-pre-line">${escH(m.text)}</p>
+      ${files ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">${files}</div>` : ''}
+      ${(m.replies || []).map(r => `<div class="mt-3 rounded-lg bg-panel2 border border-line p-3 text-sm"><p class="chip text-ash mb-1">Réponse du club · ${escH(r.by)} · ${frDate(r.at)}</p><p class="text-bone">${escH(r.t)}</p></div>`).join('')}
+      <div id="rep${m.id}" hidden class="mt-3 flex gap-2"><input class="field" id="repTxt${m.id}" placeholder="Votre réponse (envoyée à ${escH(m.email)})" onkeydown="if(event.key==='Enter')inboxSend(${m.id})"><button onclick="inboxSend(${m.id})" class="btn btn-red px-4 py-2 rounded-lg text-xs shrink-0">Envoyer</button></div></div>`; }).join('');
+}
+async function inboxRead(id){ const m = (await clubInbox.list()).find(x => x.id === id); if (m) { m.read = true; await clubInbox.update(m); loadInbox(); } }
+async function inboxDel(id){ await clubInbox.remove(id); loadInbox(); toast('Message supprimé'); }
+function inboxReply(id){ const r = document.getElementById('rep' + id); r.hidden = !r.hidden; if (!r.hidden) document.getElementById('repTxt' + id).focus(); }
+async function inboxSend(id){ const t = document.getElementById('repTxt' + id).value.trim(); if (!t) return; const m = (await clubInbox.list()).find(x => x.id === id); if (!m.replies) m.replies = []; m.replies.push({ t, by: ME.name, at: Date.now() }); m.read = true; await clubInbox.update(m); loadInbox(); toast('Réponse enregistrée ✓ (démo : envoyée par e-mail en production)'); }
+function navBadge(n){ const b = document.querySelector('#nav .nav-item[data-id="messagerie"]'); if (!b) return; let s = b.querySelector('.nbadge'); if (!n) { if (s) s.remove(); return; } if (!s) { s = document.createElement('span'); s.className = 'nbadge ml-auto min-w-[1.25rem] h-5 px-1.5 rounded-full bg-blood text-white text-[10px] font-bold grid place-items-center'; b.appendChild(s); } s.textContent = n; }
+
+/* ===================== PLANNING ⇄ CONVOCATIONS ===================== */
+/* Chaque événement du planning porte ses infos pratiques (RDV, terrain, adresse, tenue) et sa convocation.
+   « seed » = joueurs de la catégorie hors démo (chiffres d'exemple) ; les joueurs de la démo s'y ajoutent en direct. */
+const EVENTS = [
+  { id:'e1', type:'entrainement', cat:'U15',   date:'2026-09-07', time:'18:00', end:'19:30', rdv:'17:45', title:'Entraînement U15', venue:'Stade de la Ville-du-Bois', terrain:'Synthétique B (éclairé)', address:'78 Route de Nozay, 91620 La Ville-du-Bois', tenue:'Tenue d\'entraînement, protège-tibias', coach:'Karim Traoré', need:14, seed:{ sent:14, acc:10, ref:0 }, notes:'Séance vitesse + jeu réduit.' },
+  { id:'e2', type:'ecole',        cat:'U6–U9', date:'2026-09-09', time:'14:00', end:'15:30', rdv:'13:50', title:'École de foot', venue:'Stade de la Ville-du-Bois', terrain:'Gazon A (demi-terrain)', address:'78 Route de Nozay, 91620 La Ville-du-Bois', tenue:'Chasuble fournie, gourde', coach:'Amandine Royer', need:20, seed:{ sent:24, acc:21, ref:2 }, notes:'Parents bienvenus en bord de terrain.' },
+  { id:'e3', type:'entrainement', cat:'U15',   date:'2026-09-09', time:'18:00', end:'19:30', rdv:'17:45', title:'Entraînement U15', venue:'Stade de la Ville-du-Bois', terrain:'Synthétique B (éclairé)', address:'78 Route de Nozay, 91620 La Ville-du-Bois', tenue:'Tenue d\'entraînement, protège-tibias', coach:'Karim Traoré', need:14, seed:{ sent:14, acc:7, ref:3 }, notes:'Mise en place tactique avant le match de dimanche.' },
+  { id:'e4', type:'entrainement', cat:'F U15', date:'2026-09-11', time:'18:30', end:'20:00', rdv:'18:15', title:'Entraînement Féminines U15', venue:'Gymnase de Nozay', terrain:'Salle (futsal)', address:'Rue des Écoles, 91620 Nozay', tenue:'Chaussures de salle obligatoires', coach:'Sophie Diallo', need:12, seed:{ sent:12, acc:12, ref:0 }, notes:'' },
+  { id:'e5', type:'plateau',      cat:'U13',   date:'2026-09-12', time:'10:00', end:'12:30', rdv:'09:15', title:'Plateau U13', comp:'U13 · Plateau', opp:'ES Linas-Montlhéry', home:false, venue:'Stade de Linas', terrain:'Terrains 1 et 2', address:'Avenue de la Gare, 91310 Linas', tenue:'Maillot rouge, short noir, chaussettes rouges', coach:'David Moreau', need:12, seed:{ sent:12, acc:6, ref:4 }, notes:'Covoiturage : départ du parking du stade à 9h15.' },
+  { id:'e6', type:'match',        cat:'F U15', date:'2026-09-13', time:'11:00', end:'12:45', rdv:'10:00', title:'Féminines U15 — vs Boissy FC 91', comp:'F U15 · D1', opp:'Boissy FC 91', home:true, venue:'Stade de la Ville-du-Bois', terrain:'Gazon A', address:'78 Route de Nozay, 91620 La Ville-du-Bois', tenue:'Maillot rouge, short noir', coach:'Sophie Diallo', need:13, seed:{ sent:12, acc:10, ref:0 }, notes:'' },
+  { id:'m1', type:'match',        cat:'U15',   date:'2026-09-13', time:'15:00', end:'16:45', rdv:'13:45', title:'U15 D1 — vs US Palaiseau', comp:'U15 · D1', opp:'US Palaiseau', home:true, venue:'Stade de Nozay', terrain:'Terrain d\'honneur (gazon)', address:'Rue du Stade, 91620 Nozay', tenue:'Maillot rouge, short noir, chaussettes rouges', coach:'Karim Traoré', need:14, seed:{ sent:12, acc:8, ref:1 }, notes:'Échauffement 14h15. Prévoir gourde et protège-tibias.' },
+  { id:'e7', type:'entrainement', cat:'U15',   date:'2026-09-14', time:'18:00', end:'19:30', rdv:'17:45', title:'Entraînement U15', venue:'Stade de la Ville-du-Bois', terrain:'Synthétique B (éclairé)', address:'78 Route de Nozay, 91620 La Ville-du-Bois', tenue:'Tenue d\'entraînement', coach:'Karim Traoré', need:14, seed:{ sent:0, acc:0, ref:0 }, notes:'Retour sur le match de dimanche.' },
+  { id:'e8', type:'entrainement', cat:'U15',   date:'2026-09-16', time:'18:00', end:'19:30', rdv:'17:45', title:'Entraînement U15', venue:'Stade de la Ville-du-Bois', terrain:'Synthétique B (éclairé)', address:'78 Route de Nozay, 91620 La Ville-du-Bois', tenue:'Tenue d\'entraînement', coach:'Karim Traoré', need:14, seed:{ sent:0, acc:0, ref:0 }, notes:'' },
+  { id:'m4', type:'match',        cat:'U15',   date:'2026-09-20', time:'15:00', end:'16:45', rdv:'12:45', title:'U15 D1 — chez FC Orsay', comp:'U15 · D1', opp:'FC Orsay', home:false, venue:'Stade municipal d\'Orsay', terrain:'Synthétique', address:'Rue de Paris, 91400 Orsay', tenue:'Maillot blanc (extérieur), short noir', coach:'Karim Traoré', need:14, seed:{ sent:0, acc:0, ref:0 }, notes:'Départ en minibus du stade à 12h45.' },
+];
+const EV_TYPES = { match:['Match','#E63946'], plateau:['Plateau','#34D399'], entrainement:['Entraînement','#5EB0EF'], ecole:['École de foot','#F4A261'] };
+/* Calendrier type : entraînements récurrents et matchs générés jusqu'à mi-octobre. */
+(function(){
+  const base = { venue:'Stade de la Ville-du-Bois', address:'78 Route de Nozay, 91620 La Ville-du-Bois', seed:{ sent:0, acc:0, ref:0 } };
+  const T = [
+    [0, { type:'entrainement', cat:'U15', time:'18:00', end:'19:30', rdv:'17:45', title:'Entraînement U15', terrain:'Synthétique B (éclairé)', tenue:'Tenue d\'entraînement', coach:'Karim Traoré', need:14, notes:'' }],
+    [2, { type:'ecole', cat:'U6–U9', time:'14:00', end:'15:30', rdv:'13:50', title:'École de foot', terrain:'Gazon A (demi-terrain)', tenue:'Chasuble fournie, gourde', coach:'Amandine Royer', need:20, notes:'' }],
+    [2, { type:'entrainement', cat:'U15', time:'18:00', end:'19:30', rdv:'17:45', title:'Entraînement U15', terrain:'Synthétique B (éclairé)', tenue:'Tenue d\'entraînement', coach:'Karim Traoré', need:14, notes:'' }],
+    [2, { type:'entrainement', cat:'U13', time:'17:30', end:'19:00', rdv:'17:15', title:'Entraînement U13', terrain:'Synthétique B (éclairé)', tenue:'Tenue d\'entraînement', coach:'David Moreau', need:12, notes:'' }],
+    [4, { type:'entrainement', cat:'F U15', time:'18:30', end:'20:00', rdv:'18:15', title:'Entraînement Féminines U15', venue:'Gymnase de Nozay', terrain:'Salle (futsal)', address:'Rue des Écoles, 91620 Nozay', tenue:'Chaussures de salle obligatoires', coach:'Sophie Diallo', need:12, notes:'' }],
+  ];
+  const OPP = [['AS Villebon', true], ['ES Chilly-Mazarin', false], ['FC Villejust', true], ['US Longjumeau', false]];
+  const have = new Set(EVENTS.map(e => e.date + e.title));
+  let n = 0;
+  ['2026-09-14', '2026-09-21', '2026-09-28', '2026-10-05', '2026-10-12'].forEach((mon, w) => {
+    T.forEach(([off, t]) => { const d = new Date(mon + 'T12:00:00'); d.setDate(d.getDate() + off); const date = d.toISOString().slice(0, 10);
+      if (!have.has(date + t.title)) EVENTS.push({ ...base, ...t, id:'g' + (++n), date }); });
+    if (w >= 2) { const [opp, home] = OPP[w - 2], d = new Date(mon + 'T12:00:00'); d.setDate(d.getDate() + 6);
+      EVENTS.push({ ...base, id:'g' + (++n), type:'match', cat:'U15', date:d.toISOString().slice(0, 10), time:'15:00', end:'16:45', rdv: home ? '13:45' : '12:45', title:'U15 D1 — ' + (home ? 'vs ' : 'chez ') + opp, comp:'U15 · D1', opp, home,
+        venue: home ? 'Stade de Nozay' : 'Extérieur — ' + opp, terrain: home ? 'Terrain d\'honneur (gazon)' : 'À confirmer', address: home ? 'Rue du Stade, 91620 Nozay' : opp, tenue: home ? 'Maillot rouge, short noir' : 'Maillot blanc, short noir', coach:'Karim Traoré', need:14, notes: home ? '' : 'Départ en minibus du stade.' }); }
+  });
+})();
+/* Déplacements faits par glisser-déposer (démo, mémorisés dans ce navigateur). */
+const EV_ORIG = EVENTS.map(e => ({ id:e.id, date:e.date, rdv:e.rdv, time:e.time, end:e.end }));
+let MOVES = store('mnvdb_moves', {});
+EVENTS.forEach(e => { if (MOVES[e.id]) Object.assign(e, MOVES[e.id]); });
+const WEEKS = [...new Set(EVENTS.map(e => { const d = new Date(e.date + 'T12:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); }))].sort();
+let WEEK = 0, CONV_EV = null;
+let CONVOC = store('mnvdb_convoc', {}); // eventId -> { playerId: 'oui' (convoqué) | 'non' (non retenu) }
+const saveConvoc = () => put('mnvdb_convoc', CONVOC);
+const evById = id => EVENTS.find(e => e.id === id);
+const evPlayers = ev => PLAYERS.filter(p => p.cat === ev.cat);
+const dayFr = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', o);
+
+/** Envoyés / acceptés / refusés / en attente + statut (complet, en cours, incomplet, à convoquer). */
+function evStats(ev){
+  const c = CONVOC[ev.id] || {}, r = REPLIES[ev.id] || {};
+  const mine = evPlayers(ev).filter(p => c[p.id] === 'oui');
+  const sent = ev.seed.sent + mine.length;
+  const acc = ev.seed.acc + mine.filter(p => (r[p.id] || {}).v === 'oui').length;
+  const ref = ev.seed.ref + mine.filter(p => (r[p.id] || {}).v === 'non').length;
+  const wait = Math.max(0, sent - acc - ref);
+  const st = !sent ? ['todo', 'À convoquer', '#A9A6AC'] : acc >= ev.need ? ['ok', 'Complet', '#1E9E6E'] : acc + wait >= ev.need ? ['wait', 'En cours', '#D9822B'] : ['ko', 'Incomplet', '#E63946'];
+  return { sent, acc, ref, wait, need: ev.need, key: st[0], label: st[1], color: st[2] };
+}
+/** Prochain match / plateau de la catégorie du joueur (pour sa carte et le rappel). */
+function nextEventFor(p){ return p ? EVENTS.filter(e => e.cat === p.cat && (e.type === 'match' || e.type === 'plateau')).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0] || null : null; }
+
+function statBar(s){
+  const w = v => Math.round(v / Math.max(s.need, s.sent, 1) * 100);
+  return `<div class="flex h-2 rounded-full overflow-hidden bg-[#EFEBE4]" title="${s.acc} acceptés, ${s.wait} en attente, ${s.ref} refusés — besoin ${s.need}">
+    <span style="width:${w(s.acc)}%;background:#34D399"></span><span style="width:${w(s.wait)}%;background:#F4A261"></span><span style="width:${w(s.ref)}%;background:#E63946"></span></div>`;
+}
+const statusChip = s => `<span class="chip px-2.5 py-1 rounded-full" style="background:${s.color}1f;color:${s.color}">${s.label} · ${s.acc}/${s.need}</span>`;
+function infoRows(ev){
+  const row = (k, v) => v ? `<div class="flex gap-3 py-1.5 border-b border-line last:border-0"><span class="chip text-ash w-20 shrink-0 pt-0.5">${k}</span><span class="text-sm text-bone">${v}</span></div>` : '';
+  return row('Quand', dayFr(ev.date, { weekday:'long', day:'numeric', month:'long' }) + ` · ${ev.time}–${ev.end}`) + row('RDV', `<b>${ev.rdv}</b>`) + row('Lieu', ev.venue) + row('Terrain', ev.terrain)
+    + row('Adresse', `<a class="text-link" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(ev.address)}">${ev.address}</a>`) + row('Tenue', ev.tenue) + row('Encadrant', ev.coach) + row('Infos', ev.notes);
+}
+
+/* ---------- Vue Planning ---------- */
+function viewWeek(){
+  const start = new Date(WEEKS[WEEK] + 'T12:00:00'), days = [...Array(7)].map((_, k) => { const d = new Date(start); d.setDate(d.getDate() + k); return d.toISOString().slice(0, 10); });
+  const mine = ME.role === 'Joueur' ? PLAYERS.find(x => x.id === ME.playerId) : null;
+  const visible = ev => !mine || ev.cat === mine.cat;
+  const evs = EVENTS.filter(e => days.includes(e.date) && visible(e));
+  const staff = ME.role !== 'Joueur' && ME.role !== 'Parent';
+  const chip = (ev, col) => { const s = evStats(ev), [tl, tc] = EV_TYPES[ev.type], r = mine ? (REPLIES[ev.id] || {})[mine.id] : null;
+    return `<div class="evwrap relative">
+      <button type="button" onclick="openEvent('${ev.id}')" data-ev="${ev.id}" class="evchip w-full text-left rounded-lg p-2 mb-2" style="background:${tc}14;border-left:3px solid ${tc}" aria-describedby="tip-${ev.id}">
+        <span class="flex items-center justify-between gap-1"><b class="text-[11px] text-bone">${ev.time}</b><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}" title="${s.label}"></span></span>
+        <span class="block text-[11px] text-bone font-semibold leading-tight mt-0.5">${ev.title}</span>
+        <span class="block text-[10px] text-ash mt-0.5">RDV ${ev.rdv} · ${ev.terrain.split(' (')[0]}</span>
+        ${mine ? `<span class="block text-[10px] font-bold mt-1 ${r ? (r.v === 'oui' ? 'text-[#1E9E6E]' : 'text-blood') : 'text-[#D9822B]'}">${r ? (r.v === 'oui' ? '✓ Présent' : '✕ Absent') : 'Réponse attendue'}</span>`
+               : `<span class="block text-[10px] font-bold mt-1" style="color:${s.color}">${s.sent ? `${s.acc}/${s.need} acceptés` : 'À convoquer'}</span>`}
+      </button>
+      <div role="tooltip" id="tip-${ev.id}" class="evtip ${col >= 4 ? 'right-0' : 'left-0'}">
+        <p class="chip mb-1" style="color:${tc}">${tl} · ${ev.cat}</p>
+        <p class="font-bold text-bone text-sm leading-snug mb-2">${ev.title}</p>
+        <p class="text-xs text-ash"><b class="text-bone">${ev.time}–${ev.end}</b> · RDV <b class="text-bone">${ev.rdv}</b></p>
+        <p class="text-xs text-ash">${ev.venue} · ${ev.terrain}</p>
+        <div class="mt-3 pt-3 border-t border-line">
+          <div class="flex items-center justify-between mb-1.5"><span class="chip text-ash">Convocation</span>${statusChip(s)}</div>
+          ${statBar(s)}
+          <div class="grid grid-cols-4 gap-1 text-center mt-2">
+            ${[['Envoyées', s.sent, '#15151A'], ['Acceptées', s.acc, '#1E9E6E'], ['Refusées', s.ref, '#E63946'], ['Attente', s.wait, '#D9822B']].map(([k, v, c]) => `<div><p class="font-bold text-sm" style="color:${c}">${v}</p><p class="text-[9px] text-ash uppercase tracking-wider">${k}</p></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`; };
+  const legend = [['ok', 'Complet', '#1E9E6E'], ['wait', 'En cours (assez de réponses possibles)', '#D9822B'], ['ko', 'Incomplet', '#E63946'], ['todo', 'À convoquer', '#A9A6AC']];
+  return `<div class="view space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p class="eyebrow text-[11px] text-blood">Semaine du ${dayFr(days[0], { day:'numeric' })} au ${dayFr(days[6], { day:'numeric', month:'long' })}${mine ? ' · ' + mine.cat : ''}</p>
+      <div class="flex gap-2"><button class="btn btn-ghost w-9 h-9 rounded-lg" ${WEEK ? '' : 'disabled style="opacity:.4"'} onclick="WEEK=Math.max(0,WEEK-1);render('planning')" aria-label="Semaine précédente">‹</button><button class="btn btn-ghost w-9 h-9 rounded-lg" ${WEEK < WEEKS.length - 1 ? '' : 'disabled style="opacity:.4"'} onclick="WEEK=Math.min(WEEKS.length-1,WEEK+1);render('planning')" aria-label="Semaine suivante">›</button></div>
+    </div>
+    ${mine ? '' : `<div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-ash">${legend.map(([, l, c]) => `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${c}"></span>${l}</span>`).join('')}<span class="ml-auto">Survolez un créneau pour le détail · cliquez pour ouvrir</span></div>`}
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+      ${days.map((d, col) => `<div class="card p-3 min-h-[150px]" data-drop="${d}"><p class="chip text-ash mb-2">${dayFr(d, { weekday:'long', day:'numeric' })}</p>${evs.filter(e => e.date === d).sort((a, b) => a.time.localeCompare(b.time)).map(e => chip(e, col)).join('') || '<p class="text-[11px] text-ash/60">—</p>'}</div>`).join('')}
+    </div>
+    <div class="card overflow-hidden">
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between"><p class="eyebrow text-[11px] text-blood">Cette semaine · ${evs.length} créneau(x)</p>${staff ? `<button onclick="goConvoc()" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs">Toutes les convocations</button>` : ''}</div>
+      ${evs.map(ev => { const s = evStats(ev), [tl, tc] = EV_TYPES[ev.type]; return `<button onclick="openEvent('${ev.id}')" class="prow w-full text-left grid sm:grid-cols-[7rem_minmax(0,1fr)_14rem] gap-2 sm:gap-4 items-center px-5 py-3 border-b border-line last:border-0">
+        <span><b class="text-sm text-bone">${dayFr(ev.date, { weekday:'short', day:'numeric' })}</b><span class="block text-[11px] text-ash">${ev.time} · RDV ${ev.rdv}</span></span>
+        <span class="min-w-0"><span class="chip" style="color:${tc}">${tl} · ${ev.cat}</span><span class="block font-semibold text-bone text-sm truncate">${ev.title}</span><span class="block text-[11px] text-ash truncate">${ev.venue} · ${ev.terrain}</span></span>
+        <span>${mine ? '' : `<span class="flex items-center justify-between mb-1">${statusChip(s)}<span class="text-[10px] text-ash">${s.sent} env. · ${s.ref} ref.</span></span>${statBar(s)}`}</span>
+      </button>`; }).join('') || '<p class="px-5 py-6 text-sm text-ash">Aucun créneau cette semaine.</p>'}
+    </div>
+    ${staff ? `<button class="btn btn-red px-4 py-2.5 rounded-lg text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Ajouter un événement</button>` : ''}
+  </div>`;
+}
+
+/* ===================== PLANNING : vues Semaine / Calendrier / Gantt ===================== */
+let PLAN_MODE = store('mnvdb_planmode', 'semaine'), MONTH = 0;
+const MONTHS = [...new Set(EVENTS.map(e => e.date.slice(0, 7)))].sort();
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const isoDay = d => d.toISOString().slice(0, 10);
+const mineCat = () => ME.role === 'Joueur' ? (PLAYERS.find(x => x.id === ME.playerId) || {}).cat : null;
+const visibleEvents = () => { const c = mineCat(); return EVENTS.filter(e => !c || e.cat === c); };
+function setPlanMode(m){ PLAN_MODE = m; put('mnvdb_planmode', m); render('planning'); }
+
+/** Info-bulle commune (survol / focus) d'un créneau. */
+function evTip(ev, right){
+  const s = evStats(ev), [tl, tc] = EV_TYPES[ev.type], c = mineCat(), r = c ? (REPLIES[ev.id] || {})[ME.playerId] : null;
+  return `<div role="tooltip" class="evtip ${right ? 'right-0' : 'left-0'}">
+    <p class="chip mb-1" style="color:${tc}">${tl} · ${ev.cat}</p>
+    <p class="font-bold text-bone text-sm leading-snug mb-2">${ev.title}</p>
+    <p class="text-xs text-ash">${dayFr(ev.date, { weekday:'long', day:'numeric', month:'long' })}</p>
+    <p class="text-xs text-ash"><b class="text-bone">${ev.time}–${ev.end}</b> · RDV <b class="text-bone">${ev.rdv}</b></p>
+    <p class="text-xs text-ash">${ev.venue} · ${ev.terrain}</p>
+    ${c ? `<p class="text-xs font-bold mt-2 ${r ? (r.v === 'oui' ? 'text-[#1E9E6E]' : 'text-blood') : 'text-[#D9822B]'}">${r ? (r.v === 'oui' ? '✓ Tu as confirmé' : '✕ Absence signalée') : 'Réponse attendue'}</p>` : `<div class="mt-3 pt-3 border-t border-line">
+      <div class="flex items-center justify-between mb-1.5"><span class="chip text-ash">Convocation</span>${statusChip(s)}</div>${statBar(s)}
+      <div class="grid grid-cols-4 gap-1 text-center mt-2">${[['Envoyées', s.sent, '#15151A'], ['Acceptées', s.acc, '#1E9E6E'], ['Refusées', s.ref, '#E63946'], ['Attente', s.wait, '#D9822B']].map(([k, v, col]) => `<div><p class="font-bold text-sm" style="color:${col}">${v}</p><p class="text-[9px] text-ash uppercase tracking-wider">${k}</p></div>`).join('')}</div></div>`}
+  </div>`;
+}
+
+function viewPlanning(){
+  const MODES = [['semaine', 'Semaine', 'M3 5h18v14H3zM3 10h18M9 5v14'], ['calendrier', 'Calendrier', 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z'], ['gantt', 'Gantt', 'M3 6h10M7 12h12M5 18h8']];
+  const seg = `<span class="seg !p-1" role="group" aria-label="Affichage du planning">${MODES.map(([k, l, d]) => `<button onclick="setPlanMode('${k}')" class="${PLAN_MODE === k ? 'on' : ''} !w-auto !px-3 gap-1.5 !flex items-center text-xs font-bold" aria-pressed="${PLAN_MODE === k}"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>${l}</button>`).join('')}</span>`;
+  const body = PLAN_MODE === 'calendrier' ? viewCalendar() : PLAN_MODE === 'gantt' ? viewGantt() : viewWeek();
+  const nMoves = Object.keys(MOVES).length, canDrag = ['Coach', 'Admin'].includes(ME.role);
+  return `<div class="view space-y-5"><div class="flex flex-wrap items-center justify-end gap-3">${canDrag ? `<span class="text-[11px] text-ash mr-auto flex items-center gap-1.5"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>Glissez-déposez un créneau pour le déplacer${PLAN_MODE === 'gantt' ? ' (horaire au quart d\'heure, ou vers un autre jour)' : ' vers un autre jour'}</span>${nMoves ? `<button onclick="resetMoves()" class="btn btn-ghost px-3 py-1.5 rounded-full text-xs">Annuler ${nMoves} déplacement(s)</button>` : ''}` : ''}${seg}</div>${body}</div>`;
+}
+
+/* ---------- Calendrier mensuel ---------- */
+function viewCalendar(){
+  const ym = MONTHS[MONTH] || MONTHS[0], first = new Date(ym + '-01T12:00:00');
+  const start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+  const cells = [...Array(42)].map((_, k) => { const d = new Date(start); d.setDate(start.getDate() + k); return isoDay(d); });
+  const rows = cells.slice(35).every(d => d.slice(0, 7) !== ym) ? cells.slice(0, 35) : cells;
+  const evs = visibleEvents(), today = '2026-09-10';
+  const legend = Object.values(EV_TYPES).map(([l, c]) => `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:${c}"></span>${l}</span>`).join('');
+  return `<div class="space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p class="display text-3xl text-bone">${first.toLocaleDateString('fr-FR', { month:'long', year:'numeric' })}</p>
+      <div class="flex items-center gap-2"><button class="btn btn-ghost w-9 h-9 rounded-lg" ${MONTH ? '' : 'disabled style="opacity:.4"'} onclick="MONTH=Math.max(0,MONTH-1);render('planning')" aria-label="Mois précédent">‹</button><button class="btn btn-ghost w-9 h-9 rounded-lg" ${MONTH < MONTHS.length - 1 ? '' : 'disabled style="opacity:.4"'} onclick="MONTH=Math.min(MONTHS.length-1,MONTH+1);render('planning')" aria-label="Mois suivant">›</button></div>
+    </div>
+    <div class="flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-ash">${legend}<span class="ml-auto">Pastille = statut de la convocation</span></div>
+    <div class="card overflow-visible">
+      <div class="grid grid-cols-[repeat(7,minmax(0,1fr))] border-b border-line bg-panel2 rounded-t-2xl">${['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map(d => `<p class="chip text-ash text-center py-2.5">${d}</p>`).join('')}</div>
+      <div class="grid grid-cols-[repeat(7,minmax(0,1fr))]">${rows.map((d, k) => { const out = d.slice(0, 7) !== ym, list = evs.filter(e => e.date === d).sort((a, b) => a.time.localeCompare(b.time));
+        return `<div data-drop="${d}" class="calcell min-w-0 min-h-[6.5rem] sm:min-h-[8rem] p-1 sm:p-1.5 border-b border-r border-line ${k % 7 === 6 ? 'border-r-0' : ''} ${out ? 'bg-[#FBFAF7]' : ''}">
+          <p class="text-[11px] font-bold mb-1 ${d === today ? 'w-6 h-6 rounded-full bg-blood text-white grid place-items-center' : out ? 'text-ash/50' : 'text-bone'}">${+d.slice(8)}</p>
+          ${list.map(ev => { const s = evStats(ev), tc = EV_TYPES[ev.type][1]; return `<div class="evwrap relative">
+            <button type="button" onclick="openEvent('${ev.id}')" data-ev="${ev.id}" class="evchip w-full text-left rounded-md px-1.5 py-1 mb-1 flex items-center gap-1" style="background:${tc}1c;border-left:3px solid ${tc}">
+              <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${s.color}"></span>
+              <span class="text-[10px] font-bold text-bone shrink-0">${ev.time.replace(':00', 'h')}</span>
+              <span class="text-[10px] text-bone truncate hidden sm:inline">${ev.cat} · ${ev.type === 'match' || ev.type === 'plateau' ? (ev.opp || ev.title) : EV_TYPES[ev.type][0]}</span>
+            </button>${evTip(ev, k % 7 >= 4)}</div>`; }).join('')}
+        </div>`; }).join('')}</div>
+    </div>
+    <p class="text-[11px] text-ash">Les créneaux à partir du 21 septembre sont générés à partir du calendrier type (entraînements récurrents et matchs) : convocations à envoyer.</p>
+  </div>`;
+}
+
+/* ---------- Gantt (axe des heures, une ligne par créneau, regroupé par jour) ---------- */
+function viewGantt(){
+  const start = new Date(WEEKS[WEEK] + 'T12:00:00'), days = [...Array(7)].map((_, k) => { const d = new Date(start); d.setDate(d.getDate() + k); return isoDay(d); });
+  const evs = visibleEvents().filter(e => days.includes(e.date));
+  const H0 = 8 * 60, H1 = 22 * 60, pct = m => ((Math.max(H0, Math.min(H1, m)) - H0) / (H1 - H0) * 100).toFixed(2);
+  const conflict = ev => evs.some(o => o !== ev && o.date === ev.date && o.venue === ev.venue && o.terrain === ev.terrain && toMin(o.rdv) < toMin(ev.end) && toMin(ev.rdv) < toMin(o.end));
+  const hours = [...Array(15)].map((_, k) => 8 + k);
+  const axis = `<div class="relative h-6">${hours.map(hh => `<span class="absolute -translate-x-1/2 text-[10px] text-ash" style="left:${pct(hh * 60)}%">${hh}h</span>`).join('')}</div>`;
+  const grid = `<div class="absolute inset-0 pointer-events-none">${hours.map(hh => `<span class="absolute top-0 bottom-0 border-l ${hh % 2 ? 'border-line/50' : 'border-line'}" style="left:${pct(hh * 60)}%"></span>`).join('')}</div>`;
+  const nConf = evs.filter(conflict).length;
+  const rows = days.map(d => { const list = evs.filter(e => e.date === d).sort((a, b) => a.time.localeCompare(b.time)); if (!list.length) return '';
+    return `<div class="grid grid-cols-[13rem_minmax(0,1fr)] bg-panel2 border-y border-line"><p class="px-4 py-2 chip text-bone">${dayFr(d, { weekday:'long', day:'numeric', month:'long' })}</p><span></span></div>`
+      + list.map((ev, i) => { const s = evStats(ev), [tl, tc] = EV_TYPES[ev.type], cf = conflict(ev);
+        const a = pct(toMin(ev.rdv)), b = pct(toMin(ev.time)), c = pct(toMin(ev.end));
+        return `<div class="grid grid-cols-[13rem_minmax(0,1fr)] items-center border-b border-line/70 last:border-0">
+          <button type="button" onclick="openEvent('${ev.id}')" class="plink px-4 py-2.5 min-w-0 !items-start flex-col !gap-0">
+            <span class="flex items-center gap-1.5 w-full"><span class="w-2 h-2 rounded-full shrink-0" style="background:${s.color}" title="${s.label}"></span><span class="text-xs font-bold text-bone truncate">${ev.title}</span></span>
+            <span class="text-[10px] text-ash truncate w-full">${ev.terrain}${cf ? ' · <b class="text-blood">conflit terrain</b>' : ''}</span>
+          </button>
+          <div class="relative h-12" data-gdate="${d}">${grid}
+            <div class="evwrap absolute top-2 bottom-2" style="left:${a}%;width:${(c - a).toFixed(2)}%">
+              <button type="button" onclick="openEvent('${ev.id}')" data-ev="${ev.id}" class="evchip gbarx w-full h-full rounded-md flex overflow-hidden ${cf ? 'ring-2 ring-blood ring-offset-1' : ''}" aria-label="${ev.title}, RDV ${ev.rdv}, ${ev.time} à ${ev.end}">
+                <span class="h-full" style="width:${((b - a) / (c - a) * 100).toFixed(1)}%;background:repeating-linear-gradient(135deg,${tc}55 0 4px,${tc}22 4px 8px)" title="RDV ${ev.rdv}"></span>
+                <span class="h-full flex-1 flex items-center px-1.5 text-[10px] font-bold text-white truncate" style="background:${tc}">${ev.time}–${ev.end}</span>
+              </button>${evTip(ev, +a > 55)}
+            </div>
+          </div>
+        </div>`; }).join(''); }).join('');
+  return `<div class="space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p class="eyebrow text-[11px] text-blood">Gantt · semaine du ${dayFr(days[0], { day:'numeric' })} au ${dayFr(days[6], { day:'numeric', month:'long' })}</p>
+      <div class="flex gap-2"><button class="btn btn-ghost w-9 h-9 rounded-lg" ${WEEK ? '' : 'disabled style="opacity:.4"'} onclick="WEEK=Math.max(0,WEEK-1);render('planning')" aria-label="Semaine précédente">‹</button><button class="btn btn-ghost w-9 h-9 rounded-lg" ${WEEK < WEEKS.length - 1 ? '' : 'disabled style="opacity:.4"'} onclick="WEEK=Math.min(WEEKS.length-1,WEEK+1);render('planning')" aria-label="Semaine suivante">›</button></div>
+    </div>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-ash">
+      <span class="flex items-center gap-1.5"><span class="w-5 h-2.5 rounded-sm" style="background:repeating-linear-gradient(135deg,#5EB0EF55 0 4px,#5EB0EF22 4px 8px)"></span>RDV → coup d'envoi</span>
+      <span class="flex items-center gap-1.5"><span class="w-5 h-2.5 rounded-sm bg-[#5EB0EF]"></span>Séance / match</span>
+      ${Object.values(EV_TYPES).map(([l, c]) => `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:${c}"></span>${l}</span>`).join('')}
+      ${nConf ? `<span class="ml-auto chip px-2.5 py-1 rounded-full bg-blood/10 text-blood">${nConf} créneau(x) en conflit de terrain</span>` : '<span class="ml-auto chip text-[#1E9E6E]">Aucun conflit de terrain</span>'}
+    </div>
+    <div class="card overflow-x-auto"><div class="min-w-[760px]">
+      <div class="grid grid-cols-[13rem_minmax(0,1fr)] items-end border-b border-line pt-3"><p class="chip text-ash px-4 pb-2">Créneau</p><div class="pr-3">${axis}</div></div>
+      ${rows || '<p class="px-5 py-8 text-sm text-ash">Aucun créneau cette semaine.</p>'}
+    </div></div>
+  </div>`;
+}
+
+/* ---------- Glisser-déposer ---------- */
+const hhmm = m => { m = Math.max(0, Math.min(23 * 60 + 45, m)); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const shiftT = (t, dm) => hhmm(toMin(t) + dm);
+function moveEvent(id, date, dm){
+  const ev = evById(id); if (!ev) return;
+  if (date) ev.date = date;
+  if (dm) { ev.rdv = shiftT(ev.rdv, dm); ev.time = shiftT(ev.time, dm); ev.end = shiftT(ev.end, dm); }
+  const o = EV_ORIG.find(x => x.id === id);
+  if (o && o.date === ev.date && o.time === ev.time) delete MOVES[id]; else MOVES[id] = { date:ev.date, rdv:ev.rdv, time:ev.time, end:ev.end };
+  put('mnvdb_moves', MOVES); render('planning');
+  toast('Déplacé : ' + ev.title + ' → ' + dayFr(ev.date, { weekday:'short', day:'numeric', month:'short' }) + ' · ' + ev.time + ' (RDV ' + ev.rdv + ')');
+}
+function resetMoves(){ EV_ORIG.forEach(o => Object.assign(evById(o.id), o)); MOVES = {}; put('mnvdb_moves', MOVES); render('planning'); toast('Planning d\'origine rétabli'); }
+
+function initPlanDnD(){
+  if (!['Coach', 'Admin'].includes(ME.role)) return;
+  /* Semaine / Calendrier : glisser une étiquette vers un autre jour (HTML5) */
+  document.querySelectorAll('#content .evchip:not(.gbarx)').forEach(el => {
+    el.draggable = true; el.classList.add('dnd');
+    el.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', el.dataset.ev); e.dataTransfer.effectAllowed = 'move'; el.classList.add('dragging'); document.body.classList.add('is-dragging'); });
+    el.addEventListener('dragend', () => { el.classList.remove('dragging'); document.body.classList.remove('is-dragging'); document.querySelectorAll('.dropok').forEach(c => c.classList.remove('dropok')); });
+  });
+  document.querySelectorAll('#content [data-drop]').forEach(c => {
+    c.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; c.classList.add('dropok'); });
+    c.addEventListener('dragleave', e => { if (!c.contains(e.relatedTarget)) c.classList.remove('dropok'); });
+    c.addEventListener('drop', e => { e.preventDefault(); c.classList.remove('dropok'); const id = e.dataTransfer.getData('text/plain'), ev = evById(id); if (ev && ev.date !== c.dataset.drop) moveEvent(id, c.dataset.drop, 0); });
+  });
+  /* Gantt : barre déplaçable à la souris ou au doigt (pointer events), pas de 15 min, autre jour possible */
+  document.querySelectorAll('#content .gbarx').forEach(bar => {
+    const wrap = bar.parentElement, track = wrap.parentElement;
+    bar.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      const ev0 = evById(bar.dataset.ev), x0 = e.clientX, y0 = e.clientY, perMin = track.getBoundingClientRect().width / (14 * 60);
+      let moved = false, dm = 0, target = null, lbl = null;
+      bar.setPointerCapture(e.pointerId);
+      const mv = p => {
+        const dx = p.clientX - x0, dy = p.clientY - y0;
+        if (!moved && Math.hypot(dx, dy) < 5) return;
+        if (!moved) { moved = true; wrap.classList.add('gdrag'); lbl = document.createElement('span'); lbl.className = 'glbl'; wrap.appendChild(lbl); }
+        dm = Math.round(dx / perMin / 15) * 15;
+        wrap.style.transform = 'translate(' + (dm * perMin).toFixed(1) + 'px,' + dy + 'px)';
+        wrap.style.pointerEvents = 'none'; const under = document.elementFromPoint(p.clientX, p.clientY); wrap.style.pointerEvents = '';
+        document.querySelectorAll('.droprow').forEach(r => r.classList.remove('droprow'));
+        target = under && under.closest('[data-gdate]'); if (target) target.classList.add('droprow');
+        const nd = target ? target.dataset.gdate : ev0.date;
+        lbl.textContent = (nd !== ev0.date ? dayFr(nd, { weekday:'short', day:'numeric' }) + ' · ' : '') + 'RDV ' + shiftT(ev0.rdv, dm) + ' · ' + shiftT(ev0.time, dm) + '–' + shiftT(ev0.end, dm);
+      };
+      const up = () => {
+        bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up);
+        if (!moved) return;
+        bar._dragged = true; setTimeout(() => { bar._dragged = false; }, 0);
+        const nd = target ? target.dataset.gdate : ev0.date;
+        if (dm || nd !== ev0.date) moveEvent(ev0.id, nd, dm); else render('planning');
+      };
+      bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
+    });
+    bar.addEventListener('click', e => { if (bar._dragged) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  });
+}
+
+/* ---------- Fiche d'un créneau (modale) ---------- */
+function openEvent(id){
+  const ev = evById(id), s = evStats(ev), [tl, tc] = EV_TYPES[ev.type], staff = ME.role !== 'Joueur' && ME.role !== 'Parent';
+  const kid = ME.playerId ? PLAYERS.find(x => x.id === ME.playerId) : null, concerned = kid && kid.cat === ev.cat;
+  closeEvent();
+  document.body.insertAdjacentHTML('beforeend', `<div id="evModal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[#15151A]/60 backdrop-blur-sm" onclick="if(event.target===this)closeEvent()">
+    <div class="w-full max-w-lg max-h-[calc(100vh-2rem)] overflow-auto bg-panel rounded-2xl p-6 sm:p-7 view shadow-[0_40px_80px_-40px_rgba(21,21,26,.7)]" role="dialog" aria-modal="true" aria-labelledby="evTitle">
+      <div class="flex items-start justify-between gap-3 mb-4"><div><p class="chip mb-1" style="color:${tc}">${tl} · ${ev.cat}</p><h3 id="evTitle" class="display text-2xl text-bone">${ev.title}</h3></div>
+        <button onclick="closeEvent()" class="w-9 h-9 rounded-full ring-1 ring-line grid place-items-center shrink-0 hover:text-blood" aria-label="Fermer">✕</button></div>
+      <div class="mb-5">${infoRows(ev)}</div>
+      ${ME.role === 'Joueur' && !concerned ? '' : `<div class="rounded-xl border border-line bg-panel2 p-4 mb-5">
+        <div class="flex items-center justify-between mb-2"><span class="chip text-ash">Convocation</span>${statusChip(s)}</div>${statBar(s)}
+        <p class="text-xs text-ash mt-2">${s.sent} envoyée(s) · <b class="text-[#1E9E6E]">${s.acc} acceptée(s)</b> · <b class="text-blood">${s.ref} refusée(s)</b> · ${s.wait} en attente — besoin de ${s.need} joueurs.</p></div>`}
+      <div class="flex flex-wrap gap-2">
+        ${staff ? `<button onclick="closeEvent();goConvoc('${ev.id}')" class="btn btn-red px-5 py-2.5 rounded-full text-sm">Gérer la convocation</button>` : ''}
+        ${concerned ? replyCtl(kid, ev, ME.role === 'Joueur' ? 'self' : 'parent') : ''}
+        <a href="https://maps.google.com/?q=${encodeURIComponent(ev.address)}" target="_blank" rel="noopener" class="btn btn-ghost px-5 py-2.5 rounded-full text-sm">Itinéraire</a>
+      </div>
+    </div></div>`);
+  document.addEventListener('keydown', escEvent);
+}
+function escEvent(e){ if (e.key === 'Escape') closeEvent(); }
+function closeEvent(){ const m = document.getElementById('evModal'); if (m) m.remove(); document.removeEventListener('keydown', escEvent); }
+
+/* ---------- Vue Convocations (par créneau) ---------- */
+function goConvoc(id){ CONV_EV = id || CONV_EV; go('convocations'); }
+function setConvoc(eid, pid, v){ if (!CONVOC[eid]) CONVOC[eid] = {}; CONVOC[eid][pid] = CONVOC[eid][pid] === v ? null : v; saveConvoc(); render('convocations'); }
+function convokeAll(eid){ const ev = evById(eid); if (!CONVOC[eid]) CONVOC[eid] = {}; evPlayers(ev).filter(p => !activeHealth(p) && !p.injured).forEach(p => CONVOC[eid][p.id] = 'oui'); saveConvoc(); render('convocations'); toast('Joueurs disponibles convoqués'); }
+function viewConvocations(){
+  const upcoming = EVENTS.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const ev = evById(CONV_EV) || upcoming.find(e => e.type === 'match') || upcoming[0]; CONV_EV = ev.id;
+  const s = evStats(ev), c = CONVOC[ev.id] || {}, r = REPLIES[ev.id] || {}, [tl, tc] = EV_TYPES[ev.type], list = evPlayers(ev);
+  return `<div class="view space-y-6">
+    <div class="flex gap-2 overflow-x-auto pb-1">${upcoming.map(e => { const st = evStats(e); return `<button onclick="goConvoc('${e.id}')" class="shrink-0 text-left rounded-xl px-3 py-2 border ${e.id === ev.id ? 'border-blood bg-blood/5' : 'border-line bg-panel hover:bg-panel2'}">
+      <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:${st.color}"></span><span class="text-[11px] font-bold text-bone">${dayFr(e.date, { weekday:'short', day:'numeric', month:'short' })} · ${e.time}</span></span>
+      <span class="block text-[11px] text-ash">${e.title}</span></button>`; }).join('')}</div>
+    <div class="grid lg:grid-cols-[1.1fr_.9fr] gap-6">
+      <div class="card p-6"><p class="chip mb-1" style="color:${tc}">${tl} · ${ev.cat}</p><p class="display text-2xl text-bone mb-4">${ev.title}</p>${infoRows(ev)}
+        <button onclick="WEEK=Math.max(0,WEEKS.findIndex((w,k)=>!WEEKS[k+1]||WEEKS[k+1]>'${ev.date}'));MONTH=Math.max(0,MONTHS.indexOf('${ev.date.slice(0,7)}'));go('planning')" class="btn btn-ghost px-4 py-2 rounded-full text-xs mt-4">Voir au planning</button></div>
+      <div class="card p-6">
+        <div class="flex items-center justify-between mb-3"><p class="eyebrow text-[11px] text-blood">Suivi des réponses</p>${statusChip(s)}</div>
+        ${statBar(s)}
+        <div class="grid grid-cols-4 gap-2 text-center mt-4">${[['Envoyées', s.sent, '#15151A'], ['Acceptées', s.acc, '#1E9E6E'], ['Refusées', s.ref, '#E63946'], ['En attente', s.wait, '#D9822B']].map(([k, v, col]) => `<div class="rounded-xl bg-panel2 border border-line py-3"><p class="display text-3xl" style="color:${col}">${v}</p><p class="chip text-ash">${k}</p></div>`).join('')}</div>
+        <p class="text-xs text-ash mt-4">Besoin : <b class="text-bone">${s.need} joueurs</b>. ${s.key === 'ok' ? 'L\'effectif est complet.' : s.key === 'wait' ? `Il manque ${s.need - s.acc} acceptation(s) ; ${s.wait} réponse(s) encore attendue(s).` : s.key === 'ko' ? `Même si tous répondent oui, il manque ${s.need - s.acc - s.wait} joueur(s) : convoquez-en d'autres.` : 'Aucune convocation envoyée.'} Les chiffres incluent les joueurs de la catégorie hors démo.</p>
+        <div class="flex flex-wrap gap-2 mt-4"><button onclick="convokeAll('${ev.id}')" class="btn btn-ghost px-4 py-2 rounded-full text-xs">Convoquer les disponibles</button><button class="btn btn-red px-4 py-2 rounded-full text-xs" onclick="toast('Convocation envoyée — RDV ${ev.rdv}, ${ev.terrain.replace(/'/g, '’')}')">Envoyer / relancer</button></div>
+      </div>
+    </div>
+    <div class="card p-6"><p class="eyebrow text-[11px] text-blood mb-4">Joueurs ${ev.cat} de la démo</p>
+      <div class="space-y-2">${list.length ? list.map((p, i) => { const st = c[p.id], rep = r[p.id], h = activeHealth(p) || p.injured; return `
+        <div class="flex flex-wrap items-center gap-3 rounded-xl bg-panel2 border border-line p-3">
+          ${pLink(p, photoImg(p, 38, PLAYERS.indexOf(p), 'rounded-full'))}
+          <div class="flex-1 min-w-[8rem]"><p class="font-bold text-bone text-sm">${pLink(p, p.name)} ${h ? '🩹' : ''}</p><p class="text-[11px] text-ash">${p.pos} · ${h ? '<span class="text-blood">indisponible</span>' : 'disponible'}</p></div>
+          <span class="chip px-2.5 py-1 rounded-full ${st !== 'oui' ? 'bg-white text-ash border border-line' : !rep ? 'bg-gold/20 text-[#9A5B1C]' : rep.v === 'oui' ? 'bg-mint/20 text-[#17805A]' : 'bg-blood/10 text-blood'}">${st !== 'oui' ? (st === 'non' ? 'Non retenu' : 'Non convoqué') : !rep ? 'En attente' : rep.v === 'oui' ? 'Accepté · ' + rep.by : 'Refusé · ' + rep.by}</span>
+          <div class="flex gap-1.5">
+            <button onclick="setConvoc('${ev.id}',${p.id},'oui')" class="w-9 h-9 rounded-lg grid place-items-center ${st === 'oui' ? 'bg-mint text-black' : 'btn-ghost'}" title="Convoquer">✓</button>
+            <button onclick="setConvoc('${ev.id}',${p.id},'non')" class="w-9 h-9 rounded-lg grid place-items-center ${st === 'non' ? 'bg-blood text-white' : 'btn-ghost'}" title="Non retenu">✕</button>
+          </div>
+        </div>`; }).join('') : '<p class="text-sm text-ash">Aucun joueur de cette catégorie dans la démo.</p>'}</div>
     </div>
   </div>`;
 }
@@ -773,22 +1552,16 @@ function initGame(){
 const PLAYER_VIEWS = ['macarte','planning']; // seules vues accessibles à un joueur
 const VIEWS = { macarte:viewMaCarte, dashboard:viewDashboard, joueurs:()=>viewJoueurs(), matchs:viewMatchs, planning:viewPlanning, convocations:viewConvocations, messagerie:viewMessagerie, inscriptions:viewInscriptions };
 const TITLES = { macarte:'Ma carte', dashboard:'Tableau de bord', joueurs:'Joueurs', matchs:'Matchs & notes', planning:'Planning', convocations:'Convocations', messagerie:'Messagerie', inscriptions:'Inscriptions & paiements' };
+VIEWS.classements = viewClassements; TITLES.classements = 'Classements'; PLAYER_VIEWS.push('classements');
+VIEWS.messagerie = () => viewMessagerie() + inboxPanel();
 let current='dashboard';
 function setTitle(t){ document.getElementById('pageTitle').textContent=t; }
-function render(id){ document.getElementById('content').innerHTML = VIEWS[id](); if(id==='messagerie'){ const b=document.getElementById('chatBox'); if(b)b.scrollTop=b.scrollHeight; } if(id==='macarte') initGame(); }
-function go(id){ if(ME.role==='Joueur' && !PLAYER_VIEWS.includes(id)) id='macarte'; current=id; setTitle(TITLES[id]); render(id);
+function render(id){ document.getElementById('content').innerHTML = VIEWS[id](); if(id==='messagerie'){ const b=document.getElementById('chatBox'); if(b)b.scrollTop=b.scrollHeight; loadInbox(); } if(id==='macarte') initGame(); if(id==='planning') initPlanDnD(); }
+function go(id){ if(ME.role==='Joueur' && !PLAYER_VIEWS.includes(id)) id='macarte'; current=id; BACK = { label: TITLES[id], fn: () => go(id) }; setTitle(TITLES[id]); render(id);
   document.querySelectorAll('#nav .nav-item').forEach(n=>n.classList.toggle('active', n.dataset.id===id));
   if(window.innerWidth<1024) toggleSidebar(false);
   document.getElementById('content').scrollTo?.(0,0); window.scrollTo(0,0);
 }
-function filterCat(c,e){ document.querySelectorAll('.cat-btn').forEach(b=>b.classList.replace('btn-red','btn-ghost')); e.target.classList.replace('btn-ghost','btn-red');
-  const list = c==='Tous'?PLAYERS:PLAYERS.filter(p=>p.cat===c);
-  document.getElementById('playerGrid').innerHTML = list.map((p,i)=>document.querySelector(`#playerGrid`)&&'').join?'':''; render('joueurs');
-  // simple re-render with filter
-  const grid=document.getElementById('playerGrid'); if(grid){ grid.innerHTML = (c==='Tous'?PLAYERS:PLAYERS.filter(p=>p.cat===c)).map((p,i)=>playerCard(p,i)).join(''); }
-}
-function playerCard(p,i){ return `<button onclick="openPlayer(${p.id})" class="card p-5 text-left hover:border-blood/60 transition-colors group"><div class="flex items-start justify-between mb-4">${photoImg(p,52,i,'rounded-full')}<div class="text-right"><p class="display text-2xl" style="color:${ratingColor(p.rating)}">${p.rating}</p><p class="chip text-ash">Note moy.</p></div></div><p class="font-bold text-bone group-hover:text-blood transition-colors">${p.name} ${p.injured?'🩹':''}</p><p class="text-xs text-ash mb-3">#${p.num} · ${p.pos} · ${p.cat}</p><div class="grid grid-cols-3 gap-2 text-center pt-3 border-t border-line"><div><p class="font-bold text-bone text-sm">${p.goals}</p><p class="chip text-ash">Buts</p></div><div><p class="font-bold text-bone text-sm">${p.assists}</p><p class="chip text-ash">Passes</p></div><div><p class="font-bold text-bone text-sm">${p.presence}%</p><p class="chip text-ash">Prés.</p></div></div></button>`; }
-function quickSearch(v){ if(ME.role==='Joueur') return; if(current!=='joueurs'){ go('joueurs'); } const grid=document.getElementById('playerGrid'); if(grid) grid.innerHTML = PLAYERS.filter(p=>p.name.toLowerCase().includes(v.toLowerCase())).map((p,i)=>playerCard(p,i)).join(''); }
 
 /* ============================ SHELL ============================ */
 function buildNav(){
@@ -813,18 +1586,23 @@ document.querySelectorAll('.role-tab').forEach(t=>t.onclick=()=>{
 });
 function doLogin(){
   const pl = ME.role==='Joueur' ? PLAYERS.find(x=>x.id===+document.getElementById('loginPlayer').value) : null;
-  ME.playerId = pl ? pl.id : null;
+  ME.playerId = pl ? pl.id : (ME.role==='Parent' ? 1 : null); // démo : le parent connecté est celui de Lucas Martin (id 1)
   ME.name = pl ? pl.name : ROLES[ME.role].name; ME.initials=initials(ME.name);
   document.getElementById('login').setAttribute('x-hide','');
   document.getElementById('app').removeAttribute('x-hide');
   document.getElementById('meName').textContent=ME.name;
-  document.getElementById('meRole').textContent = pl ? 'Joueur · ' + pl.cat : ME.role+' · FC MNVDB';
+  document.getElementById('meRole').textContent = pl ? 'Joueur · ' + pl.cat : ME.role==='Parent' ? 'Parent de ' + PLAYERS[0].name.split(' ')[0] : ME.role+' · FC MNVDB';
   document.getElementById('searchBox').toggleAttribute('x-hide', !!pl);
   document.getElementById('meAvatar').textContent=ME.initials;
-  buildNav(); go(pl ? 'macarte' : 'dashboard');
+  buildNav(); go(pl ? 'macarte' : 'dashboard'); reminders();
+  if (!pl && window.clubInbox) clubInbox.list().then(l => navBadge(l.filter(m => !m.read).length));
 }
 if (location.hash === '#joueur') document.querySelector('.role-tab[data-role="Joueur"]').click();
+/* Démo en un clic : espace.html?demo=joueur|coach|parent|admin */
+(function(){ const d = new URLSearchParams(location.search).get('demo'), role = { joueur:'Joueur', coach:'Coach', parent:'Parent', admin:'Admin' }[d]; if (!role) return;
+  document.querySelector('.role-tab[data-role="' + role + '"]').click(); doLogin(); if (d === 'coach') go('joueurs'); if (d === 'parent') openPlayer(1); })();
 function logout(){ document.getElementById('app').setAttribute('x-hide',''); document.getElementById('login').removeAttribute('x-hide'); }
 </script>
+<script src="contact.js"></script>
 </body>
 </html>

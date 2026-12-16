@@ -37,28 +37,47 @@ const competition = {
       "Les mêmes éducateurs, les mêmes installations et la même exigence : seul le calendrier change.") + `
     <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
 ${photoCard({
-        image: 'garcons.jpg', alt: 'Drapeau de corner rouge et blanc au bord d\'une pelouse synthétique', chip: 'U10 → Vétérans',
+        image: 'garcons.jpg', alt: 'Joueur frappant un corner lors d\'un match de football masculin', chip: 'U10 → Vétérans',
         eyebrow: 'Filière masculine', title: 'Football masculin',
         text: "Du foot à 8 au foot à 11, puis les Séniors en D1 du District de l'Essonne. Un parcours continu, catégorie après catégorie.",
         tags: ['Foot à 8', 'Foot à 11', 'Séniors D1', 'Vétérans'], link: ['Découvrir le football masculin', 'garcons.html'],
       }, 0, 'aspect-[16/10]')}
 ${photoCard({
-        image: 'feminines.jpg', alt: 'Drapeau de corner rouge planté dans le gazon', chip: 'Ouvert aux débutantes',
+        image: 'feminines.jpg', alt: 'Joueuses en action lors d\'un match de football féminin', chip: 'Ouvert aux débutantes',
         eyebrow: 'Filière féminine', title: 'Football féminin',
         text: "Une section en plein essor, avec des équipes 100 % féminines et des créneaux dédiés, de la découverte à la compétition.",
         tags: ['Équipes féminines', 'Foot à 11', 'Futsal'], link: ['Découvrir le football féminin', 'feminines.html'],
       }, 1, 'aspect-[16/10]')}
     </div>`, { alt: true }),
 
-    section('encadrement', head('03 — Encadrement', 'Des éducateurs formés,<br>une même ligne.') + feature({
-      image: 'essais.jpg', alt: 'Panneau lumineux de remplacement tenu au bord du terrain', chip: 'Banc de touche',
+    section('equipes', head('03 — Nos équipes', 'Une place pour<br>chaque joueur.',
+      "Filles et garçons, en compétition ou pour le plaisir : nos 36 équipes couvrent toutes les catégories d'âge et toutes les envies.") + `
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+${[
+      { image: 'equipe-ecole.jpg', alt: 'Jeunes joueurs à l\'entraînement sur un terrain synthétique', chip: 'U6 → U13', eyebrow: 'École de foot', title: 'École de Foot',
+        text: 'Le premier ballon, le goût du jeu et les fondamentaux, dans la bonne humeur.', tags: ['≈ 180 joueurs', 'Éducateurs FFF'], link: ['Le football masculin', 'garcons.html'] },
+      { image: 'equipe-jeunes.jpg', alt: 'Jeune joueuse courant vers le ballon pendant un match', chip: 'U14 → U18', eyebrow: 'Formation', title: 'Les Jeunes',
+        text: 'La formation au cœur du projet : progresser, s\'affirmer, prendre du plaisir.', tags: ['≈ 150 joueurs', '2 entraînements / sem.'], link: ['Le parcours de développement', 'developpement.html'] },
+      { image: 'equipe-seniors.jpg', alt: 'Match de football masculin amateur', chip: 'Séniors D1', eyebrow: 'Équipes fanions', title: 'Séniors',
+        text: 'Nos équipes fanions qui portent haut les couleurs du club chaque week-end.', tags: ['D1 Essonne', 'Masculin &amp; féminin'], link: ['Calendrier &amp; résultats', 'index.html#agenda'] },
+      { image: 'equipe-feminines.jpg', alt: 'Match de football féminin', chip: 'Depuis 2020', eyebrow: 'Section féminine', title: 'Féminines',
+        text: 'Une section en plein essor, ouverte à toutes, de la découverte à la compétition.', tags: ['Dès 5 ans', 'Foot à 11 &amp; futsal'], link: ['Le football féminin', 'feminines.html'] },
+      { image: 'equipe-futsal.jpg', alt: 'Action devant le but lors d\'un match de futsal', chip: 'Indoor', eyebrow: 'En salle', title: 'Futsal',
+        text: 'Le football en salle, rapide et technique, pour se faire plaisir toute l\'année.', tags: ['Saison hiver', 'Tous niveaux'], link: ['Le foot loisir', 'loisir.html'] },
+      { image: 'equipe-veterans.jpg', alt: 'Partie de football en fin de journée', chip: '+35 · Loisir', eyebrow: 'Foot plaisir', title: 'Vétérans &amp; Loisir',
+        text: 'La passion sans limite d\'âge — et un titre de Champion de l\'Essonne au palmarès.', tags: ['Champions Essonne +35', 'Convivialité'], link: ['Découvrir le loisir', 'loisir.html'] },
+    ].map((c, i) => photoCard(c, i % 3)).join('\n')}
+    </div>`),
+
+    section('encadrement', head('04 — Encadrement', 'Des éducateurs formés,<br>une même ligne.') + feature({
+      image: 'huddle.jpg', alt: 'Regroupement d\'une équipe autour de son éducateur', chip: 'Avant le match',
       eyebrow: 'Encadrement &amp; direction', title: 'Qui encadre votre enfant ?',
       text: "Chaque catégorie est confiée à un éducateur diplômé ou en formation, coordonné par un responsable de tranche d'âge. Découvrez la direction du club et les standards que chaque encadrant s'engage à tenir.",
       points: [['Diplômes fédéraux', 'Ou formation en cours'], ['Un référent par âge', 'Premier contact des familles'], ['Cadre sûr', 'Licence &amp; honorabilité']],
       link: ['Voir l\'encadrement &amp; la direction', 'encadrement.html'],
     })),
 
-    section('pratique', head('04 — En pratique', 'Tout savoir<br>avant de signer.') + links([
+    section('pratique', head('05 — En pratique', 'Tout savoir<br>avant de signer.') + links([
       ['Essais &amp; détection', 'Quand et comment venir s\'entraîner avec le groupe avant de s\'engager.', 'essais.html'],
       ['Engagement &amp; cotisations', 'Le rythme de la saison, ce que comprend la cotisation, les aides possibles.', 'engagement.html'],
       ['Développement du joueur', 'Ce que l\'on travaille à chaque âge, et comment on suit les progrès.', 'developpement.html'],
@@ -101,7 +120,7 @@ const essais = {
         ['Arrivée en cours de saison', "Changement de club, reprise après une pause, envie de retrouver un groupe : selon les places dans la catégorie, un essai s'organise à tout moment.", 'Sept. – avril'],
         ['Nouvel arrivant ou débutant', "Vous emménagez dans l'une de nos trois villes, ou votre enfant n'a jamais joué en club ? Écrivez-nous, nous trouvons le créneau adapté — en compétition ou en loisir.", 'Toute l\'année'],
       ], { cols: 'md:grid-cols-3', stagger: false }) + `
-    <p class="reveal text-sm text-ash mt-8" data-rv>Les dates précises sont annoncées dans les actualités du club. ${textLink('Voir les actualités', 'index.html#actu')}</p>`,
+    <p class="reveal text-sm text-ash mt-8" data-rv>Les dates précises sont annoncées dans les actualités du club. ${textLink('Voir les actualités', 'actus.html')}</p>`,
       { glow: 'bg-gold/15 -right-40 top-10' }),
 
     section('etapes', head('02 — Les étapes', 'De la prise de contact<br>à la licence.',
@@ -166,7 +185,7 @@ const garcons = {
       title: 'Football<br><span class="text-blood">masculin</span>',
       lead: "Du foot à 8 aux Séniors de D1, un parcours continu pour progresser dans le même club, avec les mêmes principes de jeu d'une catégorie à l'autre.",
       ctas: [['Voir les catégories', '#categories'], ['Demander un essai', 'essais.html']],
-      image: 'garcons.jpg', alt: 'Drapeau de corner rouge et blanc au bord d\'une pelouse synthétique',
+      image: 'garcons.jpg', alt: 'Joueur frappant un corner lors d\'un match de football masculin',
       caption: ['U10 → Vétérans', 'Foot à 8 · Foot à 11<br>Séniors D1'],
     }),
     toc([['Les niveaux', 'niveaux'], ['Accompagnement', 'accompagnement'], ['Catégories', 'categories'], ['Nous rejoindre', 'rejoindre']]),
@@ -180,7 +199,7 @@ const garcons = {
         ['Vétérans', "La passion sans limite d'âge — avec un titre de Champion de l'Essonne au palmarès.", '+ 35 ans'],
       ], { cols: 'sm:grid-cols-2 lg:grid-cols-4', stagger: false }), { glow: 'bg-gold/15 -left-40 top-24' }),
 
-    band('soir.jpg', 'Match de football disputé en soirée sous les projecteurs', '« Le même maillot,<br>des U10 aux Séniors. »', 'Un parcours continu dans les trois villes'),
+    band('huddle-hommes.jpg', 'Regroupement d\'une équipe masculine avant le coup d\'envoi', '« Le même maillot,<br>des U10 aux Séniors. »', 'Un parcours continu dans les trois villes'),
 
     section('accompagnement', head('02 — Accompagnement', 'Ce qui fait<br>progresser.',
       "Autour des entraînements collectifs, le club propose un suivi et des séances spécifiques accessibles à toutes les catégories.") + links([
@@ -216,7 +235,7 @@ const feminines = {
       title: 'Football<br><span class="text-blood">féminin</span>',
       lead: "Une section en plein essor, ouverte à toutes : des équipes 100 % féminines, des créneaux dédiés et une porte toujours ouverte aux débutantes.",
       ctas: [['Découvrir la section', '#section'], ['Demander un essai', 'essais.html']],
-      image: 'feminines.jpg', alt: 'Drapeau de corner rouge planté dans le gazon',
+      image: 'feminines.jpg', alt: 'Joueuses en action lors d\'un match de football féminin',
       caption: ['Section féminine', 'Foot à 11 &amp; futsal<br>Débutantes bienvenues'],
     }),
     toc([['La section', 'section'], ['Par âge', 'ages'], ['Le pôle féminin', 'pole'], ['Nous rejoindre', 'rejoindre']]),
@@ -233,7 +252,7 @@ const feminines = {
         ['Des passerelles', "Les plus jeunes peuvent jouer en mixité à l'école de foot, puis rejoindre un groupe féminin."],
       ])), { glow: 'bg-gold/15 -left-40 top-24' }),
 
-    band('developpement.jpg', 'Ballon de football posé sur la pelouse', '« On vient pour essayer.<br>On reste pour l\'équipe. »', 'La section féminine du FC MNVDB'),
+    band('huddle-femmes.jpg', 'Regroupement d\'une équipe féminine avant le coup d\'envoi', '« On vient pour essayer.<br>On reste pour l\'équipe. »', 'La section féminine du FC MNVDB'),
 
     section('ages', split(
       side('02 — Par âge', 'Une équipe<br>à chaque âge.', [
@@ -250,7 +269,7 @@ ${poles([
       </div>`, 'lg:grid-cols-[.8fr_1.2fr]'), { alt: true }),
 
     section('pole', head('03 — Le pôle féminin', 'Une responsable<br>dédiée.') + feature({
-      image: 'loisir-printemps.jpg', alt: 'Terrain de football ensoleillé avec une cage de but', chip: 'Pôle féminin',
+      image: 'feminines-2.jpg', alt: 'Joueuses disputant un match de football féminin', chip: 'Pôle féminin',
       eyebrow: 'Encadrement', title: 'Un interlocuteur pour les familles',
       text: "Le pôle féminin a sa propre responsable : elle coordonne les éducateurs, organise les passerelles entre catégories et reste le premier contact des joueuses et de leurs parents.",
       points: [['Créneaux dédiés', 'Dans les trois villes'], ['Passerelles', 'Entre les catégories'], ['Accueil', 'Tout au long de l\'année']],
